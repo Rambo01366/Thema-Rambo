@@ -1,0 +1,614 @@
+{%- comment -%}
+  Size Advisor — Bennett And Family
+  Voice: informal in tone, sensory in substance. Sarah's voice. No em-dashes.
+{%- endcomment -%}
+
+{%- liquid
+  assign has_size_option = false
+  assign available_sizes_raw = ''
+  for option in product.options_with_values
+    assign option_name_down = option.name | downcase
+    if option_name_down contains 'size' or option_name_down contains 'maat'
+      assign has_size_option = true
+      for value in option.values
+        assign available_sizes_raw = available_sizes_raw | append: value | append: '|'
+      endfor
+    endif
+  endfor
+-%}
+
+{%- if has_size_option -%}
+<div class="sa-wrap" data-sa-product="{{ product.id }}">
+  <button type="button" class="sa-trigger" onclick="document.getElementById('sa-modal-{{ product.id }}').classList.add('sa-open')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      <path d="M12 8v4M12 16h.01"/>
+    </svg>
+    <span>Find my size</span>
+  </button>
+
+  <div class="sa-modal" id="sa-modal-{{ product.id }}" role="dialog" aria-modal="true" aria-labelledby="sa-title-{{ product.id }}">
+    <div class="sa-overlay" onclick="document.getElementById('sa-modal-{{ product.id }}').classList.remove('sa-open')"></div>
+    <div class="sa-dialog">
+      <button type="button" class="sa-close" onclick="document.getElementById('sa-modal-{{ product.id }}').classList.remove('sa-open')" aria-label="Close">×</button>
+
+      <div class="sa-progress">
+        <div class="sa-progress-bar" id="sa-bar-{{ product.id }}" style="width:20%"></div>
+      </div>
+
+      <!-- Step 1: Height -->
+      <div class="sa-step sa-active" data-step="1">
+        <p class="sa-eyebrow">Step 1 of 5</p>
+        <h3 class="sa-q" id="sa-title-{{ product.id }}">How tall are you?</h3>
+
+        <div class="sa-unit-toggle" role="tablist">
+          <button type="button" class="sa-unit-btn sa-unit-active" data-units="metric" onclick="saSwitchUnits({{ product.id }}, 'metric')">CM / KG</button>
+          <button type="button" class="sa-unit-btn" data-units="imperial" onclick="saSwitchUnits({{ product.id }}, 'imperial')">FT / LBS</button>
+        </div>
+
+        <div class="sa-input-wrap sa-units-metric">
+          <input type="number" class="sa-input" id="sa-height-{{ product.id }}" min="140" max="210" placeholder="165" inputmode="numeric">
+          <span class="sa-unit">cm</span>
+        </div>
+        <div class="sa-input-wrap sa-units-imperial sa-input-wrap-double" style="display:none">
+          <div class="sa-input-pair">
+            <input type="number" class="sa-input sa-input-small" id="sa-height-ft-{{ product.id }}" min="4" max="7" placeholder="5" inputmode="numeric">
+            <span class="sa-unit">ft</span>
+          </div>
+          <div class="sa-input-pair">
+            <input type="number" class="sa-input sa-input-small" id="sa-height-in-{{ product.id }}" min="0" max="11" placeholder="4" inputmode="numeric">
+            <span class="sa-unit">in</span>
+          </div>
+        </div>
+
+        <button type="button" class="sa-next" onclick="saNext({{ product.id }}, 1)">Continue</button>
+      </div>
+
+      <!-- Step 2: Weight -->
+      <div class="sa-step" data-step="2">
+        <p class="sa-eyebrow">Step 2 of 5</p>
+        <h3 class="sa-q">How much do you weigh?</h3>
+
+        <div class="sa-unit-toggle" role="tablist">
+          <button type="button" class="sa-unit-btn sa-unit-active" data-units="metric" onclick="saSwitchUnits({{ product.id }}, 'metric')">CM / KG</button>
+          <button type="button" class="sa-unit-btn" data-units="imperial" onclick="saSwitchUnits({{ product.id }}, 'imperial')">FT / LBS</button>
+        </div>
+
+        <div class="sa-input-wrap sa-units-metric">
+          <input type="number" class="sa-input" id="sa-weight-{{ product.id }}" min="40" max="180" placeholder="70" inputmode="numeric">
+          <span class="sa-unit">kg</span>
+        </div>
+        <div class="sa-input-wrap sa-units-imperial" style="display:none">
+          <input type="number" class="sa-input" id="sa-weight-lbs-{{ product.id }}" min="88" max="397" placeholder="154" inputmode="numeric">
+          <span class="sa-unit">lbs</span>
+        </div>
+
+        <div class="sa-actions">
+          <button type="button" class="sa-back" onclick="saPrev({{ product.id }}, 2)">Back</button>
+          <button type="button" class="sa-next" onclick="saNext({{ product.id }}, 2)">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Usual size (dynamic per product) -->
+      <div class="sa-step" data-step="3">
+        <p class="sa-eyebrow">Step 3 of 5</p>
+        <h3 class="sa-q">What size do you wear on a daily basis?</h3>
+        <div class="sa-options" id="sa-usual-{{ product.id }}">
+          {%- for option in product.options_with_values -%}
+            {%- assign option_name_down = option.name | downcase -%}
+            {%- if option_name_down contains 'size' or option_name_down contains 'maat' -%}
+              {%- for value in option.values -%}
+                <button type="button" class="sa-opt" data-val="{{ value | escape }}">{{ value }}</button>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <div class="sa-actions">
+          <button type="button" class="sa-back" onclick="saPrev({{ product.id }}, 3)">Back</button>
+          <button type="button" class="sa-next" onclick="saNext({{ product.id }}, 3)">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Body shape -->
+      <div class="sa-step" data-step="4">
+        <p class="sa-eyebrow">Step 4 of 5</p>
+        <h3 class="sa-q">What's your shape?</h3>
+        <div class="sa-options sa-options-stack" id="sa-shape-{{ product.id }}">
+          <button type="button" class="sa-opt sa-opt-wide" data-val="straight">Straight, similar measurements top to bottom</button>
+          <button type="button" class="sa-opt sa-opt-wide" data-val="curvy">Curvy, fuller bust and hips, smaller waist</button>
+          <button type="button" class="sa-opt sa-opt-wide" data-val="top">Fuller on top, broader shoulders or bust</button>
+          <button type="button" class="sa-opt sa-opt-wide" data-val="bottom">Fuller on bottom, broader hips or thighs</button>
+        </div>
+        <div class="sa-actions">
+          <button type="button" class="sa-back" onclick="saPrev({{ product.id }}, 4)">Back</button>
+          <button type="button" class="sa-next" onclick="saNext({{ product.id }}, 4)">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 5: How should it feel -->
+      <div class="sa-step" data-step="5">
+        <p class="sa-eyebrow">Step 5 of 5</p>
+        <h3 class="sa-q">How should it feel when you put it on?</h3>
+        <div class="sa-options sa-options-stack" id="sa-fit-{{ product.id }}">
+          <button type="button" class="sa-opt sa-opt-wide" data-val="snug">Closer to the body</button>
+          <button type="button" class="sa-opt sa-opt-wide" data-val="normal">True to size, not too tight, not too loose</button>
+          <button type="button" class="sa-opt sa-opt-wide" data-val="loose">A bit looser, with extra room</button>
+        </div>
+        <div class="sa-actions">
+          <button type="button" class="sa-back" onclick="saPrev({{ product.id }}, 5)">Back</button>
+          <button type="button" class="sa-next sa-finish" onclick="saFinish({{ product.id }})">See my size</button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="sa-step sa-result" data-step="6">
+        <p class="sa-eyebrow">Your size</p>
+        <div class="sa-result-box">
+          <p class="sa-result-size" id="sa-result-size-{{ product.id }}">L</p>
+          <p class="sa-result-msg" id="sa-result-msg-{{ product.id }}">That's the size I'd go for.</p>
+        </div>
+        <p class="sa-reassure">
+          If it's not right when it arrives, send it back. 30-day money-back guarantee.
+        </p>
+        <button type="button" class="sa-select" id="sa-select-btn-{{ product.id }}" onclick="saSelectSize({{ product.id }})">Select this size</button>
+        <button type="button" class="sa-restart" onclick="saRestart({{ product.id }})">Start over</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .sa-wrap{margin:14px 0 0;font-family:inherit}
+  .sa-trigger{
+    display:inline-flex;align-items:center;gap:6px;
+    background:transparent;color:#593F15;
+    border:none;padding:6px 0;
+    font-size:14px;font-weight:500;
+    cursor:pointer;transition:opacity .2s ease;
+    font-family:inherit;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .sa-trigger:hover{opacity:.7}
+  .sa-trigger svg{width:14px;height:14px;flex-shrink:0}
+
+  .sa-modal{
+    display:none;
+    position:fixed;inset:0;
+    z-index:9999;
+    align-items:center;justify-content:center;
+    padding:20px;box-sizing:border-box;
+  }
+  .sa-modal.sa-open{display:flex}
+  .sa-overlay{
+    position:absolute;inset:0;
+    background:rgba(89,63,21,.55);
+  }
+  .sa-dialog{
+    position:relative;
+    background:#FFFFFF;
+    border-radius:24px;
+    width:100%;max-width:480px;
+    max-height:90vh;overflow-y:auto;
+    padding:64px 28px 28px;
+    box-sizing:border-box;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+  }
+  .sa-close{
+    position:absolute;top:24px;right:24px;
+    width:32px;height:32px;
+    background:#593F15;border:none;border-radius:50%;
+    color:#E8DECE;font-size:20px;line-height:1;
+    cursor:pointer;padding:0;
+    font-family:inherit;
+    display:flex;align-items:center;justify-content:center;
+    z-index:2;
+  }
+  .sa-close:hover{opacity:.85}
+
+  .sa-progress{
+    height:4px;background:#F0E7D6;
+    border-radius:999px;margin-bottom:24px;
+    overflow:hidden;
+  }
+  .sa-progress-bar{
+    height:100%;background:#593F15;
+    border-radius:999px;
+    transition:width .3s ease;
+  }
+
+  .sa-step{display:none}
+  .sa-step.sa-active{display:block}
+
+  .sa-eyebrow{
+    font-size:12px;font-weight:600;
+    text-transform:uppercase;letter-spacing:.08em;
+    color:#A0825A;margin:0 0 12px;
+  }
+  .sa-q{
+    margin:0 0 24px;
+    font-size:22px;font-weight:700;
+    color:#593F15;line-height:1.3;
+  }
+
+  .sa-unit-toggle{
+    display:flex;gap:6px;margin-bottom:16px;
+    background:#F0E7D6;border-radius:999px;padding:4px;
+  }
+  .sa-unit-btn{
+    flex:1;background:transparent;border:none;outline:none;
+    padding:8px 12px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:12px;font-weight:500;
+    color:#7a5a30;letter-spacing:0.5px;transition:all .15s;
+  }
+  .sa-unit-btn.sa-unit-active{
+    background:#593F15;color:#E8DECE;
+  }
+  .sa-input-wrap-double{
+    gap:12px;padding:0;background:transparent;margin-bottom:24px;
+  }
+  .sa-input-pair{
+    flex:1;display:flex;align-items:center;gap:8px;
+    background:#F8F3E8;border-radius:14px;
+    padding:14px 18px;
+  }
+  .sa-input-small{font-size:18px}
+  .sa-input-wrap{
+    display:flex;align-items:center;gap:10px;
+    background:#F8F3E8;border-radius:14px;
+    padding:14px 18px;margin-bottom:24px;
+  }
+  .sa-input{
+    flex:1;
+    background:transparent;border:none;outline:none;
+    font-size:18px;color:#593F15;
+    font-family:inherit;font-weight:500;
+    -moz-appearance:textfield;
+    width:100%;
+  }
+  .sa-input::-webkit-outer-spin-button,
+  .sa-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .sa-input::placeholder{color:#B5A685;font-weight:400}
+  .sa-unit{
+    font-size:14px;color:#7a5a30;font-weight:500;
+  }
+
+  .sa-options{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-bottom:24px;
+  }
+  .sa-options-stack{flex-direction:column}
+  .sa-opt{
+    background:#E8DECE;color:#593F15;
+    border:1px solid #E8DECE;border-radius:12px;
+    padding:12px 18px;font-size:15px;font-weight:500;
+    cursor:pointer;transition:all .15s ease;
+    font-family:inherit;text-align:left;
+  }
+  .sa-opt-wide{width:100%}
+  .sa-opt:hover{border-color:#593F15}
+  .sa-opt.sa-selected{
+    background:#593F15;color:#E8DECE;
+    border-color:#593F15;
+  }
+
+  .sa-actions{
+    display:flex;gap:10px;align-items:center;
+  }
+  .sa-next, .sa-finish{
+    flex:1;
+    background:#E8DECE;color:#593F15;
+    border:none;border-radius:12px;
+    padding:14px 20px;font-size:15px;font-weight:600;
+    cursor:pointer;transition:opacity .2s ease;
+    font-family:inherit;
+  }
+  .sa-next:hover, .sa-finish:hover{opacity:.85}
+  .sa-back{
+    background:transparent;color:#593F15;
+    border:1px solid #D4C8B0;border-radius:12px;
+    padding:14px 20px;font-size:15px;font-weight:500;
+    cursor:pointer;font-family:inherit;
+  }
+  .sa-back:hover{border-color:#593F15}
+
+  .sa-result-box{
+    background:#F8F3E8;border-radius:18px;
+    padding:32px 24px;text-align:center;
+    margin-bottom:18px;
+  }
+  .sa-result-size{
+    font-size:56px;font-weight:700;
+    color:#593F15;margin:0 0 8px;line-height:1;
+  }
+  .sa-result-msg{
+    font-size:15px;color:#593F15;
+    margin:0;line-height:1.5;
+  }
+  .sa-reassure{
+    font-size:14px;color:#593F15;line-height:1.6;
+    margin:0 0 20px;text-align:center;
+  }
+  .sa-select{
+    width:100%;
+    background:#E8DECE;color:#593F15;
+    border:none;border-radius:12px;
+    padding:16px 20px;font-size:15px;font-weight:600;
+    cursor:pointer;font-family:inherit;
+    margin-bottom:10px;
+  }
+  .sa-select:hover{opacity:.85}
+  .sa-restart{
+    width:100%;
+    background:transparent;color:#7a5a30;
+    border:none;
+    padding:8px;font-size:13px;
+    cursor:pointer;font-family:inherit;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+
+  @media (min-width:750px){
+    .sa-q{font-size:24px}
+  }
+</style>
+
+<script>
+(function(){
+  var pid = {{ product.id }};
+  var availableRaw = "{{ available_sizes_raw | escape }}";
+  var available = availableRaw.split('|').filter(function(s){return s.length>0});
+  var answers = {height:0, weight:0, usual:'', shape:'', fit:''};
+  var saUnits = 'metric';
+
+  window.saSwitchUnits = window.saSwitchUnits || function(productId, mode){
+    if(productId !== pid) return;
+    saUnits = mode;
+    var modal = document.getElementById('sa-modal-'+pid);
+    if(!modal) return;
+    // Toggle button active state across all steps
+    modal.querySelectorAll('.sa-unit-btn').forEach(function(b){
+      if(b.getAttribute('data-units') === mode){ b.classList.add('sa-unit-active'); }
+      else { b.classList.remove('sa-unit-active'); }
+    });
+    // Show/hide input wraps
+    modal.querySelectorAll('.sa-units-metric').forEach(function(el){
+      el.style.display = (mode === 'metric') ? '' : 'none';
+    });
+    modal.querySelectorAll('.sa-units-imperial').forEach(function(el){
+      el.style.display = (mode === 'imperial') ? '' : 'none';
+    });
+  };
+
+  window.saNext = window.saNext || function(productId, step){
+    if(productId !== pid) return;
+    if(step === 1){
+      var h;
+      if(saUnits === 'metric'){
+        h = parseInt(document.getElementById('sa-height-'+pid).value, 10);
+        if(!h || h < 140 || h > 210){ alert('Please enter a height between 140 and 210 cm.'); return; }
+      } else {
+        var ft = parseInt(document.getElementById('sa-height-ft-'+pid).value, 10);
+        var inc = parseInt(document.getElementById('sa-height-in-'+pid).value, 10);
+        if(isNaN(inc)) inc = 0;
+        if(!ft || ft < 4 || ft > 7){ alert('Please enter a height between 4 and 7 feet.'); return; }
+        if(inc < 0 || inc > 11){ alert('Inches must be between 0 and 11.'); return; }
+        // Convert to cm: 1 ft = 30.48 cm, 1 in = 2.54 cm
+        h = Math.round(ft * 30.48 + inc * 2.54);
+        if(h < 140 || h > 210){ alert('Please enter a height between 4ft 7in and 6ft 11in.'); return; }
+      }
+      answers.height = h;
+    } else if(step === 2){
+      var w;
+      if(saUnits === 'metric'){
+        w = parseInt(document.getElementById('sa-weight-'+pid).value, 10);
+        if(!w || w < 40 || w > 180){ alert('Please enter a weight between 40 and 180 kg.'); return; }
+      } else {
+        var lbs = parseInt(document.getElementById('sa-weight-lbs-'+pid).value, 10);
+        if(!lbs || lbs < 88 || lbs > 397){ alert('Please enter a weight between 88 and 397 lbs.'); return; }
+        // Convert to kg: 1 lb = 0.453592 kg
+        w = Math.round(lbs * 0.453592);
+      }
+      answers.weight = w;
+    } else if(step === 3){
+      if(!answers.usual){ alert('Please pick a size.'); return; }
+    } else if(step === 4){
+      if(!answers.shape){ alert('Please pick a shape.'); return; }
+    }
+    showStep(step + 1);
+  };
+
+  window.saPrev = window.saPrev || function(productId, step){
+    if(productId !== pid) return;
+    showStep(step - 1);
+  };
+
+  function showStep(n){
+    var steps = document.querySelectorAll('#sa-modal-'+pid+' .sa-step');
+    steps.forEach(function(s){ s.classList.remove('sa-active'); });
+    var target = document.querySelector('#sa-modal-'+pid+' .sa-step[data-step="'+n+'"]');
+    if(target) target.classList.add('sa-active');
+    var bar = document.getElementById('sa-bar-'+pid);
+    if(bar) bar.style.width = (n*20) + '%';
+  }
+
+  ['usual','shape','fit'].forEach(function(key){
+    var container = document.getElementById('sa-'+key+'-'+pid);
+    if(!container) return;
+    container.addEventListener('click', function(e){
+      var btn = e.target.closest('.sa-opt');
+      if(!btn) return;
+      container.querySelectorAll('.sa-opt').forEach(function(b){ b.classList.remove('sa-selected'); });
+      btn.classList.add('sa-selected');
+      answers[key] = btn.getAttribute('data-val');
+    });
+  });
+
+  function normSize(s){ return (s || '').toString().toUpperCase().replace(/\s/g,''); }
+
+  window.saFinish = window.saFinish || function(productId){
+    if(productId !== pid) return;
+    if(!answers.fit){ alert('Please pick how it should feel.'); return; }
+
+    var sizeOrder = ['XS','S','M','L','XL','2XL','3XL','4XL','XXL','XXXL'];
+    var canonical = {'XXL':'2XL','XXXL':'3XL'};
+
+    var bmi = answers.weight / Math.pow(answers.height/100, 2);
+    var bmiSize;
+    if(bmi < 19) bmiSize = 'XS';
+    else if(bmi < 22) bmiSize = 'S';
+    else if(bmi < 25) bmiSize = 'M';
+    else if(bmi < 28) bmiSize = 'L';
+    else if(bmi < 32) bmiSize = 'XL';
+    else if(bmi < 36) bmiSize = '2XL';
+    else if(bmi < 40) bmiSize = '3XL';
+    else bmiSize = '4XL';
+
+    var bmiIdx = sizeOrder.indexOf(bmiSize);
+    var usualNorm = normSize(answers.usual);
+    if(canonical[usualNorm]) usualNorm = canonical[usualNorm];
+    var usualIdx = sizeOrder.indexOf(usualNorm);
+    if(usualIdx < 0) usualIdx = bmiIdx;
+
+    var combinedIdx = Math.ceil((bmiIdx + usualIdx) / 2);
+
+    if(answers.shape === 'curvy' || answers.shape === 'top' || answers.shape === 'bottom'){
+      combinedIdx += 1;
+    }
+
+    if(answers.fit === 'snug'){
+      combinedIdx = Math.max(bmiIdx, combinedIdx - 1);
+    } else if(answers.fit === 'loose'){
+      combinedIdx += 1;
+    }
+
+    combinedIdx = Math.min(combinedIdx, 7);
+    var recommendedSize = sizeOrder[combinedIdx];
+
+    // Find what's actually available on this product
+    var availNorm = available.map(function(s){
+      var n = normSize(s);
+      return canonical[n] || n;
+    });
+
+    // Build mapping of canonical->original for display
+    var availOriginal = {};
+    available.forEach(function(s){
+      var n = normSize(s);
+      var c = canonical[n] || n;
+      availOriginal[c] = s;
+    });
+
+    // Find sizeOrder indices that are available
+    var availIndices = availNorm.map(function(s){ return sizeOrder.indexOf(s); }).filter(function(i){return i>=0});
+    if(availIndices.length === 0){
+      // Fallback: just show recommendation
+      document.getElementById('sa-result-size-'+pid).textContent = recommendedSize;
+      document.getElementById('sa-result-msg-'+pid).textContent = "That's the size I'd go for.";
+      document.getElementById('sa-select-btn-'+pid).style.display = 'none';
+      showStep(6);
+      return;
+    }
+    var minIdx = Math.min.apply(null, availIndices);
+    var maxIdx = Math.max.apply(null, availIndices);
+    var recIdx = sizeOrder.indexOf(recommendedSize);
+
+    var finalSize, message;
+    var canSelect = true;
+
+    if(availIndices.indexOf(recIdx) !== -1){
+      finalSize = availOriginal[recommendedSize] || recommendedSize;
+      message = "That's the size I'd go for.";
+    } else if(recIdx > maxIdx){
+      var biggest = sizeOrder[maxIdx];
+      finalSize = availOriginal[biggest] || biggest;
+      message = finalSize + " is the largest we carry in this piece. It might run a touch slim for you, so worth checking our roomier styles too.";
+    } else if(recIdx < minIdx){
+      var smallest = sizeOrder[minIdx];
+      finalSize = availOriginal[smallest] || smallest;
+      message = "Our smallest in this piece is " + finalSize + ". Should sit roomy on you.";
+    } else {
+      // Recommendation falls in a gap, round up to next available
+      var nextUp = availIndices.filter(function(i){return i>recIdx});
+      if(nextUp.length > 0){
+        var nextIdx = Math.min.apply(null, nextUp);
+        var nextSize = sizeOrder[nextIdx];
+        finalSize = availOriginal[nextSize] || nextSize;
+        message = "That's the size I'd go for.";
+      } else {
+        finalSize = availOriginal[sizeOrder[maxIdx]] || sizeOrder[maxIdx];
+        message = "That's the size I'd go for.";
+      }
+    }
+
+    document.getElementById('sa-result-size-'+pid).textContent = finalSize;
+    document.getElementById('sa-result-msg-'+pid).textContent = message;
+    var selectBtn = document.getElementById('sa-select-btn-'+pid);
+    if(canSelect){
+      selectBtn.style.display = 'block';
+      selectBtn.textContent = 'Select ' + finalSize;
+      selectBtn.setAttribute('data-final', finalSize);
+    }
+    showStep(6);
+  };
+
+  window.saSelectSize = window.saSelectSize || function(productId){
+    if(productId !== pid) return;
+    var selectBtn = document.getElementById('sa-select-btn-'+pid);
+    var target = selectBtn.getAttribute('data-final');
+    if(!target) return;
+
+    var targetUpper = normSize(target);
+    var inputs = document.querySelectorAll('input[type="radio"], select option');
+    var found = false;
+    inputs.forEach(function(el){
+      if(found) return;
+      var val = normSize(el.value || '');
+      if(val === targetUpper){
+        if(el.tagName === 'INPUT'){
+          el.click();
+          found = true;
+        } else if(el.tagName === 'OPTION'){
+          var sel = el.parentElement;
+          sel.value = el.value;
+          sel.dispatchEvent(new Event('change', {bubbles:true}));
+          found = true;
+        }
+      }
+    });
+
+    if(!found){
+      var labels = document.querySelectorAll('label');
+      labels.forEach(function(lbl){
+        if(found) return;
+        var txt = normSize(lbl.textContent || '');
+        if(txt === targetUpper){
+          lbl.click();
+          found = true;
+        }
+      });
+    }
+
+    document.getElementById('sa-modal-'+pid).classList.remove('sa-open');
+  };
+
+  window.saRestart = window.saRestart || function(productId){
+    if(productId !== pid) return;
+    answers = {height:0, weight:0, usual:'', shape:'', fit:''};
+    var hMet = document.getElementById('sa-height-'+pid); if(hMet) hMet.value = '';
+    var wMet = document.getElementById('sa-weight-'+pid); if(wMet) wMet.value = '';
+    var hFt = document.getElementById('sa-height-ft-'+pid); if(hFt) hFt.value = '';
+    var hIn = document.getElementById('sa-height-in-'+pid); if(hIn) hIn.value = '';
+    var wLbs = document.getElementById('sa-weight-lbs-'+pid); if(wLbs) wLbs.value = '';
+    document.querySelectorAll('#sa-modal-'+pid+' .sa-opt').forEach(function(b){ b.classList.remove('sa-selected'); });
+    showStep(1);
+  };
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var m = document.getElementById('sa-modal-'+pid);
+      if(m) m.classList.remove('sa-open');
+    }
+  });
+})();
+</script>
+{%- endif -%}

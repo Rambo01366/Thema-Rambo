@@ -1,0 +1,73 @@
+<div class="esstock-wrapper">
+  <div class="product-block" swatch-generated="none">
+
+    <!-- STOCK STATUS -->
+    <div class="esstock-status">
+      <div class="esstock-dot"></div>
+      <span class="esstock-text">
+        {{ settings.esstock_text }}
+      </span>
+    </div>
+
+    <!-- SWATCH (UNCHANGED) -->
+    <variant-swatch-king style="max-width: 100%;"></variant-swatch-king>
+
+  </div>
+</div>
+
+<style>
+.esstock-status {
+  --letter-spacing: {{ settings.esstock_letter_spacing }}px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: {{ settings.esstock_text_color }};
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: 1px;
+  letter-spacing: var(--letter-spacing);
+}
+
+/* Left alignment on mobile (UNCHANGED) */
+@media (max-width: 480px) {
+  .esstock-status {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+.esstock-text {
+  font-weight: 500;
+}
+
+.esstock-dot {
+  width: 8px;
+  height: 8px;
+  background-color: {{ settings.esstock_dot_color }};
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba({{ settings.esstock_dot_rgb }}, 0.5);
+  animation: esstock-pulse 3.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes esstock-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba({{ settings.esstock_dot_rgb }}, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba({{ settings.esstock_dot_rgb }}, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba({{ settings.esstock_dot_rgb }}, 0);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .esstock-dot {
+    animation: none;
+  }
+}
+</style>
