@@ -1,0 +1,136 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "text-with-icons": {
+      "type": "text-with-icons",
+      "blocks": {
+        "discount": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-shield",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "30 Dagen geld terug garantie.",
+            "content": "<p>If it's not right, send it back within 30 days for a full refund.</p>"
+          }
+        },
+        "free-shipping": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-box",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Free shipping over $59",
+            "content": "<p>Every order tracked and insured, anywhere in.</p><p></p>"
+          }
+        },
+        "customer-support": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-customer-support",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Email Sophie Utrecht",
+            "content": "<p> Sophie reads everything that comes in.</p>"
+          }
+        },
+        "payment": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-lock",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Secure payment",
+            "content": "<p>Encrypted checkout, your details stay safe.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "discount",
+        "free-shipping",
+        "customer-support",
+        "payment"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": false,
+        "title": "",
+        "heading_tag": "h6",
+        "text_alignment": "center",
+        "icon_spacing": "small",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "#593f15"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "image_width": 150,
+            "heading_size": "h6",
+            "title": "$300 store credit, given away every month",
+            "content": "<p>On the first of each month I pick one name from the list. That person gets the full $300 to spend at Sophie utrecht</p>"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "title": "ABOUT",
+            "content": "<p><strong>Sophie Utrecht </strong></p><p>Women's clothing, designed in Utrecht. Soft fabrics, easy cuts, made for the way you actually live.<br/>Utrecht, The Netherlands<br/><a href=\"mailto:Info@sophieutrecht.com\">Info@sophieutrecht.com</a></p>",
+            "enable_follow_on_shop": false
+          }
+        },
+        "links": {
+          "type": "links",
+          "settings": {
+            "menu": "footer",
+            "show_menu_title": true,
+            "menu_title": "Beleiden"
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "text",
+        "links"
+      ],
+      "settings": {
+        "show_social_media": false,
+        "show_payment_icons": false,
+        "show_country_selector": true,
+        "show_country_flag": false,
+        "show_country_name": false,
+        "show_locale_selector": true
+      }
+    }
+  },
+  "order": [
+    "text-with-icons",
+    "footer"
+  ]
+}
