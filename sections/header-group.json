@@ -57,7 +57,7 @@
       "type": "header",
       "settings": {
         "enable_sticky": true,
-        "hide_on_scroll": false,
+        "hide_on_scroll": true,
         "logo": "shopify://shop_images/Kaching_Cart_-_Maison_Elise_Quebec_Logo.png",
         "logo_max_width": 210,
         "logo_mobile_max_width": 140,
