@@ -1,1 +1,442 @@
-{"sections":{"slideshow":{"type":"slideshow","blocks":{"slide-1":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Gemini_Generated_Image_oo8asgoo8asgoo8a.jpg","content_max_width":780,"mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","subheading":"Ken je dat gevoel? Dat iets gewoon goed zit. ","title":"Dat is waar het bij ons om draait. Kleding die prettig voelt op je huid en zit zoals het hoort. Gemaakt om jaren mee te gaan. ","heading_tag":"h4","button_text":"","button_link":"","text_color":"#ffffff","button_background":"#ffffff","button_text_color":"#000000","overlay_color":"#000000","overlay_opacity":17,"background":"","background_gradient":""}}},"block_order":["slide-1"],"settings":{"full_width":true,"allow_transparent_header":false,"show_initial_transition":false,"image_size":"auto","controls_type":"numbers","transition_type":"fade_with_text","autoplay":true,"cycle_speed":6,"background":"#f2f2f2","background_gradient":"linear-gradient(60deg, rgba(60, 65, 68, 1), rgba(23, 29, 33, 1) 98%)"}},"collection-list":{"type":"collection-list","blocks":{"collection_NEK9Nq":{"type":"collection","settings":{"collection":"","subheading":"","title":"Heels","url":"","heading_tag":"h2","text_position":"place-self-center text-center","text_color":"#ffffff","overlay_color":"#000000","overlay_opacity":20}},"collection_8kztH3":{"type":"collection","settings":{"collection":"","subheading":"","title":"Bags","url":"","heading_tag":"h2","text_position":"place-self-center text-center","text_color":"#ffffff","overlay_color":"#000000","overlay_opacity":20}},"collection_QpnLic":{"type":"collection","settings":{"collection":"","subheading":"","title":"Dresses","url":"","heading_tag":"h2","text_position":"place-self-center text-center","text_color":"#ffffff","overlay_color":"#000000","overlay_opacity":30}},"collection_3zRR4c":{"type":"collection","settings":{"collection":"","subheading":"","title":"Pants","url":"","heading_tag":"h2","text_position":"place-self-center text-center","text_color":"#ffffff","overlay_color":"#000000","overlay_opacity":30}}},"block_order":["collection_NEK9Nq","collection_8kztH3","collection_QpnLic","collection_3zRR4c"],"settings":{"full_width":true,"stack_collections":false,"collections_per_row_mobile":"2","collections_per_row":4,"show_progress_bar":false,"subheading":"","title":"Bekijk onze collectie","content":"","link_url":"","link_text":"","background":"","background_gradient":"","text_color":"#593f15","heading_color":"","heading_gradient":""}},"featured_collection_BGmFmj":{"type":"featured-collection","name":"Featured collection","settings":{"collection":"frontpage","products":[],"full_width":true,"stack_products":false,"show_progress_bar":true,"products_count":6,"products_per_row_mobile":"2","products_per_row_desktop":5,"subheading":"","title":"Een paar favorieten van onze collectie's","content":"<p>Waar vrouwen telkens weer voor kiezen<\/p>","link_url":"","link_text":"","background":"","background_gradient":"","text_color":"#593f15","heading_color":"","heading_gradient":"","product_card_background":"","product_card_text_color":""}},"images_with_text_scrolling_tJCYDE":{"type":"images-with-text-scrolling","blocks":{"item_AkTx4k":{"type":"item","settings":{"icon":"none","icon_width":36,"title":"Maak Kennis met Sophie","content":"<p>Ik ben [Sophie] en ik run [Sophie Utrecht] vanuit [Utrecht]. <\/p><p>Ik ben [Sophie Utrecht ] begonnen omdat ik zelf steeds vaker met lege handen stond. Ik zocht kleding die prettig voelt en netjes zit, en die niet na drie wasbeurten uitgezakt is. Zachte truien, broeken die de hele dag comfortabel blijven, een jurk voor een verjaardag of een avond uit eten. Kleding die je jaren draagt, in plaats van één seizoen. <\/p><p>Dat is wat je hier vindt. Een kleine collectie, zorgvuldig uitgezocht, voor vrouwen die liever een paar goede stukken hebben dan een kast vol kleren die ze nooit aandoen. <\/p><p>Heb je een vraag over de maat of de stof? Mail me gerust. Ik lees alles wat binnenkomt. <\/p><p>— [Sophie] <\/p>"}}},"block_order":["item_AkTx4k"],"name":"Images and text scrolling","settings":{"full_width":true,"stack_on_mobile":true,"show_counter":false,"desktop_image_effect":"fade","image_position":"start","background":"","background_gradient":"","text_color":"#593f15","heading_color":"","heading_gradient":""}},"faq":{"type":"faq","blocks":{"166442457738b23caf-0":{"type":"item","settings":{"title":"How do I find my size?","content":""}},"166442457738b23caf-1":{"type":"item","settings":{"title":"How long does delivery take?","content":""}},"166442457738b23caf-2":{"type":"item","settings":{"title":"What happens if i change my mind?","content":"<p>....<\/p>"}},"item_BtetEg":{"type":"item","settings":{"title":"Is my payment secure?","content":""}},"item_EFBDgU":{"type":"item","settings":{"title":"What should i do if my favorite product is not available?","content":""}},"item_nzhA3A":{"type":"item","settings":{"title":"Hoelang duurt het voordat ik mijn bestelling heb","content":"<p>Write content to answer to common questions your customers may have about your products, shipping policies..<\/p>"}},"item_DrXtXk":{"type":"item","settings":{"title":"Question","content":"<p>Write content to answer to common questions your customers may have about your products, shipping policies..<\/p>"}}},"block_order":["166442457738b23caf-0","166442457738b23caf-1","166442457738b23caf-2","item_BtetEg","item_EFBDgU","item_nzhA3A","item_DrXtXk"],"settings":{"full_width":false,"subheading":"","title":"Veel gestelde vragen,","content":"","team_avatar_width":160,"support_hours":"","answer_time":"","button_text":"","button_url":"","text_position":"start","background":"#ffffff","background_gradient":"","text_color":"#593f15","heading_color":"","heading_gradient":"","button_background":"#e8dece","button_text_color":"#000000","accordion_background":"#e8dece","accordion_text_color":"#593f15"}}},"order":["slideshow","collection-list","featured_collection_BGmFmj","images_with_text_scrolling_tJCYDE","faq"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_hero": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png",
+            "mobile_image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png",
+            "content_max_width": 640,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "De notre petite boutique au Québec",
+            "title": "Des vêtements qui vous vont vraiment — doux, confortables et faits pour durer.",
+            "heading_tag": "h1",
+            "button_text": "Magasinez la collection",
+            "button_link": "shopify://collections/all",
+            "text_color": "#ffffff",
+            "button_background": "#722f37",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#3c2815",
+            "overlay_opacity": 30,
+            "background": "",
+            "background_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_hero"
+      ],
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": true,
+        "show_initial_transition": true,
+        "image_size": "auto",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": false,
+        "cycle_speed": 6,
+        "background": "#f2f2f2",
+        "background_gradient": ""
+      }
+    },
+    "usp_icons": {
+      "type": "text-with-icons",
+      "blocks": {
+        "usp_1": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-box",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "#722f37",
+            "title": "Livraison gratuite",
+            "content": "<p>Partout au Québec avec Postes Canada</p>"
+          }
+        },
+        "usp_2": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-return-box",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "#722f37",
+            "title": "Retour gratuit sous 30 jours",
+            "content": "<p>Sans questions, sans frais</p>"
+          }
+        },
+        "usp_3": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-customer-support",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "#722f37",
+            "title": "On vous répond en 24 h",
+            "content": "<p>Une vraie personne, pas un robot</p>"
+          }
+        },
+        "usp_4": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-lock",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "#722f37",
+            "title": "Paiement sécurisé",
+            "content": "<p>Interac, Visa, Mastercard</p>"
+          }
+        }
+      },
+      "block_order": [
+        "usp_1",
+        "usp_2",
+        "usp_3",
+        "usp_4"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": false,
+        "title": "",
+        "heading_tag": "h6",
+        "text_alignment": "center",
+        "icon_spacing": "small",
+        "background": "#e8dece",
+        "background_gradient": "",
+        "text_color": "#3c2815"
+      }
+    },
+    "collecties": {
+      "type": "collection-list",
+      "blocks": {
+        "col_1": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "subheading": "",
+            "title": "Chandails",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#3c2815",
+            "overlay_opacity": 25
+          }
+        },
+        "col_2": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "subheading": "",
+            "title": "Robes",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#3c2815",
+            "overlay_opacity": 25
+          }
+        },
+        "col_3": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "subheading": "",
+            "title": "Pantalons",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#3c2815",
+            "overlay_opacity": 25
+          }
+        },
+        "col_4": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "subheading": "",
+            "title": "Accessoires",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#3c2815",
+            "overlay_opacity": 25
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row_mobile": "2",
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "subheading": "",
+        "title": "Nos collections",
+        "content": "",
+        "link_url": "shopify://collections/all",
+        "link_text": "Voir tout",
+        "background": "#faf7f2",
+        "background_gradient": "",
+        "text_color": "#3c2815",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "featured_products": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "frontpage",
+        "products": [],
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_count": 8,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "subheading": "Ce que nos clientes choisissent encore et encore",
+        "title": "Les favorites",
+        "content": "",
+        "link_url": "shopify://collections/all",
+        "link_text": "Voir toute la collection",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "#3c2815",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "merkverhaal": {
+      "type": "rich-text",
+      "blocks": {
+        "verhaal_sub": {
+          "type": "subheading",
+          "settings": {
+            "text": "Notre histoire"
+          }
+        },
+        "verhaal_heading": {
+          "type": "heading",
+          "settings": {
+            "text": "Maison Élise",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "verhaal_text": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Maison Élise est née d'un constat simple : trop de femmes se retrouvent les mains vides après une séance de magasinage en ligne. Des tissus qui déçoivent, des tailles qui ne correspondent pas, des retours compliqués.</p><p>Nous avons créé une petite boutique avec une mission claire — offrir des vêtements confortables, élégants et honnêtes. Chaque pièce est choisie avec soin, pour de vraies femmes qui préfèrent quelques bons morceaux plutôt qu'une garde-robe qui ne leur ressemble pas.</p>"
+          }
+        },
+        "verhaal_button": {
+          "type": "button",
+          "settings": {
+            "style": "outline",
+            "size": "xl",
+            "text": "En savoir plus",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "verhaal_sub",
+        "verhaal_heading",
+        "verhaal_text",
+        "verhaal_button"
+      ],
+      "settings": {
+        "full_width": false,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "#e8dece",
+        "background_gradient": "",
+        "text_color": "#3c2815"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "review_1": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Marie-Claude, Sherbrooke",
+            "title": "Exactement comme sur les photos",
+            "content": "<p>La qualité est exactement comme sur les photos. Le tissu est doux et la coupe est parfaite. Je recommande à toutes mes amies.</p>"
+          }
+        },
+        "review_2": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Diane, Trois-Rivières",
+            "title": "Enfin une vraie boutique",
+            "content": "<p>Enfin une boutique qui comprend ce que je cherche. Pas de mauvaises surprises — le chandail est encore plus beau en vrai.</p>"
+          }
+        },
+        "review_3": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Lise, Rive-Nord",
+            "title": "Retour gratuit m'a convaincue",
+            "content": "<p>J'avais peur de commander en ligne mais le retour gratuit m'a convaincue. Résultat : j'ai tout gardé. Merci Maison Élise!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_testimonials": true,
+        "subheading": "",
+        "title": "Ce que nos clientes en disent",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "#faf7f2",
+        "background_gradient": "",
+        "text_color": "#3c2815",
+        "heading_color": "",
+        "heading_gradient": "",
+        "testimonial_card_background": "",
+        "testimonial_card_text_color": ""
+      }
+    },
+    "newsletter_section": {
+      "type": "newsletter",
+      "settings": {
+        "full_width": false,
+        "show_icon": true,
+        "title": "Restez au courant",
+        "content": "<p>Nouveautés, offres exclusives et petites attentions — directement dans votre boîte courriel. On n'envoie jamais de spam, promis.</p>",
+        "button_text": "S'inscrire",
+        "subtext": "",
+        "background": "#3c2815",
+        "background_gradient": "",
+        "text_color": "#faf7f2",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "faq_section": {
+      "type": "faq",
+      "blocks": {
+        "faq_1": {
+          "type": "item",
+          "settings": {
+            "title": "Comment trouver ma taille?",
+            "content": "<p>Chaque produit a un guide des tailles avec les mesures exactes en centimètres. En cas de doute, écrivez-nous — on vous aide avec plaisir.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "item",
+          "settings": {
+            "title": "Combien de temps prend la livraison?",
+            "content": "<p>Votre commande est expédiée sous 2 à 4 jours ouvrables avec Postes Canada. Vous recevez un numéro de suivi dès l'envoi.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "item",
+          "settings": {
+            "title": "Et si ça ne me va pas?",
+            "content": "<p>Pas de souci. Vous avez 30 jours pour retourner un article gratuitement via Postes Canada. On vous rembourse en entier, sans poser de questions.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "item",
+          "settings": {
+            "title": "Mon paiement est-il sécurisé?",
+            "content": "<p>Absolument. Nous utilisons un paiement chiffré et acceptons Interac, Visa, Mastercard et Apple Pay. Vos données restent protégées à chaque étape.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "item",
+          "settings": {
+            "title": "Comment vous contacter?",
+            "content": "<p>Écrivez-nous à bonjour@maison-elise.com — on répond dans les 24 heures, toujours une vraie personne.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "full_width": false,
+        "subheading": "",
+        "title": "Questions fréquentes",
+        "content": "<p>Use this text to share information about your product or shipping policies.</p>",
+        "team_avatar_width": 160,
+        "support_hours": "Our customer support is available Monday to Friday: 8am-8:30pm.",
+        "answer_time": "Average answer time: 24h",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "#faf7f2",
+        "background_gradient": "",
+        "text_color": "#3c2815",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "",
+        "accordion_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "hero_slideshow",
+    "usp_icons",
+    "collecties",
+    "featured_products",
+    "merkverhaal",
+    "testimonials",
+    "newsletter_section",
+    "faq_section"
+  ]
+}
