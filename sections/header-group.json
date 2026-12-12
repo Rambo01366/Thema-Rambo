@@ -48,8 +48,8 @@
         "text_size": "text-xs",
         "navigation_mode": "arrows",
         "scrolling_speed": 20,
-        "background": "#1A1209",
-        "background_gradient": "linear-gradient(90deg, #1A1209 0%, #3A2415 30%, #4D3320 50%, #3A2415 70%, #1A1209 100%)",
+        "background": "#2C1A0E",
+        "background_gradient": "linear-gradient(90deg, #2C1A0E 0%, #4A3222 30%, #5C3D2A 50%, #4A3222 70%, #2C1A0E 100%)",
         "text_color": "#F5EDE0"
       }
     },
