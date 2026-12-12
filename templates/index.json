@@ -15,8 +15,6 @@
         "slide_hero": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png",
-            "mobile_image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png",
             "content_max_width": 640,
             "mobile_text_position": "place-self-center text-center",
             "desktop_text_position": "sm:place-self-center sm:text-center",
@@ -26,12 +24,10 @@
             "button_text": "Magasinez la collection",
             "button_link": "shopify://collections/all",
             "text_color": "#ffffff",
-            "button_background": "#722f37",
+            "button_background": "#722F37",
             "button_text_color": "#ffffff",
-            "overlay_color": "#3c2815",
-            "overlay_opacity": 30,
-            "background": "",
-            "background_gradient": ""
+            "overlay_color": "#3C2815",
+            "overlay_opacity": 30
           }
         }
       },
@@ -46,9 +42,7 @@
         "controls_type": "dots",
         "transition_type": "fade_with_text",
         "autoplay": false,
-        "cycle_speed": 6,
-        "background": "#f2f2f2",
-        "background_gradient": ""
+        "cycle_speed": 6
       }
     },
     "usp_icons": {
@@ -61,8 +55,7 @@
             "mobile_icon_width": 24,
             "icon_width": 24,
             "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "#722f37",
+            "icon_color": "#722F37",
             "title": "Livraison gratuite",
             "content": "<p>Partout au Québec avec Postes Canada</p>"
           }
@@ -74,8 +67,7 @@
             "mobile_icon_width": 24,
             "icon_width": 24,
             "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "#722f37",
+            "icon_color": "#722F37",
             "title": "Retour gratuit sous 30 jours",
             "content": "<p>Sans questions, sans frais</p>"
           }
@@ -87,8 +79,7 @@
             "mobile_icon_width": 24,
             "icon_width": 24,
             "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "#722f37",
+            "icon_color": "#722F37",
             "title": "On vous répond en 24 h",
             "content": "<p>Une vraie personne, pas un robot</p>"
           }
@@ -100,8 +91,7 @@
             "mobile_icon_width": 24,
             "icon_width": 24,
             "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "#722f37",
+            "icon_color": "#722F37",
             "title": "Paiement sécurisé",
             "content": "<p>Interac, Visa, Mastercard</p>"
           }
@@ -120,9 +110,9 @@
         "heading_tag": "h6",
         "text_alignment": "center",
         "icon_spacing": "small",
-        "background": "#e8dece",
+        "background": "#EDE5D8",
         "background_gradient": "",
-        "text_color": "#3c2815"
+        "text_color": "#2C1A0E"
       }
     },
     "collecties": {
@@ -132,13 +122,11 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "subheading": "",
             "title": "Chandails",
-            "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-end-start text-start",
             "text_color": "#ffffff",
-            "overlay_color": "#3c2815",
+            "overlay_color": "#3C2815",
             "overlay_opacity": 25
           }
         },
@@ -146,13 +134,11 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "subheading": "",
             "title": "Robes",
-            "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-end-start text-start",
             "text_color": "#ffffff",
-            "overlay_color": "#3c2815",
+            "overlay_color": "#3C2815",
             "overlay_opacity": 25
           }
         },
@@ -160,13 +146,11 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "subheading": "",
             "title": "Pantalons",
-            "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-end-start text-start",
             "text_color": "#ffffff",
-            "overlay_color": "#3c2815",
+            "overlay_color": "#3C2815",
             "overlay_opacity": 25
           }
         },
@@ -174,13 +158,11 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "subheading": "",
             "title": "Accessoires",
-            "url": "",
             "heading_tag": "h2",
             "text_position": "place-self-end-start text-start",
             "text_color": "#ffffff",
-            "overlay_color": "#3c2815",
+            "overlay_color": "#3C2815",
             "overlay_opacity": 25
           }
         }
@@ -197,23 +179,18 @@
         "collections_per_row_mobile": "2",
         "collections_per_row": 4,
         "show_progress_bar": false,
-        "subheading": "",
         "title": "Nos collections",
-        "content": "",
         "link_url": "shopify://collections/all",
         "link_text": "Voir tout",
-        "background": "#faf7f2",
+        "background": "#F8F5F0",
         "background_gradient": "",
-        "text_color": "#3c2815",
-        "heading_color": "",
-        "heading_gradient": ""
+        "text_color": "#2C1A0E"
       }
     },
     "featured_products": {
       "type": "featured-collection",
       "settings": {
         "collection": "frontpage",
-        "products": [],
         "full_width": true,
         "stack_products": false,
         "show_progress_bar": true,
@@ -222,16 +199,11 @@
         "products_per_row_desktop": 4,
         "subheading": "Ce que nos clientes choisissent encore et encore",
         "title": "Les favorites",
-        "content": "",
         "link_url": "shopify://collections/all",
         "link_text": "Voir toute la collection",
         "background": "",
         "background_gradient": "",
-        "text_color": "#3c2815",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
+        "text_color": "#2C1A0E"
       }
     },
     "merkverhaal": {
@@ -247,9 +219,7 @@
           "type": "heading",
           "settings": {
             "text": "Maison Élise",
-            "heading_tag": "h2",
-            "text_color": "",
-            "gradient": ""
+            "heading_tag": "h2"
           }
         },
         "verhaal_text": {
@@ -262,11 +232,8 @@
           "type": "button",
           "settings": {
             "style": "outline",
-            "size": "xl",
             "text": "En savoir plus",
-            "url": "",
-            "background": "",
-            "text_color": ""
+            "url": ""
           }
         }
       },
@@ -280,9 +247,9 @@
         "full_width": false,
         "content_width": "small",
         "text_position": "center",
-        "background": "#e8dece",
+        "background": "#EDE5D8",
         "background_gradient": "",
-        "text_color": "#3c2815"
+        "text_color": "#2C1A0E"
       }
     },
     "testimonials": {
@@ -291,7 +258,6 @@
         "review_1": {
           "type": "testimonial",
           "settings": {
-            "round_avatar": true,
             "show_rating": true,
             "rating": 5,
             "author": "Marie-Claude, Sherbrooke",
@@ -302,7 +268,6 @@
         "review_2": {
           "type": "testimonial",
           "settings": {
-            "round_avatar": true,
             "show_rating": true,
             "rating": 5,
             "author": "Diane, Trois-Rivières",
@@ -313,7 +278,6 @@
         "review_3": {
           "type": "testimonial",
           "settings": {
-            "round_avatar": true,
             "show_rating": true,
             "rating": 5,
             "author": "Lise, Rive-Nord",
@@ -329,35 +293,24 @@
       ],
       "settings": {
         "full_width": true,
-        "stack_testimonials": true,
         "subheading": "",
         "title": "Ce que nos clientes en disent",
         "content": "",
-        "link_url": "",
-        "link_text": "",
-        "background": "#faf7f2",
+        "background": "#F8F5F0",
         "background_gradient": "",
-        "text_color": "#3c2815",
-        "heading_color": "",
-        "heading_gradient": "",
-        "testimonial_card_background": "",
-        "testimonial_card_text_color": ""
+        "text_color": "#2C1A0E"
       }
     },
     "newsletter_section": {
       "type": "newsletter",
       "settings": {
         "full_width": false,
-        "show_icon": true,
         "title": "Restez au courant",
         "content": "<p>Nouveautés, offres exclusives et petites attentions — directement dans votre boîte courriel. On n'envoie jamais de spam, promis.</p>",
         "button_text": "S'inscrire",
-        "subtext": "",
-        "background": "#3c2815",
+        "background": "#1A1209",
         "background_gradient": "",
-        "text_color": "#faf7f2",
-        "button_background": "",
-        "button_text_color": ""
+        "text_color": "#F5EDE0"
       }
     },
     "faq_section": {
@@ -408,24 +361,12 @@
       ],
       "settings": {
         "full_width": false,
-        "subheading": "",
         "title": "Questions fréquentes",
-        "content": "<p>Use this text to share information about your product or shipping policies.</p>",
-        "team_avatar_width": 160,
-        "support_hours": "Our customer support is available Monday to Friday: 8am-8:30pm.",
-        "answer_time": "Average answer time: 24h",
-        "button_text": "",
-        "button_url": "",
-        "text_position": "center",
-        "background": "#faf7f2",
+        "background": "#F8F5F0",
         "background_gradient": "",
-        "text_color": "#3c2815",
-        "heading_color": "",
-        "heading_gradient": "",
-        "button_background": "",
-        "button_text_color": "",
-        "accordion_background": "",
-        "accordion_text_color": ""
+        "text_color": "#2C1A0E",
+        "accordion_background": "#EDE5D8",
+        "accordion_text_color": "#2C1A0E"
       }
     }
   },

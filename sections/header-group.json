@@ -1,1 +1,85 @@
-{"type":"header","name":"Header group","sections":{"announcement-bar":{"type":"announcement-bar","blocks":{"message_GdmHML":{"type":"message","settings":{"text":"Free shipping across NL on orders over $59","url":""}},"message":{"type":"message","settings":{"text":"30 day Money Back Guarantee","url":""}},"message_bDMPbb":{"type":"message","settings":{"text":"Designed in Utrecht","url":""}}},"block_order":["message_GdmHML","message","message_bDMPbb"],"settings":{"enable_sticky":true,"autoplay":true,"cycle_speed":4,"text_size":"text-xs","navigation_mode":"arrows","scrolling_speed":20,"background":"#e8dece","background_gradient":"","text_color":"#593f15"}},"header":{"type":"header","settings":{"enable_sticky":true,"hide_on_scroll":false,"logo_max_width":210,"logo_mobile_max_width":135,"menu":"main-menu","sidebar_menu":"","secondary_menu":"","menu_open_trigger":"click","opening_from":"bottom","layout":"logo_left_navigation_center","show_social_media":true,"show_locale_selector":true,"show_country_selector":true,"show_country_flag":true,"show_country_name":false,"transparent_header_text_color":"#ffffff","reduce_padding":false,"background_opacity":100,"background_blur_radius":0}}},"order":["announcement-bar","header"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg_shipping": {
+          "type": "message",
+          "settings": {
+            "text": "🇨🇦 Livraison gratuite partout au Québec",
+            "url": ""
+          }
+        },
+        "msg_retour": {
+          "type": "message",
+          "settings": {
+            "text": "Retour gratuit sous 30 jours — sans questions",
+            "url": ""
+          }
+        },
+        "msg_boutique": {
+          "type": "message",
+          "settings": {
+            "text": "Une petite boutique québécoise, pour de vraies femmes",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "msg_shipping",
+        "msg_retour",
+        "msg_boutique"
+      ],
+      "settings": {
+        "enable_sticky": true,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_size": "text-xs",
+        "navigation_mode": "arrows",
+        "scrolling_speed": 20,
+        "background": "#1A1209",
+        "background_gradient": "",
+        "text_color": "#F5EDE0"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "enable_sticky": true,
+        "hide_on_scroll": false,
+        "logo_max_width": 210,
+        "logo_mobile_max_width": 140,
+        "menu": "main-menu",
+        "sidebar_menu": "",
+        "secondary_menu": "",
+        "menu_open_trigger": "click",
+        "opening_from": "bottom",
+        "layout": "logo_left_navigation_center",
+        "show_social_media": true,
+        "show_locale_selector": false,
+        "show_country_selector": true,
+        "show_country_flag": true,
+        "show_country_name": false,
+        "transparent_header_text_color": "#ffffff",
+        "reduce_padding": false,
+        "background_opacity": 100,
+        "background_blur_radius": 0
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}
