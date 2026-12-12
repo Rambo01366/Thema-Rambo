@@ -68,8 +68,8 @@ Supported variables
         {%- endif -%}
       </compare-at-price>
 
-      {%- assign savings_amount = variant.compare_at_price | minus: variant.price -%}
-      <span class="save-badge">Save {{ savings_amount | money_with_currency }}</span>
+       minus: variant.price -%}| minus: variant.price -%}
+       minus: variant.price -%}| minus: variant.price -%}
     {%- endif -%}
   {%- elsif line_item != blank -%}
     {%- comment -%}
@@ -98,8 +98,6 @@ Supported variables
         {%- endif -%}
       </compare-at-price>
 
-      {%- assign savings_amount = line_item.original_line_price | minus: line_item.final_line_price -%}
-      <span class="save-badge">Save {{ savings_amount | money_with_currency }}</span>
     {%- endif -%}
   {%- else -%}
     {%- comment -%}
@@ -134,8 +132,6 @@ Supported variables
           {%- endif -%}
         </compare-at-price>
 
-        {%- assign savings_amount = cheapest_variant.compare_at_price | minus: cheapest_variant.price -%}
-        <span class="save-badge">Save {{ savings_amount | money_with_currency }}</span>
       {%- else -%}
         <sale-price class="{{ regular_price_classes }}">
           <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
@@ -163,8 +159,6 @@ Supported variables
         {%- endif -%}
       </compare-at-price>
 
-      {%- assign savings_amount = product.compare_at_price | minus: product.price -%}
-      <span class="save-badge">Save {{ savings_amount | money_with_currency }}</span>
     {%- elsif product.price_varies -%}
       {%- capture price_min -%}
         {%- if settings.currency_code_enabled -%}
