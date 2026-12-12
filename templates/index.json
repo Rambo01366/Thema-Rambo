@@ -211,7 +211,7 @@
     "featured_products": {
       "type": "featured-collection",
       "settings": {
-        "collection": "frontpage",
+        "collection": "maglioni-cardigan",
         "products": [],
         "full_width": true,
         "stack_products": false,

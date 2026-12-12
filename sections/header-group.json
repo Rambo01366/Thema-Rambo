@@ -48,9 +48,9 @@
         "text_size": "text-xs",
         "navigation_mode": "arrows",
         "scrolling_speed": 20,
-        "background": "#2C1A0E",
+        "background": "#2c1a0e",
         "background_gradient": "linear-gradient(90deg, #2C1A0E 0%, #4A3222 30%, #5C3D2A 50%, #4A3222 70%, #2C1A0E 100%)",
-        "text_color": "#F5EDE0"
+        "text_color": "#f5ede0"
       }
     },
     "header": {
@@ -58,6 +58,7 @@
       "settings": {
         "enable_sticky": true,
         "hide_on_scroll": false,
+        "logo": "shopify://shop_images/Kaching_Cart_-_Maison_Elise_Quebec_Logo.png",
         "logo_max_width": 210,
         "logo_mobile_max_width": 140,
         "menu": "main-menu",
