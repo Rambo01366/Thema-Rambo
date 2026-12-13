@@ -41,7 +41,7 @@
     "success_color": "#2D5A27",
     "header_background": "#FAF9F6",
     "header_text_color": "#2C1A0E",
-    "footer_background": "#5C3D2A",
+    "footer_background": "#3D2518",
     "footer_text_color": "#F5EDE0",
     "primary_button_background": "#722F37",
     "primary_button_text_color": "#FFFFFF",
@@ -82,7 +82,7 @@
     "checkout_accent_color": "#722F37",
     "checkout_button_color": "#722F37",
     "easysize_one_click_integration": true,
-    "footer_background_gradient": "linear-gradient(90deg, #3D2518 0%, #6B4830 30%, #7A5438 50%, #6B4830 70%, #3D2518 100%)",
+    "footer_background_gradient": "linear-gradient(135deg, #2A1810 0%, #4D3320 20%, #6B4830 40%, #8B6940 50%, #6B4830 60%, #4D3320 80%, #2A1810 100%)",
     "content_for_index": []
   },
   "presets": {
