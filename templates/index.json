@@ -111,6 +111,7 @@
         "usp_3",
         "usp_4"
       ],
+      "disabled": true,
       "settings": {
         "full_width": true,
         "stack_on_mobile": false,
