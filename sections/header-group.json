@@ -48,9 +48,9 @@
         "text_size": "text-xs",
         "navigation_mode": "arrows",
         "scrolling_speed": 20,
-        "background": "#5C3D2A",
-        "background_gradient": "linear-gradient(90deg, #3D2518 0%, #6B4830 30%, #7A5438 50%, #6B4830 70%, #3D2518 100%)",
-        "text_color": "#F5EDE0"
+        "background": "#5c3d2a",
+        "background_gradient": "linear-gradient(90deg, rgba(61, 37, 24, 1), rgba(107, 72, 48, 1) 30%, rgba(122, 84, 56, 1) 50%, rgba(107, 72, 48, 1) 70%, rgba(61, 37, 24, 1) 100%)",
+        "text_color": "#f5ede0"
       }
     },
     "header": {
@@ -58,6 +58,7 @@
       "settings": {
         "enable_sticky": true,
         "hide_on_scroll": false,
+        "logo": "shopify://shop_images/Maison_Elise_Quebec_Logo_b62a9517-f46d-402a-8fae-b12327150d08.png",
         "logo_max_width": 210,
         "logo_mobile_max_width": 140,
         "menu": "main-menu",
