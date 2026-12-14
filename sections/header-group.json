@@ -11,31 +11,6 @@
   "type": "header",
   "name": "Header group",
   "sections": {
-    "header": {
-      "type": "header",
-      "settings": {
-        "enable_sticky": true,
-        "hide_on_scroll": false,
-        "logo": "shopify://shop_images/06abdf69-fff1-49b2-9015-883bc0756c8c.png",
-        "logo_max_width": 210,
-        "logo_mobile_max_width": 140,
-        "menu": "main-menu",
-        "sidebar_menu": "",
-        "secondary_menu": "",
-        "menu_open_trigger": "click",
-        "opening_from": "bottom",
-        "layout": "logo_left_navigation_center",
-        "show_social_media": true,
-        "show_locale_selector": false,
-        "show_country_selector": true,
-        "show_country_flag": true,
-        "show_country_name": false,
-        "transparent_header_text_color": "#ffffff",
-        "reduce_padding": false,
-        "background_opacity": 100,
-        "background_blur_radius": 0
-      }
-    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -75,7 +50,32 @@
         "scrolling_speed": 20,
         "background": "#5c3d2a",
         "background_gradient": "linear-gradient(90deg, rgba(61, 37, 24, 1), rgba(107, 72, 48, 1) 28%, rgba(140, 83, 51, 1) 49%, rgba(107, 72, 48, 1) 72%, rgba(61, 37, 24, 1) 100%)",
-        "text_color": "#FFFFFF"
+        "text_color": "#ffffff"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "enable_sticky": true,
+        "hide_on_scroll": false,
+        "logo": "shopify://shop_images/06abdf69-fff1-49b2-9015-883bc0756c8c.png",
+        "logo_max_width": 210,
+        "logo_mobile_max_width": 140,
+        "menu": "main-menu",
+        "sidebar_menu": "",
+        "secondary_menu": "",
+        "menu_open_trigger": "click",
+        "opening_from": "bottom",
+        "layout": "logo_left_navigation_center",
+        "show_social_media": true,
+        "show_locale_selector": false,
+        "show_country_selector": true,
+        "show_country_flag": true,
+        "show_country_name": false,
+        "transparent_header_text_color": "#ffffff",
+        "reduce_padding": false,
+        "background_opacity": 100,
+        "background_blur_radius": 0
       }
     }
   },
