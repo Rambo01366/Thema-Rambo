@@ -14,18 +14,22 @@
 </style>
 {%- endif -%}
 
+
 <style>
   .footer-dropdown summary { list-style: none; }
   .footer-dropdown summary::-webkit-details-marker { display: none; }
   .footer-dropdown[open] summary svg { transform: rotate(180deg); }
   .footer-dropdown summary:hover { opacity: 0.7; }
   @media screen and (min-width: 1000px) {
-    .footer-dropdown { pointer-events: none; }
+    .footer-dropdown summary { pointer-events: none; }
     .footer-dropdown summary svg { display: none; }
     .footer-dropdown summary p { cursor: default; }
-    .footer-dropdown > ul { display: block !important; margin-top: 12px; }
+  }
+  @media screen and (max-width: 999px) {
+    .footer-dropdown summary p { cursor: pointer; }
   }
 </style>
+
 <div class="footer">
   <div class="container">
     <div class="footer__wrapper">
@@ -195,6 +199,21 @@
   </div>
 </div>
 
+
+<script>
+  (function() {
+    function handleFooterDropdowns() {
+      var dd = document.querySelectorAll(".footer-dropdown");
+      var desk = window.innerWidth >= 1000;
+      dd.forEach(function(d) {
+        if (desk) { d.setAttribute("open", ""); }
+        else { d.removeAttribute("open"); }
+      });
+    }
+    handleFooterDropdowns();
+    window.addEventListener("resize", handleFooterDropdowns);
+  })();
+</script>
 {% schema %}
 {
   "name": "Footer",
