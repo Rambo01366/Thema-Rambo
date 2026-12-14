@@ -51,6 +51,26 @@
         "background_gradient": ""
       }
     },
+    "osa_text_banner_aFaAr9": {
+      "type": "osa-text-banner",
+      "name": "Tekstbanner",
+      "settings": {
+        "text": "Livraison gratuite partout au Québec 🇨🇦",
+        "icon_left": "",
+        "icon_right": "",
+        "bold": true,
+        "uppercase": false,
+        "text_align": "center",
+        "font_size": 16,
+        "font_size_mobile": 14,
+        "padding_top": 14,
+        "padding_bottom": 14,
+        "full_width": true,
+        "background_color": "#EDE5D8",
+        "background_gradient": "linear-gradient(228deg, rgba(61, 37, 24, 1) 5%, rgba(140, 83, 51, 1) 52%, rgba(61, 37, 24, 1) 94%)",
+        "text_color": "#f5ede0"
+      }
+    },
     "trustpilot_reviews_slider_xDeYeQ": {
       "type": "trustpilot_reviews_slider",
       "blocks": {
@@ -680,6 +700,7 @@
   },
   "order": [
     "hero_slideshow",
+    "osa_text_banner_aFaAr9",
     "trustpilot_reviews_slider_xDeYeQ",
     "usp_icons",
     "collecties",
