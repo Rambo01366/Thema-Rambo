@@ -1,0 +1,63 @@
+<script>
+(function(){
+  if (window.__osaDots) return; window.__osaDots = true;
+  var SEL = '.osa-lc__grid, .osa-pg__grid';
+  var KEY = 'osaScroll:' + location.pathname;
+
+  function tracks(){ return document.querySelectorAll(SEL); }
+
+  function initDots(){
+    tracks().forEach(function(track){
+      if (track.dataset.dots) return; track.dataset.dots = '1';
+      var dots = track.parentNode.querySelector('.osa-slider-dots');
+      if (!dots) return;
+      var n = track.children.length;
+      for (var i = 0; i < n; i++) dots.appendChild(document.createElement('span'));
+      function update(){
+        var max = track.scrollWidth - track.clientWidth;
+        var idx = max > 0 ? Math.round(track.scrollLeft / max * (n - 1)) : 0;
+        for (var j = 0; j < n; j++) dots.children[j].classList.toggle('is-on', j === idx);
+      }
+      track.addEventListener('scroll', update, { passive: true });
+      track._osaUpdate = update;
+      update();
+    });
+  }
+
+  function save(){
+    try {
+      var d = { y: window.scrollY || window.pageYOffset, x: [] };
+      tracks().forEach(function(t){ d.x.push(t.scrollLeft); });
+      sessionStorage.setItem(KEY, JSON.stringify(d));
+    } catch(e) {}
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('.osa-lc__card, .osa-pg__card')) save();
+  }, true);
+  window.addEventListener('pagehide', save);
+
+  function restore(force){
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var isBack = force || (nav && nav.type === 'back_forward');
+    if (!isBack) return;
+    var d; try { d = JSON.parse(sessionStorage.getItem(KEY)); } catch(e) {}
+    if (!d) return;
+    var stopped = false;
+    function stop(){ stopped = true; }
+    ['touchstart','wheel','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev, stop, { once: true, passive: true }); });
+    function apply(){
+      if (stopped) return;
+      tracks().forEach(function(t, i){
+        if (d.x[i] != null) { t.scrollLeft = d.x[i]; if (t._osaUpdate) t._osaUpdate(); }
+      });
+      if (Math.abs((window.scrollY || 0) - d.y) > 2) window.scrollTo(0, d.y);
+    }
+    apply();
+    [80, 250, 600, 1200, 2000].forEach(function(ms){ setTimeout(apply, ms); });
+  }
+
+  function init(){ initDots(); restore(false); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('pageshow', function(e){ if (e.persisted) restore(true); });
+})();
+</script>
