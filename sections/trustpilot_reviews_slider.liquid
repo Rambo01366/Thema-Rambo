@@ -1163,7 +1163,11 @@ For inquiries or permissions, contact daniel@section.store
                 </div>
                 <div class="testimonials-slide-bottom-{{ section.id }}">
                   {% if block.settings.author_date != blank %}
-                    <p class="testimonials-slide-author-date-{{ section.id }}">{{ block.settings.author_date }}</p>
+                    <div class="testimonials-slide-author-date-{{ section.id }}" style="text-align: center;">
+                      {% assign author_parts = block.settings.author_date | split: " · " %}
+                      <p style="font-weight: bold; margin: 0;">{{ author_parts[0] }}</p>
+                      {% if author_parts[1] %}<p style="margin: 4px 0 0 0; font-size: 0.85em; opacity: 0.8;">{{ author_parts[1] }}</p>{% endif %}
+                    </div>
                   {% endif %}
                 </div>
               </div>
