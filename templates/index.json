@@ -58,54 +58,54 @@
           "type": "slide",
           "settings": {
             "stars_count": 5,
-            "heading": "I love it! 😍",
-            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
-            "author_date": "Cathrine"
+            "heading": "Exactement comme sur la photo",
+            "text": "J'étais pas sûre de commander en ligne, mais quand j'ai reçu le colis, c'était exactement comme sur les photos. Le tissu est doux, la coupe tombe bien. J'ai même commandé un deuxième dans une autre couleur.",
+            "author_date": "Diane L. · Trois-Rivières, QC"
           }
         },
         "slide_d7JwYh": {
           "type": "slide",
           "settings": {
             "stars_count": 5,
-            "heading": "I love it! 😍",
-            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
-            "author_date": "Cathrine"
+            "heading": "Mon amie en voulait un pareil",
+            "text": "Ma voisine m'a demandé où j'avais acheté mon chandail. Elle trouvait que ça faisait chic sans avoir l'air forcé. Je lui ai envoyé le lien le soir même. On a maintenant le même, dans deux couleurs différentes.",
+            "author_date": "Monique B. · Sherbrooke, QC"
           }
         },
         "slide_8HtgtK": {
           "type": "slide",
           "settings": {
             "stars_count": 5,
-            "heading": "I love it! 😍",
-            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
-            "author_date": "Cathrine"
+            "heading": "Enfin une boutique honnête",
+            "text": "Ce que j'aime avec Maison Élise, c'est qu'ils décrivent les produits comme ils sont vraiment. Pas de surprises. Le manteau que j'ai reçu est exactement ce que j'attendais — bonne qualité, belles finitions.",
+            "author_date": "Francine D. · Lévis, QC"
           }
         },
         "slide_V7G4ba": {
           "type": "slide",
           "settings": {
             "stars_count": 5,
-            "heading": "I love it! 😍",
-            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
-            "author_date": "Cathrine"
+            "heading": "J'ai commencé par un, maintenant j'en ai quatre",
+            "text": "Mon premier achat, c'était juste pour essayer. Mais le tissu était tellement confortable que j'en ai racheté trois autres depuis. C'est rare de trouver des vêtements qui gardent leur forme après plusieurs lavages.",
+            "author_date": "Sylvie R. · Repentigny, QC"
           }
         },
         "slide_UXTGFD": {
           "type": "slide",
           "settings": {
-            "stars_count": 5,
-            "heading": "I love it! 😍",
-            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
-            "author_date": "Cathrine"
+            "stars_count": 4,
+            "heading": "Ils ont réglé ça tout de suite",
+            "text": "J'avais commandé la mauvaise taille. J'ai écrit un courriel et en moins de 24 heures, c'était arrangé. Pas de formulaire compliqué, pas d'attente. Juste quelqu'un de gentil qui a réglé ça vite.",
+            "author_date": "Louise T. · Drummondville, QC"
           }
         },
         "slide_dYqP8L": {
           "type": "slide",
           "settings": {
-            "stars_count": 5,
-            "heading": "I love it! 😍",
-            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
-            "author_date": "Cathrine"
+            "stars_count": 4,
+            "heading": "Contente d'acheter d'ici",
+            "text": "J'essaie d'acheter québécois quand c'est possible. Avec Maison Élise, je sais que mon argent reste ici et que je reçois quelque chose de beau en retour. La livraison était rapide en plus.",
+            "author_date": "Hélène G. · Gatineau, QC"
           }
         }
       },
@@ -119,7 +119,7 @@
       ],
       "name": "Custom Testimonial",
       "settings": {
-        "heading": "Our customers tell it better than we do!",
+        "heading": "Nos clientes le disent mieux que nous",
         "heading_custom": false,
         "heading_font": "josefin_sans_n4",
         "heading_size": 40,
