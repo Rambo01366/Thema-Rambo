@@ -1122,11 +1122,11 @@ For inquiries or permissions, contact daniel@section.store
                               </defs>
                             </svg>
                           {% endif %}
-                          {% if card_stars > 4 %}
+                          {% if card_stars > 0 %}
                             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                               {% if card_stars == 4.5 %}
                                 <defs>
-                                  <linearGradient id="grad{{ section.id }}5">
+                                  <linearGradient id="grad{{ section.id }}c5{{ forloop.index }}">
                                     <stop offset="0%" stop-color="{{ stars_bg_color }}" />
                                     <stop offset="50%" stop-color="{{ stars_bg_color }}" />
                                     <stop offset="50%" stop-color="#DDDDDD" />
@@ -1134,7 +1134,7 @@ For inquiries or permissions, contact daniel@section.store
                                   </linearGradient>
                                 </defs>
                               {% endif %}
-                              <rect width="32" height="32" fill="{% if card_stars == 4.5 %}url(#grad{{ section.id }}5){% else %}{{ stars_bg_color }}{% endif %}"/>
+                              <rect width="32" height="32" fill="{% if card_stars == 4.5 %}url(#grad{{ section.id }}c5{{ forloop.index }}){% elsif card_stars > 4 %}{{ stars_bg_color }}{% else %}#DDDDDD{% endif %}"/>
                               <g clip-path="url(#clip0_25_4)">
                               <path d="M9.20283 27L16.001 21.807L22.7972 27L20.2018 18.596L27 13.403H18.5984L16.001 5L13.4037 13.403H5L11.7982 18.596L9.20283 27Z" fill="{{ stars_color }}"/>
                               </g>
