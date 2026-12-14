@@ -51,63 +51,202 @@
         "background_gradient": ""
       }
     },
-    "testimonials": {
-      "type": "testimonials",
+    "trustpilot_reviews_slider_xDeYeQ": {
+      "type": "trustpilot_reviews_slider",
       "blocks": {
-        "review_1": {
-          "type": "testimonial",
+        "slide_UbgzME": {
+          "type": "slide",
           "settings": {
-            "round_avatar": true,
-            "show_rating": true,
-            "rating": 5,
-            "author": "Marie-Claude, Sherbrooke",
-            "title": "Exactement comme sur les photos",
-            "content": "<p>La qualité est exactement comme sur les photos. Le tissu est doux et la coupe est parfaite. Je recommande à toutes mes amies.</p>"
+            "stars_count": 5,
+            "heading": "I love it! 😍",
+            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+            "author_date": "Cathrine"
           }
         },
-        "review_2": {
-          "type": "testimonial",
+        "slide_d7JwYh": {
+          "type": "slide",
           "settings": {
-            "round_avatar": true,
-            "show_rating": true,
-            "rating": 5,
-            "author": "Diane, Trois-Rivières",
-            "title": "Enfin une vraie boutique",
-            "content": "<p>Enfin une boutique qui comprend ce que je cherche. Pas de mauvaises surprises — le chandail est encore plus beau en vrai.</p>"
+            "stars_count": 5,
+            "heading": "I love it! 😍",
+            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+            "author_date": "Cathrine"
           }
         },
-        "review_3": {
-          "type": "testimonial",
+        "slide_8HtgtK": {
+          "type": "slide",
           "settings": {
-            "round_avatar": true,
-            "show_rating": true,
-            "rating": 5,
-            "author": "Lise, Rive-Nord",
-            "title": "Retour gratuit m'a convaincue",
-            "content": "<p>J'avais peur de commander en ligne mais le retour gratuit m'a convaincue. Résultat : j'ai tout gardé. Merci Maison Élise!</p>"
+            "stars_count": 5,
+            "heading": "I love it! 😍",
+            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+            "author_date": "Cathrine"
+          }
+        },
+        "slide_V7G4ba": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "I love it! 😍",
+            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+            "author_date": "Cathrine"
+          }
+        },
+        "slide_UXTGFD": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "I love it! 😍",
+            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+            "author_date": "Cathrine"
+          }
+        },
+        "slide_dYqP8L": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "I love it! 😍",
+            "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+            "author_date": "Cathrine"
           }
         }
       },
       "block_order": [
-        "review_1",
-        "review_2",
-        "review_3"
+        "slide_UbgzME",
+        "slide_d7JwYh",
+        "slide_8HtgtK",
+        "slide_V7G4ba",
+        "slide_UXTGFD",
+        "slide_dYqP8L"
       ],
+      "name": "Custom Testimonial",
       "settings": {
+        "heading": "Our customers tell it better than we do!",
+        "heading_custom": false,
+        "heading_font": "josefin_sans_n4",
+        "heading_size": 40,
+        "heading_size_mobile": 24,
+        "heading_height": 130,
+        "heading_align": "center",
+        "rating_text": "Excellent",
+        "rating_text_custom": false,
+        "rating_text_font": "josefin_sans_n4",
+        "rating_text_size": 24,
+        "rating_text_size_mobile": 20,
+        "rating_text_height": 130,
+        "rating_text_mt": 16,
+        "rating": 4.7,
+        "rating_hide": false,
+        "rating_text_hide": false,
+        "rating_align": "center",
+        "stars_count": 5,
+        "stars_size": 28,
+        "stars_size_mobile": 24,
+        "stars_align": "center",
+        "text": "<p>based on <strong>1 067</strong> reviews</p>",
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 20,
+        "text_size_mobile": 16,
+        "text_height": 130,
+        "text_align": "center",
+        "text_mt": 16,
+        "slider_width": 80,
+        "slider_view": 3,
+        "slider_view_mobile": 1.2,
+        "slider_gap": 20,
+        "slider_gap_mobile": 20,
+        "slider_mt": 36,
+        "card_padding_vertical": 32,
+        "card_padding_vertical_mobile": 24,
+        "card_padding_horizontal": 40,
+        "card_padding_horizontal_mobile": 24,
+        "card_radius": 16,
+        "card_border_thickness": 0,
+        "card_shadow": true,
+        "card_heading_custom": false,
+        "card_heading_font": "josefin_sans_n4",
+        "card_heading_size": 24,
+        "card_heading_size_mobile": 20,
+        "card_heading_height": 130,
+        "card_heading_align": "center",
+        "card_heading_mt": 16,
+        "card_text_custom": false,
+        "card_text_font": "josefin_sans_n4",
+        "card_text_size": 14,
+        "card_text_size_mobile": 14,
+        "card_text_height": 150,
+        "card_text_align": "center",
+        "card_text_mt": 16,
+        "card_text_more": "View More",
+        "card_text_less": "View Less",
+        "card_count_words": 20,
+        "card_author_date_text_custom": false,
+        "card_author_date_text_font": "josefin_sans_n4",
+        "card_author_date_text_size": 16,
+        "card_author_date_text_size_mobile": 16,
+        "card_author_date_text_height": 130,
+        "card_author_date_text_align": "center",
+        "card_author_date_text_mt": 16,
+        "arrow_size": 50,
+        "arrow_size_mobile": 50,
+        "arrow_icon_size": 28,
+        "arrow_icon_size_mobile": 28,
+        "arrow_border_thickness": 0,
+        "arrow_show_desktop": true,
+        "arrow_show_mobile": false,
+        "dots_size": 12,
+        "dots_size_mobile": 12,
+        "dots_show_desktop": false,
+        "dots_show_mobile": false,
+        "button": "View All",
+        "button_url": "",
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 16,
+        "button_size_mobile": 14,
+        "button_height": 100,
+        "button_align": "center",
+        "button_mt": 16,
+        "button_padding_vertical": 20,
+        "button_padding_horizontal": 16,
+        "button_radius": 8,
+        "button_border_thickness": 0,
+        "button_color": "#FFFFFF",
+        "button_hover_color": "#FFFFFF",
+        "button_bg_color": "#000000",
+        "button_bg_hover_color": "#000000",
+        "button_border_color": "#000000",
+        "button_border_hover_color": "#000000",
+        "card_bg_color": "#FFFFFF",
+        "card_border_color": "#000000",
+        "card_shadow_color": "#00B67A",
+        "card_heading_color": "#000000",
+        "card_text_color": "#000000",
+        "card_author_date_text_color": "#000000",
+        "arrow_color": "#000000",
+        "arrow_hover_color": "#000000",
+        "arrow_bg_color": "#FFFFFF",
+        "arrow_bg_hover_color": "#FFFFFF",
+        "arrow_border_color": "#FFFFFF",
+        "arrow_border_hover_color": "#FFFFFF",
+        "dots_color": "#000000",
+        "heading_color": "#000000",
+        "rating_text_color": "#000000",
+        "stars_bg_color": "#00B67A",
+        "stars_color": "#FFFFFF",
+        "text_color": "#000000",
+        "background_color": "#FFFFFF",
+        "background_gradient": "linear-gradient(180deg, rgba(206, 239, 199, 1), rgba(255, 255, 255, 1) 100%)",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
         "full_width": true,
-        "stack_testimonials": false,
-        "subheading": "",
-        "title": "Ce que nos clientes en disent",
-        "content": "",
-        "link_url": "",
-        "link_text": "",
-        "background": "#faf9f6",
-        "background_gradient": "",
-        "text_color": "#2c1a0e",
-        "heading_color": "",
-        "heading_gradient": "",
-        "testimonial_card_background": "",
-        "testimonial_card_text_color": ""
+        "content_width": 120,
+        "border_thickness": 0,
+        "lazy": true
       }
     },
     "usp_icons": {
@@ -313,6 +452,65 @@
         "button_text_color": ""
       }
     },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "review_1": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Marie-Claude, Sherbrooke",
+            "title": "Exactement comme sur les photos",
+            "content": "<p>La qualité est exactement comme sur les photos. Le tissu est doux et la coupe est parfaite. Je recommande à toutes mes amies.</p>"
+          }
+        },
+        "review_2": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Diane, Trois-Rivières",
+            "title": "Enfin une vraie boutique",
+            "content": "<p>Enfin une boutique qui comprend ce que je cherche. Pas de mauvaises surprises — le chandail est encore plus beau en vrai.</p>"
+          }
+        },
+        "review_3": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Lise, Rive-Nord",
+            "title": "Retour gratuit m'a convaincue",
+            "content": "<p>J'avais peur de commander en ligne mais le retour gratuit m'a convaincue. Résultat : j'ai tout gardé. Merci Maison Élise!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_testimonials": false,
+        "subheading": "",
+        "title": "Ce que nos clientes en disent",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "#faf9f6",
+        "background_gradient": "",
+        "text_color": "#2c1a0e",
+        "heading_color": "",
+        "heading_gradient": "",
+        "testimonial_card_background": "",
+        "testimonial_card_text_color": ""
+      }
+    },
     "faq_section": {
       "type": "faq",
       "blocks": {
@@ -380,16 +578,114 @@
         "accordion_background": "#ede5d8",
         "accordion_text_color": "#2c1a0e"
       }
+    },
+    "osa_testimonials_jhAxtU": {
+      "type": "osa-testimonials",
+      "blocks": {
+        "review_8R6jQw": {
+          "type": "review",
+          "settings": {
+            "show_verified": true,
+            "stars": 5,
+            "title": "Une expérience fantastique!",
+            "text": "La qualité des produits est exceptionnelle. Je vais certainement commander à nouveau.",
+            "name": "Sophie P.",
+            "location": "Montréal, QC",
+            "dark_card": false
+          }
+        },
+        "review_CxaF7f": {
+          "type": "review",
+          "settings": {
+            "show_verified": true,
+            "stars": 5,
+            "title": "Vraiment satisfaite!",
+            "text": "Le manteau est encore plus beau que sur les photos. La qualité est excellente et très confortable.",
+            "name": "Diane T.",
+            "location": "Trois-Rivières, QC",
+            "dark_card": false
+          }
+        },
+        "review_HJEzHf": {
+          "type": "review",
+          "settings": {
+            "show_verified": true,
+            "stars": 4,
+            "title": "Maison Élise à 100 %!",
+            "text": "Le tissu est beau, les coupes sont élégantes et confortables. Livraison rapide.",
+            "name": "Lisa R.",
+            "location": "Québec, QC",
+            "dark_card": false
+          }
+        },
+        "review_7kHAeF": {
+          "type": "review",
+          "settings": {
+            "show_verified": true,
+            "stars": 5,
+            "title": "Service impeccable",
+            "text": "J'ai commandé pour la première fois et je ne suis pas déçue. Les détails sont soignés.",
+            "name": "Marie-Claude D.",
+            "location": "Sherbrooke, QC",
+            "dark_card": false
+          }
+        },
+        "review_FFVj8f": {
+          "type": "review",
+          "settings": {
+            "show_verified": true,
+            "stars": 5,
+            "title": "Contente de l'avoir fait!",
+            "text": "J'hésitais à dépenser 160 $ mais la qualité est incroyable et la coupe est parfaite.",
+            "name": "Étienne T.",
+            "location": "Laval, QC",
+            "dark_card": false
+          }
+        },
+        "review_QRrhQt": {
+          "type": "review",
+          "settings": {
+            "show_verified": true,
+            "stars": 5,
+            "title": "Retour gratuit = oui facile",
+            "text": "Le remboursement intégral m'a convaincue. Résultat: j'ai tout gardé!",
+            "name": "Nathalie B.",
+            "location": "Gatineau, QC",
+            "dark_card": true
+          }
+        }
+      },
+      "block_order": [
+        "review_8R6jQw",
+        "review_CxaF7f",
+        "review_HJEzHf",
+        "review_7kHAeF",
+        "review_FFVj8f",
+        "review_QRrhQt"
+      ],
+      "name": "Témoignages Maison Élise",
+      "settings": {
+        "subheading": "Ce que nos clientes disent",
+        "heading": "Adoré par tous, partout",
+        "rating_text": "4,7/5 — Plus de 1 274 avis",
+        "rating_value": 5,
+        "verified_text": "Achat vérifié",
+        "columns": 3,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
     }
   },
   "order": [
     "hero_slideshow",
-    "testimonials",
+    "trustpilot_reviews_slider_xDeYeQ",
     "usp_icons",
     "collecties",
     "featured_products",
     "merkverhaal",
     "newsletter_section",
-    "faq_section"
+    "testimonials",
+    "faq_section",
+    "osa_testimonials_jhAxtU"
   ]
 }
