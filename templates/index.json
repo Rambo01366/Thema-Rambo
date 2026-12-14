@@ -26,7 +26,7 @@
             "button_text": "Magasinez la collection",
             "button_link": "shopify://collections/all",
             "text_color": "#ffffff",
-            "button_background": "#722f37",
+            "button_background": "#673C25",
             "button_text_color": "#ffffff",
             "overlay_color": "#3c2815",
             "overlay_opacity": 30,
@@ -435,7 +435,7 @@
             "size": "xl",
             "text": "En savoir plus",
             "url": "",
-            "background": "",
+            "background": "#77452B",
             "text_color": ""
           }
         }
