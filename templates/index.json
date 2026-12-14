@@ -66,7 +66,7 @@
         "padding_top": 14,
         "padding_bottom": 14,
         "full_width": true,
-        "background_color": "#EDE5D8",
+        "background_color": "#ede5d8",
         "background_gradient": "linear-gradient(228deg, rgba(61, 37, 24, 1) 5%, rgba(140, 83, 51, 1) 52%, rgba(61, 37, 24, 1) 94%)",
         "text_color": "#f5ede0"
       }
@@ -144,7 +144,7 @@
         "heading_font": "josefin_sans_n4",
         "heading_size": 40,
         "heading_size_mobile": 24,
-        "heading_height": 130,
+        "heading_height": 120,
         "heading_align": "center",
         "rating_text": "Excellent",
         "rating_text_custom": false,
