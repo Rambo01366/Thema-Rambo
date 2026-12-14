@@ -14,6 +14,12 @@
 </style>
 {%- endif -%}
 
+<style>
+  .footer-dropdown summary { list-style: none; }
+  .footer-dropdown summary::-webkit-details-marker { display: none; }
+  .footer-dropdown[open] summary svg { transform: rotate(180deg); }
+  .footer-dropdown summary:hover { opacity: 0.7; }
+</style>
 <div class="footer">
   <div class="container">
     <div class="footer__wrapper">
@@ -51,17 +57,21 @@
               {%- when 'links' -%}
                 {%- if block.settings.menu != blank -%}
                   <div class="footer__block footer__block--menu" {{ block.shopify_attributes }}>
-                    {%- if block.settings.show_menu_title -%}
-                      <p class="bold">{{ block.settings.menu_title | default: block.settings.menu.title }}</p>
-                    {%- endif -%}
-
-                    <ul class="v-stack gap-3" role="list">
-                      {%- for link in block.settings.menu.links -%}
-                        <li>
-                          <a href="{{ link.url }}" class="inline-block link-faded break-all">{{ link.title }}</a>
-                        </li>
-                      {%- endfor -%}
-                    </ul>
+                    <details class="footer-dropdown">
+                      <summary class="footer-dropdown__toggle">
+                        <p class="bold" style="margin: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between;">
+                          {{ block.settings.menu_title | default: block.settings.menu.title }}
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="transition: transform 0.3s;"><path d="M4 6l4 4 4-4"/></svg>
+                        </p>
+                      </summary>
+                      <ul class="v-stack gap-3" role="list" style="margin-top: 12px;">
+                        {%- for link in block.settings.menu.links -%}
+                          <li>
+                            <a href="{{ link.url }}" class="inline-block link-faded break-all">{{ link.title }}</a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </details>
                   </div>
                 {%- endif -%}
 
