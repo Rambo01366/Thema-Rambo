@@ -431,7 +431,7 @@
         "verhaal_button": {
           "type": "button",
           "settings": {
-            "style": "outline",
+            "style": "fill",
             "size": "xl",
             "text": "En savoir plus",
             "url": "",
