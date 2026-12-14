@@ -15,6 +15,8 @@
         "slide_hero": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png",
+            "mobile_image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png",
             "content_max_width": 640,
             "mobile_text_position": "place-self-center text-center",
             "desktop_text_position": "sm:place-self-center sm:text-center",
@@ -24,10 +26,12 @@
             "button_text": "Magasinez la collection",
             "button_link": "shopify://collections/all",
             "text_color": "#ffffff",
-            "button_background": "#722F37",
+            "button_background": "#722f37",
             "button_text_color": "#ffffff",
-            "overlay_color": "#3C2815",
-            "overlay_opacity": 30
+            "overlay_color": "#3c2815",
+            "overlay_opacity": 30,
+            "background": "",
+            "background_gradient": ""
           }
         }
       },
@@ -43,7 +47,8 @@
         "transition_type": "fade_with_text",
         "autoplay": false,
         "cycle_speed": 6,
-        "background": "#FAF9F6"
+        "background": "#faf9f6",
+        "background_gradient": ""
       }
     },
     "usp_icons": {
@@ -56,7 +61,8 @@
             "mobile_icon_width": 24,
             "icon_width": 24,
             "icon_background_type": "none",
-            "icon_color": "#722F37",
+            "icon_background": "",
+            "icon_color": "#722f37",
             "title": "Livraison gratuite",
             "content": "<p>Partout au Québec avec Postes Canada</p>"
           }
@@ -68,7 +74,8 @@
             "mobile_icon_width": 24,
             "icon_width": 24,
             "icon_background_type": "none",
-            "icon_color": "#722F37",
+            "icon_background": "",
+            "icon_color": "#722f37",
             "title": "Retour gratuit sous 30 jours",
             "content": "<p>Sans questions, sans frais</p>"
           }
@@ -80,7 +87,8 @@
             "mobile_icon_width": 24,
             "icon_width": 24,
             "icon_background_type": "none",
-            "icon_color": "#722F37",
+            "icon_background": "",
+            "icon_color": "#722f37",
             "title": "On vous répond en 24 h",
             "content": "<p>Une vraie personne, pas un robot</p>"
           }
@@ -92,7 +100,8 @@
             "mobile_icon_width": 24,
             "icon_width": 24,
             "icon_background_type": "none",
-            "icon_color": "#722F37",
+            "icon_background": "",
+            "icon_color": "#722f37",
             "title": "Paiement sécurisé",
             "content": "<p>Interac, Visa, Mastercard</p>"
           }
@@ -104,6 +113,7 @@
         "usp_3",
         "usp_4"
       ],
+      "disabled": true,
       "settings": {
         "full_width": true,
         "stack_on_mobile": false,
@@ -111,9 +121,9 @@
         "heading_tag": "h6",
         "text_alignment": "center",
         "icon_spacing": "small",
-        "background": "#EDE5D8",
+        "background": "#ede5d8",
         "background_gradient": "",
-        "text_color": "#2C1A0E"
+        "text_color": "#2c1a0e"
       }
     },
     "collecties": {
@@ -163,8 +173,17 @@
     "featured_products": {
       "type": "osa-product-grid",
       "settings": {
-        "collection": "frontpage",
-        "products_count": 8
+        "heading": "Les favorites",
+        "collection": "maglioni-cardigan",
+        "products_count": 8,
+        "columns": 4,
+        "image_ratio": "4 / 5",
+        "show_badge": true,
+        "badge_text": "ÉCONOMISEZ",
+        "show_view_all": true,
+        "button_label": "Tout voir",
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "merkverhaal": {
@@ -180,7 +199,9 @@
           "type": "heading",
           "settings": {
             "text": "Maison Élise",
-            "heading_tag": "h2"
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
           }
         },
         "verhaal_text": {
@@ -193,8 +214,11 @@
           "type": "button",
           "settings": {
             "style": "outline",
+            "size": "xl",
             "text": "En savoir plus",
-            "url": ""
+            "url": "",
+            "background": "",
+            "text_color": ""
           }
         }
       },
@@ -208,9 +232,9 @@
         "full_width": false,
         "content_width": "small",
         "text_position": "center",
-        "background": "#EDE5D8",
+        "background": "#ede5d8",
         "background_gradient": "",
-        "text_color": "#2C1A0E"
+        "text_color": "#2c1a0e"
       }
     },
     "testimonials": {
@@ -219,6 +243,7 @@
         "review_1": {
           "type": "testimonial",
           "settings": {
+            "round_avatar": true,
             "show_rating": true,
             "rating": 5,
             "author": "Marie-Claude, Sherbrooke",
@@ -229,6 +254,7 @@
         "review_2": {
           "type": "testimonial",
           "settings": {
+            "round_avatar": true,
             "show_rating": true,
             "rating": 5,
             "author": "Diane, Trois-Rivières",
@@ -239,6 +265,7 @@
         "review_3": {
           "type": "testimonial",
           "settings": {
+            "round_avatar": true,
             "show_rating": true,
             "rating": 5,
             "author": "Lise, Rive-Nord",
@@ -254,24 +281,36 @@
       ],
       "settings": {
         "full_width": true,
+        "stack_testimonials": true,
         "subheading": "",
         "title": "Ce que nos clientes en disent",
         "content": "",
-        "background": "#FAF9F6",
+        "link_url": "",
+        "link_text": "",
+        "background": "#faf9f6",
         "background_gradient": "",
-        "text_color": "#2C1A0E"
+        "text_color": "#2c1a0e",
+        "heading_color": "",
+        "heading_gradient": "",
+        "testimonial_card_background": "",
+        "testimonial_card_text_color": ""
       }
     },
     "newsletter_section": {
       "type": "newsletter",
+      "disabled": true,
       "settings": {
         "full_width": false,
+        "show_icon": true,
         "title": "Restez au courant",
         "content": "<p>Nouveautés, offres exclusives et petites attentions — directement dans votre boîte courriel. On n'envoie jamais de spam, promis.</p>",
         "button_text": "S'inscrire",
-        "background": "#1A1209",
+        "subtext": "",
+        "background": "#1a1209",
         "background_gradient": "",
-        "text_color": "#F5EDE0"
+        "text_color": "#f5ede0",
+        "button_background": "",
+        "button_text_color": ""
       }
     },
     "faq_section": {
@@ -322,12 +361,24 @@
       ],
       "settings": {
         "full_width": false,
+        "subheading": "",
         "title": "Questions fréquentes",
-        "background": "#F8F5F0",
+        "content": "<p>Use this text to share information about your product or shipping policies.</p>",
+        "team_avatar_width": 160,
+        "support_hours": "Our customer support is available Monday to Friday: 8am-8:30pm.",
+        "answer_time": "Average answer time: 24h",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "#f8f5f0",
         "background_gradient": "",
-        "text_color": "#2C1A0E",
-        "accordion_background": "#EDE5D8",
-        "accordion_text_color": "#2C1A0E"
+        "text_color": "#2c1a0e",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ede5d8",
+        "accordion_text_color": "#2c1a0e"
       }
     }
   },
