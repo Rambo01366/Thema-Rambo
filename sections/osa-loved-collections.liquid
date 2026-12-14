@@ -1,10 +1,22 @@
 {%- comment -%}
-  "Nos collections préférées": kaarten met foto + naam + pijl. Foto = eigen foto, anders collectiefoto, anders eerste productfoto. Op mobiel: swipebare slider.
+  "Nos collections préférées": kaarten met foto + naam + pijl.
+  Backward-compatible: werkt met zowel "label" als "title" in block settings,
+  en met zowel "heading" als "title" in section settings.
+  Foto = eigen foto (image_picker), anders collectiefoto, anders eerste productfoto.
+  Op mobiel: swipebare slider.
 {%- endcomment -%}
-<section class="osa-lc" id="OsaLovedCollections-{{ section.id }}" style="--osa-lc-pt: {{ section.settings.padding_top }}px; --osa-lc-pb: {{ section.settings.padding_bottom }}px;">
+
+{%- liquid
+  assign section_heading = section.settings.heading
+  if section_heading == blank
+    assign section_heading = section.settings.title
+  endif
+-%}
+
+<section class="osa-lc" id="OsaLovedCollections-{{ section.id }}" style="--osa-lc-pt: {{ section.settings.padding_top | default: 56 }}px; --osa-lc-pb: {{ section.settings.padding_bottom | default: 56 }}px;">
   <div class="osa-lc__inner">
-    {%- if section.settings.heading != blank -%}
-      <h2 class="osa-lc__heading">{{ section.settings.heading }}</h2>
+    {%- if section_heading != blank -%}
+      <h2 class="osa-lc__heading">{{ section_heading }}</h2>
     {%- endif -%}
     <div class="osa-lc__grid">
       {%- for block in section.blocks -%}
@@ -14,9 +26,12 @@
           if img == blank and col != blank
             assign img = col.featured_image
           endif
-          assign label = block.settings.label
-          if label == blank and col != blank
-            assign label = col.title
+          assign card_label = block.settings.label
+          if card_label == blank
+            assign card_label = block.settings.title
+          endif
+          if card_label == blank and col != blank
+            assign card_label = col.title
           endif
           assign url = '#'
           if col != blank
@@ -26,12 +41,12 @@
         <a class="osa-lc__card" href="{{ url }}" {{ block.shopify_attributes }}>
           <div class="osa-lc__media">
             {%- if img != blank -%}
-              {{ img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, 70vw', alt: label }}
+              {{ img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, 70vw', alt: card_label }}
             {%- else -%}
               {{ 'collection-1' | placeholder_svg_tag: 'osa-lc__placeholder' }}
             {%- endif -%}
           </div>
-          <span class="osa-lc__label">{{ label }} <span aria-hidden="true">&rarr;</span></span>
+          <span class="osa-lc__label">{{ card_label }} <span aria-hidden="true">&rarr;</span></span>
         </a>
       {%- endfor -%}
     </div>
