@@ -1,0 +1,174 @@
+{%- liquid
+  assign bg = section.settings.background_color
+  assign bg_grad = section.settings.background_gradient
+  assign text_color = section.settings.text_color
+  assign text = section.settings.text
+  assign font_size = section.settings.font_size
+  assign font_size_mobile = section.settings.font_size_mobile
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+  assign full_width = section.settings.full_width
+  assign text_align = section.settings.text_align
+  assign bold = section.settings.bold
+  assign uppercase = section.settings.uppercase
+  assign icon_left = section.settings.icon_left
+  assign icon_right = section.settings.icon_right
+-%}
+
+<style>
+  .osa-text-banner-{{ section.id }} {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: {{ padding_top }}px 20px {{ padding_bottom }}px;
+    background: {{ bg }};
+    {% if bg_grad != blank %}background: {{ bg_grad }};{% endif %}
+    text-align: {{ text_align }};
+  }
+
+  .osa-text-banner-{{ section.id }} p {
+    margin: 0;
+    color: {{ text_color }};
+    font-size: {{ font_size_mobile }}px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    {% if bold %}font-weight: 600;{% endif %}
+    {% if uppercase %}text-transform: uppercase;{% endif %}
+  }
+
+  .osa-text-banner-{{ section.id }} .osa-banner-icon {
+    margin: 0 8px;
+    font-size: {{ font_size_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .osa-text-banner-{{ section.id }} p,
+    .osa-text-banner-{{ section.id }} .osa-banner-icon {
+      font-size: {{ font_size }}px;
+    }
+  }
+</style>
+
+<div class="osa-text-banner-{{ section.id }}">
+  <p>
+    {%- if icon_left != blank -%}<span class="osa-banner-icon">{{ icon_left }}</span>{%- endif -%}
+    {{ text }}
+    {%- if icon_right != blank -%}<span class="osa-banner-icon">{{ icon_right }}</span>{%- endif -%}
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "Tekstbanner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Tekst",
+      "default": "Livraison gratuite partout au Québec 🇨🇦"
+    },
+    {
+      "type": "text",
+      "id": "icon_left",
+      "label": "Icoon links (emoji)",
+    },
+    {
+      "type": "text",
+      "id": "icon_right",
+      "label": "Icoon rechts (emoji)",
+    },
+    {
+      "type": "checkbox",
+      "id": "bold",
+      "label": "Vetgedrukt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase",
+      "label": "Hoofdletters",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Tekst uitlijning",
+      "default": "center",
+      "options": [
+        { "label": "Links", "value": "left" },
+        { "label": "Midden", "value": "center" },
+        { "label": "Rechts", "value": "right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Tekstgrootte",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Tekstgrootte mobiel",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Ruimte boven",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Ruimte onder",
+      "default": 14
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Volledige breedte",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Achtergrondkleur",
+      "default": "#3c2815"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Achtergrond verloop"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Tekstkleur",
+      "default": "#f5ede0"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tekstbanner"
+    }
+  ]
+}
+{% endschema %}
