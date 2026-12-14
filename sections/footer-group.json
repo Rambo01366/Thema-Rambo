@@ -91,41 +91,60 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "image_width": 150,
-            "heading_size": "h6",
-            "title": "Restez au courant",
-            "content": "<p>Nouveautés, petites attentions et offres réservées à notre communauté — directement dans votre boîte courriel.</p>"
+            "heading": "Abonnez-vous à notre infolettre et recevez nos nouveautés et offres en primeur!",
+            "text": "",
+            "placeholder": "Adresse courriel",
+            "button_label": "M'abonner",
+            "note": "",
+            "open_by_default": false
           }
         },
-        "text": {
+        "menu": {
+          "type": "menu",
+          "settings": {
+            "title": "",
+            "menu": "footer"
+          }
+        },
+        "opening": {
           "type": "text",
           "settings": {
-            "title": "Maison Élise",
-            "content": "<p><strong>Maison Élise</strong></p><p>Une petite boutique québécoise pour les femmes qui savent ce qu'elles aiment. Des vêtements confortables, élégants et faits pour durer.</p>",
-            "enable_follow_on_shop": false
+            "title": "Heures d'ouverture",
+            "text": "<p><strong>Heures d'ouverture</strong></p><p><strong>Lundi au vendredi :</strong> 9 h à 17 h<br/><strong>Samedi :</strong> 10 h à 17 h<br/><strong>Dimanche :</strong> Fermé</p>"
           }
         },
-        "links": {
-          "type": "links",
+        "service": {
+          "type": "text",
           "settings": {
-            "menu": "footer",
-            "show_menu_title": true,
-            "menu_title": "Politiques"
+            "title": "Service à la clientèle",
+            "text": "<p><strong>Service à la clientèle </strong>♡<br/>Une question? N'hésitez pas à nous écrire.</p>"
           }
         }
       },
       "block_order": [
         "newsletter",
-        "text",
-        "links"
+        "menu",
+        "opening",
+        "service"
       ],
       "settings": {
-        "show_social_media": false,
+        "eyebrow": "",
+        "title": "",
+        "text": "",
+        "brand_text": "",
+        "show_social": false,
+        "social_label_1": "Instagram",
+        "social_link_1": "",
+        "social_label_2": "TikTok",
+        "social_link_2": "",
+        "social_label_3": "Pinterest",
+        "social_link_3": "",
+        "show_language_selector": false,
+        "show_currency_selector": false,
         "show_payment_icons": true,
-        "show_country_selector": true,
-        "show_country_flag": true,
-        "show_country_name": false,
-        "show_locale_selector": false
+        "show_copyright": false,
+        "copyright_text": "Tous droits réservés.",
+        "show_powered_by": false
       }
     }
   },
