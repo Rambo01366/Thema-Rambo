@@ -231,11 +231,11 @@
         "dots_color": "#000000",
         "heading_color": "#000000",
         "rating_text_color": "#000000",
-        "stars_bg_color": "#00B67A",
+        "stars_bg_color": "#9A6743",
         "stars_color": "#FFFFFF",
         "text_color": "#000000",
         "background_color": "#FFFFFF",
-        "background_gradient": "linear-gradient(180deg, rgba(206, 239, 199, 1), rgba(255, 255, 255, 1) 100%)",
+        "background_gradient": "linear-gradient(180deg, rgba(237, 229, 216, 1), rgba(255, 255, 255, 1) 100%)",
         "border_color": "#000000",
         "margin_top": 0,
         "margin_bottom": 0,
@@ -663,6 +663,7 @@
         "review_FFVj8f",
         "review_QRrhQt"
       ],
+      "disabled": true,
       "name": "Témoignages Maison Élise",
       "settings": {
         "subheading": "Ce que nos clientes disent",
