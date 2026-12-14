@@ -59,7 +59,7 @@
         "icon_left": "",
         "icon_right": "",
         "bold": true,
-        "uppercase": false,
+        "uppercase": true,
         "text_align": "center",
         "font_size": 16,
         "font_size_mobile": 14,
