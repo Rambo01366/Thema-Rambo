@@ -193,15 +193,13 @@
         "col_chandails_h"
       ],
       "settings": {
+        "heading": "Shop collections",
+        "title": "NOS COLLECTIONS PRÉFÉRÉES",
+        "collections_per_row": 4,
         "full_width": false,
         "stack_collections": false,
         "collections_per_row_mobile": "2",
-        "collections_per_row": 4,
         "show_progress_bar": true,
-        "subheading": "",
-        "title": "NOS COLLECTIONS PRÉFÉRÉES",
-        "content": "",
-        "link_url": "",
         "link_text": "",
         "background": "#faf9f6",
         "background_gradient": "",
@@ -347,6 +345,7 @@
     },
     "newsletter_section": {
       "type": "newsletter",
+      "disabled": true,
       "settings": {
         "full_width": false,
         "show_icon": true,

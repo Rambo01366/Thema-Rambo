@@ -80,9 +80,9 @@
         "heading_tag": "h6",
         "text_alignment": "center",
         "icon_spacing": "small",
-        "background": "#EDE5D8",
+        "background": "#ede5d8",
         "background_gradient": "",
-        "text_color": "#2C1A0E"
+        "text_color": "#2c1a0e"
       }
     },
     "footer": {
@@ -101,7 +101,7 @@
           "type": "text",
           "settings": {
             "title": "Maison Élise",
-            "content": "<p><strong>Maison Élise</strong></p><p>Une petite boutique québécoise pour les femmes qui savent ce qu'elles aiment. Des vêtements confortables, élégants et faits pour durer.</p><p><a href=\"mailto:bonjour@maison-elise.com\">bonjour@maison-elise.com</a></p>",
+            "content": "<p><strong>Maison Élise</strong></p><p>Une petite boutique québécoise pour les femmes qui savent ce qu'elles aiment. Des vêtements confortables, élégants et faits pour durer.</p>",
             "enable_follow_on_shop": false
           }
         },
