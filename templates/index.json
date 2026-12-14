@@ -494,6 +494,7 @@
         "review_2",
         "review_3"
       ],
+      "disabled": true,
       "settings": {
         "full_width": true,
         "stack_testimonials": false,
