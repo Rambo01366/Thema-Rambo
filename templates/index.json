@@ -430,7 +430,7 @@
         "full_width": false,
         "content_width": "small",
         "text_position": "center",
-        "background": "#ede5d8",
+        "background": "#FBF9F6",
         "background_gradient": "",
         "text_color": "#2c1a0e"
       }
@@ -569,7 +569,7 @@
         "button_text": "",
         "button_url": "",
         "text_position": "center",
-        "background": "#f8f5f0",
+        "background": "#FBF9F6",
         "background_gradient": "",
         "text_color": "#2c1a0e",
         "heading_color": "",
