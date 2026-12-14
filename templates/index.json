@@ -51,6 +51,65 @@
         "background_gradient": ""
       }
     },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "review_1": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Marie-Claude, Sherbrooke",
+            "title": "Exactement comme sur les photos",
+            "content": "<p>La qualité est exactement comme sur les photos. Le tissu est doux et la coupe est parfaite. Je recommande à toutes mes amies.</p>"
+          }
+        },
+        "review_2": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Diane, Trois-Rivières",
+            "title": "Enfin une vraie boutique",
+            "content": "<p>Enfin une boutique qui comprend ce que je cherche. Pas de mauvaises surprises — le chandail est encore plus beau en vrai.</p>"
+          }
+        },
+        "review_3": {
+          "type": "testimonial",
+          "settings": {
+            "round_avatar": true,
+            "show_rating": true,
+            "rating": 5,
+            "author": "Lise, Rive-Nord",
+            "title": "Retour gratuit m'a convaincue",
+            "content": "<p>J'avais peur de commander en ligne mais le retour gratuit m'a convaincue. Résultat : j'ai tout gardé. Merci Maison Élise!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_testimonials": false,
+        "subheading": "",
+        "title": "Ce que nos clientes en disent",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "#faf9f6",
+        "background_gradient": "",
+        "text_color": "#2c1a0e",
+        "heading_color": "",
+        "heading_gradient": "",
+        "testimonial_card_background": "",
+        "testimonial_card_text_color": ""
+      }
+    },
     "usp_icons": {
       "type": "text-with-icons",
       "blocks": {
@@ -237,65 +296,6 @@
         "text_color": "#2c1a0e"
       }
     },
-    "testimonials": {
-      "type": "testimonials",
-      "blocks": {
-        "review_1": {
-          "type": "testimonial",
-          "settings": {
-            "round_avatar": true,
-            "show_rating": true,
-            "rating": 5,
-            "author": "Marie-Claude, Sherbrooke",
-            "title": "Exactement comme sur les photos",
-            "content": "<p>La qualité est exactement comme sur les photos. Le tissu est doux et la coupe est parfaite. Je recommande à toutes mes amies.</p>"
-          }
-        },
-        "review_2": {
-          "type": "testimonial",
-          "settings": {
-            "round_avatar": true,
-            "show_rating": true,
-            "rating": 5,
-            "author": "Diane, Trois-Rivières",
-            "title": "Enfin une vraie boutique",
-            "content": "<p>Enfin une boutique qui comprend ce que je cherche. Pas de mauvaises surprises — le chandail est encore plus beau en vrai.</p>"
-          }
-        },
-        "review_3": {
-          "type": "testimonial",
-          "settings": {
-            "round_avatar": true,
-            "show_rating": true,
-            "rating": 5,
-            "author": "Lise, Rive-Nord",
-            "title": "Retour gratuit m'a convaincue",
-            "content": "<p>J'avais peur de commander en ligne mais le retour gratuit m'a convaincue. Résultat : j'ai tout gardé. Merci Maison Élise!</p>"
-          }
-        }
-      },
-      "block_order": [
-        "review_1",
-        "review_2",
-        "review_3"
-      ],
-      "settings": {
-        "full_width": true,
-        "stack_testimonials": true,
-        "subheading": "",
-        "title": "Ce que nos clientes en disent",
-        "content": "",
-        "link_url": "",
-        "link_text": "",
-        "background": "#faf9f6",
-        "background_gradient": "",
-        "text_color": "#2c1a0e",
-        "heading_color": "",
-        "heading_gradient": "",
-        "testimonial_card_background": "",
-        "testimonial_card_text_color": ""
-      }
-    },
     "newsletter_section": {
       "type": "newsletter",
       "disabled": true,
@@ -384,11 +384,11 @@
   },
   "order": [
     "hero_slideshow",
+    "testimonials",
     "usp_icons",
     "collecties",
     "featured_products",
     "merkverhaal",
-    "testimonials",
     "newsletter_section",
     "faq_section"
   ]
