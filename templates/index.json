@@ -35,9 +35,7 @@
           }
         }
       },
-      "block_order": [
-        "slide_hero"
-      ],
+      "block_order": ["slide_hero"],
       "settings": {
         "full_width": true,
         "allow_transparent_header": false,
@@ -129,14 +127,7 @@
           }
         }
       },
-      "block_order": [
-        "slide_UbgzME",
-        "slide_d7JwYh",
-        "slide_8HtgtK",
-        "slide_V7G4ba",
-        "slide_UXTGFD",
-        "slide_dYqP8L"
-      ],
+      "block_order": ["slide_UbgzME","slide_d7JwYh","slide_8HtgtK","slide_V7G4ba","slide_UXTGFD","slide_dYqP8L"],
       "name": "Custom Testimonial",
       "settings": {
         "heading": "Nos clientes le disent mieux que nous",
@@ -325,12 +316,7 @@
           }
         }
       },
-      "block_order": [
-        "usp_1",
-        "usp_2",
-        "usp_3",
-        "usp_4"
-      ],
+      "block_order": ["usp_1","usp_2","usp_3","usp_4"],
       "disabled": true,
       "settings": {
         "full_width": true,
@@ -376,12 +362,7 @@
           }
         }
       },
-      "block_order": [
-        "col_1",
-        "col_2",
-        "col_3",
-        "col_4"
-      ],
+      "block_order": ["col_1","col_2","col_3","col_4"],
       "settings": {
         "heading": "Nos collections préférées",
         "padding_top": 56,
@@ -440,12 +421,7 @@
           }
         }
       },
-      "block_order": [
-        "verhaal_sub",
-        "verhaal_heading",
-        "verhaal_text",
-        "verhaal_button"
-      ],
+      "block_order": ["verhaal_sub","verhaal_heading","verhaal_text","verhaal_button"],
       "settings": {
         "full_width": false,
         "content_width": "small",
@@ -509,11 +485,7 @@
           }
         }
       },
-      "block_order": [
-        "review_1",
-        "review_2",
-        "review_3"
-      ],
+      "block_order": ["review_1","review_2","review_3"],
       "disabled": true,
       "settings": {
         "full_width": true,
@@ -567,17 +539,11 @@
           "type": "item",
           "settings": {
             "title": "Comment vous contacter?",
-            "content": "<p>Envoyez-nous un courriel à bonjour@maison-elise.com — on vous répond dans les 24 heures. Toujours une vraie personne, jamais un robot.</p>"
+            "content": "<p>Écrivez-nous à osayrus.nl@gmail.com — on vous répond dans les 24 heures. Toujours une vraie personne, jamais un robot.</p>"
           }
         }
       },
-      "block_order": [
-        "faq_1",
-        "faq_2",
-        "faq_3",
-        "faq_4",
-        "faq_5"
-      ],
+      "block_order": ["faq_1","faq_2","faq_3","faq_4","faq_5"],
       "settings": {
         "full_width": false,
         "subheading": "",
@@ -676,14 +642,7 @@
           }
         }
       },
-      "block_order": [
-        "review_8R6jQw",
-        "review_CxaF7f",
-        "review_HJEzHf",
-        "review_7kHAeF",
-        "review_FFVj8f",
-        "review_QRrhQt"
-      ],
+      "block_order": ["review_8R6jQw","review_CxaF7f","review_HJEzHf","review_7kHAeF","review_FFVj8f","review_QRrhQt"],
       "disabled": true,
       "name": "Témoignages Maison Élise",
       "settings": {
