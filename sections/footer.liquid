@@ -19,6 +19,12 @@
   .footer-dropdown summary::-webkit-details-marker { display: none; }
   .footer-dropdown[open] summary svg { transform: rotate(180deg); }
   .footer-dropdown summary:hover { opacity: 0.7; }
+  @media screen and (min-width: 1000px) {
+    .footer-dropdown { pointer-events: none; }
+    .footer-dropdown summary svg { display: none; }
+    .footer-dropdown summary p { cursor: default; }
+    .footer-dropdown > ul { display: block !important; margin-top: 12px; }
+  }
 </style>
 <div class="footer">
   <div class="container">
