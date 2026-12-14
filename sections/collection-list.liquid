@@ -32,6 +32,40 @@ CSS
       --collection-list-grid: {% if section.settings.stack_collections %}auto / repeat({{ section.settings.collections_per_row }}, minmax(0, 1fr)){% else %}auto / auto-flow calc(var(--container-inner-width) / {{ section.settings.collections_per_row }} - (var(--grid-gutter) / {{ section.settings.collections_per_row }} * {{ section.settings.collections_per_row | minus: 1 }})){% endif %};
     }
   }
+
+  /* Custom: equal-height collection cards with text below image */
+  .shopify-section--collection-list .collection-card .content-over-media {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden;
+  }
+  .shopify-section--collection-list .collection-card .content-over-media > img,
+  .shopify-section--collection-list .collection-card .content-over-media > .zoom-image {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .shopify-section--collection-list .collection-card__content-wrapper {
+    position: relative !important;
+    place-self: unset !important;
+    padding: 16px 12px;
+    background: #FAF9F6;
+    text-align: center !important;
+  }
+  .shopify-section--collection-list .collection-card__content-wrapper svg {
+    display: none;
+  }
+  .shopify-section--collection-list .collection-card__content-wrapper p {
+    color: #2C1A0E !important;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .shopify-section--collection-list .content-over-media::after {
+    display: none !important;
+  }
 </style>
 
 {%- comment -%}
