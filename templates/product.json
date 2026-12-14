@@ -76,13 +76,13 @@
           "type": "liquid",
           "disabled": true,
           "settings": {
-            "liquid": "<style>\n  .blink {\n    animation: blink-animation 1.5s steps(5, start) infinite;\n    color: red;\n    display: inline-block; /* Display as inline-block */\n    vertical-align: middle; /* Align vertically to middle */\n    font-size: 10px; /* Set font size */\n  }\n\n  @keyframes blink-animation {\n    to {\n      visibility: hidden;\n    }\n  }\n\n  .red-div {\n    /* background-color: #ffcccc; */ /* Background removed */\n    padding: 2px 10px; /* 6px vertical, 10px horizontal */\n    border-radius: 8px; /* Rounded corners */\n    display: inline-block; /* Display as inline-block */\n    text-align: center; /* Center align the content */\n    margin: 0 auto; /* Horizontally center the red-div */\n  }\n\n  .text {\n    display: inline-block; /* Display as inline-block */\n    vertical-align: middle; /* Align vertically to middle */\n    margin-left: 10px; /* Add some space between the dot and the text */\n    color: #AD0000; /* Text color */\n    font-weight: 500; /* Medium font weight */\n    font-size: 12px; /* Set font size */\n    text-align: justify; /* Justify the text to the center */\n  }\n</style>\n\n<div class=\"red-div\">\n  <div class=\"blink\">&#9679;</div>\n  <div class=\"text\">Low stock</div>\n</div>"
+            "liquid": "<style>.blink{animation:blink-animation 1.5s steps(5,start) infinite;color:red;display:inline-block;vertical-align:middle;font-size:10px}@keyframes blink-animation{to{visibility:hidden}}.red-div{padding:2px 10px;border-radius:8px;display:inline-block;text-align:center;margin:0 auto}.text{display:inline-block;vertical-align:middle;margin-left:10px;color:#AD0000;font-weight:500;font-size:12px;text-align:justify}</style><div class=\"red-div\"><div class=\"blink\">&#9679;</div><div class=\"text\">Low stock</div></div>"
           }
         },
         "liquid_BX3MJg": {
           "type": "liquid",
           "settings": {
-            "liquid": "<style>\n  .blink {\n    animation: blink-animation 1.5s steps(5, start) infinite;\n    color: red;\n    display: inline-block; /* Display as inline-block */\n    vertical-align: middle; /* Align vertically to middle */\n    font-size: 10px; /* Set font size */\n  }\n\n  @keyframes blink-animation {\n    to {\n      visibility: hidden;\n    }\n  }\n\n  .red-div {\n    /* background-color: #ffcccc; */ /* Background removed */\n    padding: 2px 10px; /* 6px vertical, 10px horizontal */\n    border-radius: 8px; /* Rounded corners */\n    display: inline-block; /* Display as inline-block */\n    text-align: center; /* Center align the content */\n    margin: 0 auto; /* Horizontally center the red-div */\n  }\n\n  .text {\n    display: inline-block; /* Display as inline-block */\n    vertical-align: middle; /* Align vertically to middle */\n    margin-left: 10px; /* Add some space between the dot and the text */\n    color: #AD0000; /* Text color */\n    font-weight: 500; /* Medium font weight */\n    font-size: 12px; /* Set font size */\n    text-align: justify; /* Justify the text to the center */\n  }\n</style>\n\n<div class=\"red-div\">\n  <div class=\"blink\">&#9679;</div>\n  <div class=\"text\">Stock limité</div>\n</div>"
+            "liquid": "<style>.blink{animation:blink-animation 1.5s steps(5,start) infinite;color:red;display:inline-block;vertical-align:middle;font-size:10px}@keyframes blink-animation{to{visibility:hidden}}.red-div{padding:2px 10px;border-radius:8px;display:inline-block;text-align:center;margin:0 auto}.text{display:inline-block;vertical-align:middle;margin-left:10px;color:#AD0000;font-weight:500;font-size:12px;text-align:justify}</style><div class=\"red-div\"><div class=\"blink\">&#9679;</div><div class=\"text\">Stock limité</div></div>"
           }
         },
         "quantity_selector": {
@@ -104,6 +104,12 @@
             "atc_button_text_color": "#ffffff",
             "payment_button_background": "",
             "payment_button_text_color": ""
+          }
+        },
+        "liquid_payicons": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{%render 'editable-payment-icons'%}"
           }
         },
         "liquid_UyP4ia": {
@@ -146,7 +152,7 @@
           "type": "liquid",
           "disabled": true,
           "settings": {
-            "liquid": "<div class=\"red-sale-div\">\n  <p class=\"red-sale-para\">\n    MISE À JOUR : Pour nos 20 ans, profitez jusqu’à 70 % de rabais. Si votre taille peut encore être ajoutée au panier, l’article est toujours disponible !\n  </p>\n</div>"
+            "liquid": "<div class=\"red-sale-div\"><p class=\"red-sale-para\">MISE À JOUR : Pour nos 20 ans, profitez jusqu'à 70 % de rabais. Si votre taille peut encore être ajoutée au panier, l'article est toujours disponible !</p></div>"
           }
         },
         "description": {
@@ -172,6 +178,7 @@
         "quantity_selector",
         "liquid_WgmX7f",
         "buy_buttons",
+        "liquid_payicons",
         "liquid_UyP4ia",
         "liquid_b9AXdR",
         "collapsible_text_V7KbCr",
@@ -205,7 +212,7 @@
         "full_width": true,
         "remove_vertical_spacing": false,
         "remove_horizontal_spacing": false,
-        "liquid": "<style>\n  .tc-wrap{background:#fff;padding:60px 0;overflow:hidden;font-family:inherit}\n  .tc-inner{max-width:1400px;margin:0 auto;padding:0 20px}\n  .tc-header{text-align:center;margin-bottom:40px}\n  .tc-heading{margin:0;font-size:28px;color:#2C1A0E;font-weight:700;line-height:1.2}\n  .tc-sub{margin:12px 0 0;font-size:14px;color:#7a5a30;line-height:1.5}\n  .tc-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 20px 20px;margin:0 -20px}\n  .tc-track::-webkit-scrollbar{display:none}\n  .tc-card{flex:0 0 80%;max-width:80%;scroll-snap-align:start;background:#E8DECE;border-radius:20px;padding:20px;display:flex;flex-direction:column;box-sizing:border-box;min-height:180px}\n  .tc-badge{display:inline-flex;align-items:center;gap:6px;color:#2C1A0E;font-size:13px;font-weight:600;margin-bottom:14px;align-self:flex-start}\n  .tc-check{width:16px;height:16px;border-radius:50%;background:#2C1A0E;color:#E8DECE;display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1;flex-shrink:0}\n  .tc-text{color:#2C1A0E;font-size:14px;line-height:1.5;margin:0 0 20px;flex:1}\n  .tc-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}\n  .tc-author{color:#2C1A0E;font-size:14px;font-weight:600;margin:0 0 6px}\n  .tc-stars{color:#2C1A0E;font-size:14px;letter-spacing:1px;line-height:1}\n  .tc-avatar{width:52px;height:52px;min-width:52px;min-height:52px;max-width:52px;max-height:52px;border-radius:50%;flex-shrink:0;overflow:hidden;background:#2C1A0E;position:relative}\n  .tc-avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;position:absolute;top:0;left:0}\n  .tc-nav{display:flex;justify-content:center;gap:16px;margin-top:32px}\n  .tc-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #2C1A0E;background:transparent;color:#2C1A0E;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;line-height:1;padding:0;font-family:inherit}\n  .tc-arrow:hover{background:#2C1A0E;color:#E8DECE}\n  @media (min-width:750px){\n    .tc-heading{font-size:44px}.tc-sub{font-size:16px}\n    .tc-text{font-size:17px;line-height:1.6;margin-bottom:28px}\n    .tc-author{font-size:16px}.tc-stars{font-size:16px}\n    .tc-badge{font-size:14px;margin-bottom:18px}\n    .tc-card{flex:0 0 calc((100% - 40px) / 3);max-width:calc((100% - 40px) / 3);padding:28px;min-height:240px}\n    .tc-avatar{width:60px;height:60px;min-width:60px;min-height:60px;max-width:60px;max-height:60px}\n    .tc-track{gap:20px;padding:4px 0 20px;margin:0}\n  }\n</style>\n\n<div class=\"tc-wrap\">\n  <div class=\"tc-inner\">\n    <div class=\"tc-header\">\n      <h2 class=\"tc-heading\">De vraies femmes, comme vous</h2>\n      <p class=\"tc-sub\">Des clientes vérifiées au Québec. Leurs mots, pas les nôtres.</p>\n    </div>\n    <div class=\"tc-track\" id=\"tc-track-custom\">\n\n      <div class=\"tc-card\">\n        <span class=\"tc-badge\">Cliente vérifiée <span class=\"tc-check\">✓</span></span>\n        <p class=\"tc-text\">Le tissu est exactement comme sur les photos. Aucune mauvaise surprise à la réception.</p>\n        <div class=\"tc-footer\">\n          <div>\n            <p class=\"tc-author\">Marie-Claude, 58 — Sherbrooke</p>\n            <div class=\"tc-stars\">★★★★★</div>\n          </div>\n          <div class=\"tc-avatar\"><img src=\"https://cdn.shopify.com/s/files/1/0940/5192/6402/files/6.jpg?v=1778702660\" alt=\"Margaret\"></div>\n        </div>\n      </div>\n\n      <div class=\"tc-card\">\n        <span class=\"tc-badge\">Cliente vérifiée <span class=\"tc-check\">✓</span></span>\n        <p class=\"tc-text\">J'avais besoin de changer de taille, le service client a tout réglé le lendemain. Je ne m'y attendais pas.</p>\n        <div class=\"tc-footer\">\n          <div>\n            <p class=\"tc-author\">Diane, 54 — Trois-Rivières</p>\n            <div class=\"tc-stars\">★★★★★</div>\n          </div>\n          <div class=\"tc-avatar\"><img src=\"https://cdn.shopify.com/s/files/1/0940/5192/6402/files/2.jpg?v=1778702357\" alt=\"Jennifer\"></div>\n        </div>\n      </div>\n\n      <div class=\"tc-card\">\n        <span class=\"tc-badge\">Cliente vérifiée <span class=\"tc-check\">✓</span></span>\n        <p class=\"tc-text\">Acheté pour un dîner, je l'ai reporté la même semaine. Tient bien après plusieurs lavages aussi.</p>\n        <div class=\"tc-footer\">\n          <div>\n            <p class=\"tc-author\">Lise, 62 — Rive-Nord</p>\n            <div class=\"tc-stars\">★★★★☆</div>\n          </div>\n          <div class=\"tc-avatar\"><img src=\"https://cdn.shopify.com/s/files/1/0940/5192/6402/files/3.jpg?v=1778702357\" alt=\"Sue\"></div>\n        </div>\n      </div>\n\n      <div class=\"tc-card\">\n        <span class=\"tc-badge\">Cliente vérifiée <span class=\"tc-check\">✓</span></span>\n        <p class=\"tc-text\">Enfin quelque chose qui va à un vrai corps. Commandé en crème aussi.</p>\n        <div class=\"tc-footer\">\n          <div>\n            <p class=\"tc-author\">Nicole, 57 — Drummondville</p>\n            <div class=\"tc-stars\">★★★★★</div>\n          </div>\n          <div class=\"tc-avatar\"><img src=\"https://cdn.shopify.com/s/files/1/0940/5192/6402/files/4.jpg?v=1778702359\" alt=\"Helen\"></div>\n        </div>\n      </div>\n\n      <div class=\"tc-card\">\n        <span class=\"tc-badge\">Cliente vérifiée <span class=\"tc-check\">✓</span></span>\n        <p class=\"tc-text\">Troisième commande. Quelques-unes de mes amies ont commandé depuis aussi.</p>\n        <div class=\"tc-footer\">\n          <div>\n            <p class=\"tc-author\">Suzanne, 61 — Gatineau</p>\n            <div class=\"tc-stars\">★★★★☆</div>\n          </div>\n          <div class=\"tc-avatar\"><img src=\"https://cdn.shopify.com/s/files/1/0940/5192/6402/files/5.jpg?v=1778702358\" alt=\"Carolyn\"></div>\n        </div>\n      </div>\n\n    </div>\n\n    <div class=\"tc-nav\">\n      <button type=\"button\" class=\"tc-arrow\" onclick=\"document.getElementById('tc-track-custom').scrollBy({left:-440,behavior:'smooth'})\" aria-label=\"Previous\">‹</button>\n      <button type=\"button\" class=\"tc-arrow\" onclick=\"document.getElementById('tc-track-custom').scrollBy({left:440,behavior:'smooth'})\" aria-label=\"Next\">›</button>\n    </div>\n  </div>\n</div>",
+        "liquid": "",
         "background": "",
         "background_gradient": "",
         "text_color": ""
@@ -293,7 +300,7 @@
         "title": "Questions fréquentes",
         "content": "",
         "team_avatar_width": 160,
-        "support_hours": "Une autre question? Écrivez-nous à bonjour@maison-elise.com — on répond dans les 24 heures.",
+        "support_hours": "Une autre question? Écrivez-nous à osayrus.nl@gmail.com — on répond dans les 24 heures.",
         "answer_time": "",
         "button_text": "",
         "button_url": "",
