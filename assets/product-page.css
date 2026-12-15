@@ -3,7 +3,7 @@
 }
 article.product-gallery__item {
   padding: 40px 50px;
-  background: #fff;
+  background: #FAF9F6;
 }
 .product-shell {
   --product-radius-surface: var(--style-border-radius-theme);
@@ -81,7 +81,7 @@ article.product-gallery__item {
   position: relative;
   overflow: hidden;
   border-radius: var(--product-radius-surface);
-  background: color-mix(in srgb, var(--color-foreground) 4%, white);
+  background: color-mix(in srgb, var(--color-foreground) 4%, #FAF9F6);
   min-height: 440px;
   scroll-snap-align: start;
 }
