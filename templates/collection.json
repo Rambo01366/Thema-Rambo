@@ -31,8 +31,9 @@
         "tier_3"
       ],
       "settings": {
-        "eyebrow": "VENTE D'HIVER — OFFRE SPÉCIALE",
-        "heading": "Plus vous achetez, plus vous économisez",
+        "eyebrow": "HIVER 2026-2027 — SOLDES",
+        "heading": "Cet hiver, on vous a gardé les plus belles pièces.",
+        "text": "<p>Chaque saison, on fait notre sélection avec un regard neuf. Cet hiver, on a choisi des pièces chaudes, douces et élégantes — pensées pour affronter le froid québécois avec style. <em>Profitez-en avant qu'il ne soit trop tard.</em></p>",
         "footnote": "*Rabais appliqué automatiquement au panier. Non cumulable avec d'autres promotions.",
         "signature": "— L'équipe Maison Élise",
         "bg_color": "#FAF9F6"
