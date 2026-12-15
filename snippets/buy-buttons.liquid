@@ -73,4 +73,23 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', moveShip); else moveShip();
     })();
   </script>
+
+  {%- comment -%} Vente d'hiver gestaffeld kortingsbanner {%- endcomment -%}
+  <div class="me-sale-banner">
+    <p class="me-sale-banner__title">VENTE D'HIVER</p>
+    <div class="me-sale-banner__rows">
+      <p class="me-sale-banner__line"><span class="me-sale-banner__check">&#10003;</span> Ajoutez <strong>2 articles</strong> et obtenez <strong>10 % de rabais</strong></p>
+      <p class="me-sale-banner__line"><span class="me-sale-banner__check">&#10003;</span> Ajoutez <strong>3 articles</strong> et obtenez <strong>15 % de rabais</strong></p>
+      <p class="me-sale-banner__line"><span class="me-sale-banner__check">&#10003;</span> Ajoutez <strong>4 articles</strong> et obtenez <strong>20 % de rabais</strong></p>
+    </div>
+  </div>
+  <style>
+    .me-sale-banner { box-sizing: border-box; width: 100%; margin-top: 14px; padding: 18px 22px; background: #3D2518; border-radius: 8px; text-align: center; }
+    .me-sale-banner__title { margin: 0 0 10px; font-family: var(--font-heading-family); font-size: 16px; font-weight: 700; letter-spacing: .12em; color: #D4A76A; }
+    .me-sale-banner__rows { display: flex; flex-direction: column; gap: 6px; }
+    .me-sale-banner__line { margin: 0; font-size: 14px; color: #FFFFFF; line-height: 1.5; }
+    .me-sale-banner__line strong { color: #D4A76A; }
+    .me-sale-banner__check { color: #D4A76A; margin-right: 6px; font-size: 13px; }
+    @media (max-width: 749px) { .me-sale-banner { padding: 14px 16px; } .me-sale-banner__title { font-size: 14px; } .me-sale-banner__line { font-size: 13px; } }
+  </style>
 </div>
