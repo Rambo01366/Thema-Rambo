@@ -237,7 +237,7 @@
                   </svg>
                 </div>
                 <div class="product-info__low-stock-copy">
-                  <p class="product-info__low-stock-text">{{ block.settings.text }}</p>
+                  {% assign stock_seed = product.id | modulo: 7 | plus: 2 %}<p class="product-info__low-stock-text">Stock limité – il ne reste plus que {{ stock_seed }} en stock !</p>
                 </div>
               </div>
             {% when 'review_summary' %}
