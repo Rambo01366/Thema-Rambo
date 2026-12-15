@@ -14,15 +14,30 @@
       "blocks": {
         "tier_1": {
           "type": "tier",
-          "settings": {}
+          "settings": {
+            "qty": "2 articles",
+            "pct": "10 %",
+            "sub": "de rabais en plus",
+            "highlight": false
+          }
         },
         "tier_2": {
           "type": "tier",
-          "settings": {}
+          "settings": {
+            "qty": "2 articles",
+            "pct": "10 %",
+            "sub": "de rabais en plus",
+            "highlight": false
+          }
         },
         "tier_3": {
           "type": "tier",
-          "settings": {}
+          "settings": {
+            "qty": "2 articles",
+            "pct": "10 %",
+            "sub": "de rabais en plus",
+            "highlight": false
+          }
         }
       },
       "block_order": [
@@ -35,8 +50,11 @@
         "heading": "Cet hiver, on vous a gardé les plus belles pièces.",
         "text": "<p>Chaque saison, on fait notre sélection avec un regard neuf. Cet hiver, on a choisi des pièces chaudes, douces et élégantes — pensées pour affronter le froid québécois avec style. <em>Profitez-en avant qu'il ne soit trop tard.</em></p>",
         "footnote": "*Rabais appliqué automatiquement au panier. Non cumulable avec d'autres promotions.",
+        "footnote2": "",
         "signature": "— L'équipe Maison Élise",
-        "bg_color": "#FAF9F6"
+        "bg_color": "#faf9f6",
+        "padding_top": 36,
+        "padding_bottom": 44
       }
     },
     "main": {
@@ -54,12 +72,12 @@
         "story_image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png"
       }
     },
-    "me_trust": {
-      "type": "me-trust",
-      "settings": {}
-    },
     "me_faq": {
       "type": "me-faq",
+      "settings": {}
+    },
+    "me_trust": {
+      "type": "me-trust",
       "settings": {}
     }
   },
@@ -67,7 +85,7 @@
     "osa_sale_tiers",
     "main",
     "me_story",
-    "me_trust",
-    "me_faq"
+    "me_faq",
+    "me_trust"
   ]
 }
