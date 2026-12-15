@@ -1,0 +1,7 @@
+.product-info__color-swatch {
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+.product-info__color-swatch-label {
+  display: none !important;
+}

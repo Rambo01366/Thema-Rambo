@@ -1,0 +1,36 @@
+.product-sticky-bar[hidden] {
+  display: none !important;
+}
+
+.product-sticky-bar:not([hidden]) {
+  display: grid;
+  gap: 10px;
+}
+
+.product-sticky-bar__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-sticky-bar__variants {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.product-sticky-bar__select {
+  flex: 1 1 120px;
+  min-height: 42px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  border: 1px solid rgba(16, 24, 32, 0.16);
+  border-radius: var(--product-radius-button, 8px);
+  background: #fff;
+  color: inherit;
+}
+
+.product-sticky-bar__submit {
+  width: 100%;
+}
