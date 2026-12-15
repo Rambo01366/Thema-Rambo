@@ -135,7 +135,7 @@
           "type": "accordion",
           "settings": {
             "heading": "LIVRAISON GRATUITE",
-            "content": "<h3>LIVRAISON</h3><p>Chez <strong>Maison Élise</strong>, la <strong>livraison est gratuite et rapide</strong>.</p><p>Vous recevrez aussi un <strong>numéro de suivi</strong> dès que votre commande sera traitée, pour suivre votre colis en toute tranquillité.</p><h3>RETOURS</h3><p>On croit en la <strong>qualité de nos produits</strong> et, pour vous le prouver, on offre une <strong>garantie satisfait ou remboursé de 30 jours</strong> sur chaque achat.</p><p>Si vous n’êtes pas entièrement satisfait, il vous suffit de <strong>retourner l’article dans les 30 jours suivant sa réception</strong> pour obtenir un <strong>remboursement complet</strong>.</p>",
+            "content": "<h3>LIVRAISON</h3><p>Chez <strong>Maison Élise</strong>, la <strong>livraison est gratuite et rapide</strong>.</p><p>Vous recevrez aussi un <strong>numéro de suivi</strong> dès que votre commande sera traitée, pour suivre votre colis en toute tranquillité.</p><h3>RETOURS</h3><p>On croit en la <strong>qualité de nos produits</strong> et, pour vous le prouver, on offre une <strong>garantie satisfait ou remboursé de 30 jours</strong> sur chaque achat.</p><p>Si vous n'êtes pas entièrement satisfait, il vous suffit de <strong>retourner l'article dans les 30 jours suivant sa réception</strong> pour obtenir un <strong>remboursement complet</strong>.</p>",
             "open_by_default": false
           }
         },
@@ -143,7 +143,7 @@
           "type": "accordion",
           "settings": {
             "heading": "GARANTIE DE REMBOURSEMENT",
-            "content": "<p>La taille ne vous va pas? Aucun problème! Vous pouvez l’échanger ou le retourner dans les 30 jours. Certaines exclusions peuvent s’appliquer. Pour en savoir plus, cliquez <a href=\"/pages/returns-refunds\" title=\"Politique de retour\">ici</a>.</p>",
+            "content": "<p>La taille ne vous va pas? Aucun problème! Vous pouvez l'échanger ou le retourner dans les 30 jours. Certaines exclusions peuvent s'appliquer. Pour en savoir plus, cliquez <a href=\"/pages/returns-refunds\" title=\"Politique de retour\">ici</a>.</p>",
             "open_by_default": false
           }
         },
@@ -370,7 +370,7 @@
         "dots_color": "#000000",
         "heading_color": "#000000",
         "rating_text_color": "#000000",
-        "stars_bg_color": "#9a6743",
+        "stars_bg_color": "#9A6743",
         "stars_color": "#ffffff",
         "text_color": "#000000",
         "background_color": "#ffffff",
@@ -429,7 +429,7 @@
           "type": "item",
           "settings": {
             "title": "Combien de temps prend la livraison?",
-            "content": "<p>Votre commande est expédiée sous 2 à 4 jours ouvrables avec Postes Canada. Vous recevez un numéro de suivi dès l’envoi.</p>"
+            "content": "<p>Votre commande est expédiée sous 2 à 4 jours ouvrables avec Postes Canada. Vous recevez un numéro de suivi dès l'envoi.</p>"
           }
         },
         "item_gLBa6c": {
@@ -450,7 +450,7 @@
           "type": "item",
           "settings": {
             "title": "Que faire si mon article préféré est en rupture?",
-            "content": "<p>Inscrivez-vous sur la page du produit et vous recevrez un courriel dès qu’il est de retour. Si ça fait longtemps, écrivez-nous — on vous dit si c’est prévu ou on vous propose quelque chose de similaire.</p>"
+            "content": "<p>Inscrivez-vous sur la page du produit et vous recevrez un courriel dès qu'il est de retour. Si ça fait longtemps, écrivez-nous — on vous dit si c'est prévu ou on vous propose quelque chose de similaire.</p>"
           }
         }
       },
@@ -482,12 +482,17 @@
         "accordion_background": "#e8dece",
         "accordion_text_color": ""
       }
+    },
+    "me_trust": {
+      "type": "me-trust",
+      "settings": {}
     }
   },
   "order": [
     "main",
     "trustpilot_reviews_slider_NhExXB",
     "related-products",
-    "faq_Ckre9e"
+    "faq_Ckre9e",
+    "me_trust"
   ]
 }
