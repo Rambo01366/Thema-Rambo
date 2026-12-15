@@ -73,7 +73,6 @@
         "usp_contact",
         "usp_payment"
       ],
-      "disabled": true,
       "settings": {
         "full_width": true,
         "stack_on_mobile": true,
