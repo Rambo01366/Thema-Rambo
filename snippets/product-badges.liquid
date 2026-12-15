@@ -48,7 +48,7 @@ Supported variables
           {%- endif -%}
 
           {%- if is_variant_on_sale -%}
-            {%- if settings.discount_mode == 'percentage' -%}
+            {%- if true -%}
               {%- assign savings = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round | append: '%' -%}
             {%- else -%}
               {%- capture savings -%}{{ variant.compare_at_price | minus: variant.price | money }}{%- endcapture -%}
