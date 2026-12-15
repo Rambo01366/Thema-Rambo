@@ -1,0 +1,114 @@
+{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .osa-story {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    background: {{ section.settings.background_color }};
+  }
+  .osa-story__container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .osa-story__heading {
+    font-family: var(--font-heading-family);
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+    margin-bottom: 24px;
+  }
+  .osa-story__text {
+    font-family: var(--font-body-family);
+    font-size: 16px;
+    line-height: 1.8;
+    color: {{ section.settings.text_color }};
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  @media screen and (min-width: 750px) {
+    .osa-story__heading {
+      font-size: 32px;
+    }
+    .osa-story__text {
+      font-size: 17px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="osa-story">
+  <div class="osa-story__container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="osa-story__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="osa-story__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Verhaaltje",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Qualité et style"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Derrière chaque morceau de Maison Élise, il y a une conviction toute simple : la mode n'a pas besoin d'être compliquée pour être belle. On choisit des tissus doux au toucher, des couleurs qui vont avec la vraie vie, et des coupes pensées pour les vraies silhouettes — pas pour les mannequins. De notre petite boutique au Québec, on sélectionne uniquement des pièces qu'on porterait nous-mêmes. Pas de tendances qui disparaissent après une saison, mais des choix intemporels que vous porterez avec confiance pendant des années. Parce que quand vous enfilez quelque chose le matin et que vous vous sentez bien tout de suite — c'est là qu'on sait qu'on a bien fait notre travail.</p>"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FAF9F6"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#2C1A0E"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#2C1A0E"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Verhaaltje"
+    }
+  ]
+}
+{% endschema %}
