@@ -1,0 +1,169 @@
+{%- assign me_t = template.name -%}
+{%- if me_t == 'index' or me_t == 'product' or me_t == 'collection' -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  [id$="__trust_points_6g6Cx7"],[id$="__trust_points_kHLE7L"]{display:none!important}
+  .me-story{background:#faf8f5;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .me-story__img img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .me-story__text{padding:64px clamp(24px,6vw,96px);max-width:640px}
+  .me-story__eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8a8580;margin:0 0 20px}
+  .me-story__title{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.25;color:#1f1d1b;margin:0 0 24px}
+  .me-story__text p{font-size:16px;line-height:1.85;letter-spacing:.03em;color:#5f5a55;margin:0 0 18px}
+  .me-story__text p strong{color:#4a4541}
+  .me-story__sign{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#9a948d!important;font-size:18px!important;margin-top:28px!important}
+
+  .me-promise{background:#fff;padding:72px 20px 64px;text-align:center}
+  .me-promise__inner{max-width:1200px;margin:0 auto}
+  .me-promise__eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8a8580;margin:0 0 18px}
+  .me-promise__title{font-family:'Playfair Display',Georgia,serif;font-weight:400;color:#1f1d1b;font-size:clamp(30px,4vw,46px);line-height:1.2;margin:0 0 44px}
+  .me-promise__title em{font-style:italic;display:block}
+  .me-promise__title u{text-decoration:underline;text-decoration-color:#cfc9c2;text-decoration-thickness:1px;text-underline-offset:10px}
+  .me-promise__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .me-promise__card{background:#f5f2ee;border-radius:16px;padding:36px 28px 30px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .me-promise__icon{width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+  .me-promise__icon svg{width:26px;height:26px;stroke:#1f1d1b;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .me-promise__card h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:22px;letter-spacing:.02em;line-height:1.3;color:#1f1d1b;margin:0 0 14px}
+  .me-promise__card p{font-size:15px;line-height:1.75;letter-spacing:.04em;color:#6f6a65;margin:0 0 18px;flex:1}
+  .me-promise__foot{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#a0968c}
+  .me-promise__trust{margin:40px auto 0;padding-top:28px;border-top:1px solid #ece7e1;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:19px;letter-spacing:.03em;color:#8a8580}
+
+  .me-faq{background:#fff;padding:24px 20px 72px}
+  .me-faq__inner{max-width:760px;margin:0 auto}
+  .me-faq__eyebrow{text-align:center;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8a8580;margin:0 0 16px}
+  .me-faq__title{text-align:center;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.2;color:#1f1d1b;margin:0 0 40px}
+  .me-faq__title em{display:block;font-style:italic}
+  .me-faq__title u{text-decoration:underline;text-decoration-color:#cfc9c2;text-decoration-thickness:1px;text-underline-offset:10px}
+  .me-faq details{border-top:1px solid #ece7e1}
+  .me-faq details:last-of-type{border-bottom:1px solid #ece7e1}
+  .me-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:16px;letter-spacing:.02em;color:#1f1d1b}
+  .me-faq summary::-webkit-details-marker{display:none}
+  .me-faq summary::after{content:'+';font-size:22px;font-weight:300;color:#6f6a65;flex:0 0 auto}
+  .me-faq details[open] summary::after{content:'–'}
+  .me-faq details p{margin:0 0 20px;font-size:15px;line-height:1.75;letter-spacing:.03em;color:#6f6a65}
+  .me-faq__contact{margin-top:32px;background:#f5f2ee;border-radius:14px;padding:26px 20px;text-align:center}
+  .me-faq__contact span{display:block;font-size:15px;letter-spacing:.04em;color:#6f6a65;margin-bottom:8px}
+  .me-faq__contact a{font-size:16px;letter-spacing:.04em;color:#1f1d1b;text-decoration:none}
+
+  @media (max-width:749px){
+    .me-story{grid-template-columns:1fr}
+    .me-story__img{width:68%}
+    .me-story__text{padding:48px 32px 40px}
+    .me-promise{padding:52px 16px 48px}
+    .me-promise__grid{grid-template-columns:1fr;gap:14px}
+    .me-promise__card{padding:28px 22px 26px}
+    .me-faq{padding:16px 16px 56px}
+  }
+</style>
+
+{%- if me_t == 'collection' -%}
+<!-- ───── STORY ───── -->
+<section class="me-story">
+  <div class="me-story__img">
+    <img src="https://cdn.shopify.com/s/files/1/0788/4375/3637/files/boutique-maison-elise-quebec.jpg?v=1733060721"
+         alt="Boutique Maison Élise" width="800" height="600" loading="lazy">
+  </div>
+  <div class="me-story__text">
+    <p class="me-story__eyebrow">Notre histoire</p>
+    <h2 class="me-story__title">Fondée sur une conviction</h2>
+    <p>Maison Élise est née d'une envie simple&nbsp;: offrir aux femmes du Québec des vêtements de qualité, pensés pour le vrai quotidien — les hivers rigoureux, les matins pressés, les soirées bien méritées.</p>
+    <p>Chaque pièce est choisie à la main. Pas de collections massives, pas de tendances jetables. <strong>Juste des essentiels qui durent</strong>, des coupes flatteuses et des matières qu'on a plaisir à porter saison après saison.</p>
+    <p>Notre boutique en ligne est le prolongement de ce soin&nbsp;: un service humain, des retours faciles et la certitude que chaque commande est préparée avec attention.</p>
+    <p class="me-story__sign">— L'équipe Maison Élise</p>
+  </div>
+</section>
+{%- endif -%}
+
+<!-- ───── TRUST CARDS ───── -->
+<section class="me-promise">
+  <div class="me-promise__inner">
+    <p class="me-promise__eyebrow">Notre promesse</p>
+    <h2 class="me-promise__title">Chaque commande,&nbsp;<em><u>chaque fois</u></em></h2>
+    <div class="me-promise__grid">
+
+      <div class="me-promise__card">
+        <span class="me-promise__icon">
+          <svg viewBox="0 0 24 24"><path d="M3 10h4l3-7 4 14 3-7h4"/></svg>
+        </span>
+        <h3>Remboursement 30&nbsp;jours</h3>
+        <p>Si ce n'est pas parfait, renvoyez-le sous 30&nbsp;jours pour un remboursement complet. Sans condition.</p>
+        <span class="me-promise__foot">Satisfaite ou remboursée</span>
+      </div>
+
+      <div class="me-promise__card">
+        <span class="me-promise__icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg>
+        </span>
+        <h3>Livraison gratuite</h3>
+        <p>Partout au Québec, via Postes Canada. Votre colis part sous 24&nbsp;h ouvrables avec suivi inclus.</p>
+        <span class="me-promise__foot">Rapide et fiable</span>
+      </div>
+
+      <div class="me-promise__card">
+        <span class="me-promise__icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+        </span>
+        <h3>Paiement sûr et sécurisé</h3>
+        <p>Vos données sont protégées par un cryptage SSL. Nous acceptons Visa, Mastercard, Apple&nbsp;Pay et plus.</p>
+        <span class="me-promise__foot">Paiement 100&nbsp;% sécurisé</span>
+      </div>
+
+    </div>
+    <p class="me-promise__trust">Votre confiance, notre priorité</p>
+  </div>
+</section>
+
+{%- if me_t == 'collection' -%}
+<!-- ───── FAQ ───── -->
+<section class="me-faq">
+  <div class="me-faq__inner">
+    <p class="me-faq__eyebrow">Questions fréquentes</p>
+    <h2 class="me-faq__title">Des questions sur<br><em><u>votre commande</u></em>&nbsp;?</h2>
+
+    <details>
+      <summary>Combien de temps prend la livraison&nbsp;?</summary>
+      <p>Les commandes sont expédiées sous 1 à 2 jours ouvrables via Postes Canada. Comptez ensuite 3 à 7 jours ouvrables selon votre région au Québec. Un numéro de suivi vous est envoyé dès l'expédition.</p>
+    </details>
+
+    <details>
+      <summary>Comment fonctionnent les retours&nbsp;?</summary>
+      <p>Vous avez 30 jours pour retourner un article dans son état d'origine. Contactez-nous par courriel à {{ shop.email }} et nous vous enverrons les instructions. Le remboursement est effectué sous 5 à 7 jours ouvrables après réception du retour.</p>
+    </details>
+
+    <details>
+      <summary>Est-ce que les tailles correspondent&nbsp;?</summary>
+      <p>Nos vêtements sont pensés pour les vraies silhouettes québécoises. En cas de doute, écrivez-nous avec vos mensurations et on vous guidera vers la bonne taille avec plaisir.</p>
+    </details>
+
+    <details>
+      <summary>Quels modes de paiement acceptez-vous&nbsp;?</summary>
+      <p>Visa, Mastercard, American Express, Apple Pay, Google Pay et Shop Pay. Toutes les transactions sont sécurisées par cryptage SSL. Vous pouvez aussi payer en plusieurs fois avec Shop Pay Versements.</p>
+    </details>
+
+    <details>
+      <summary>Est-ce que vous livrez en dehors du Québec&nbsp;?</summary>
+      <p>Pour le moment, nous livrons partout au Québec avec la livraison gratuite. Pour les envois dans le reste du Canada, écrivez-nous à {{ shop.email }} et nous ferons notre possible.</p>
+    </details>
+
+    <details>
+      <summary>Comment contacter le service client&nbsp;?</summary>
+      <p>Envoyez-nous un courriel à {{ shop.email }}. Nous répondons en moins de 24 heures, du lundi au vendredi. On est une petite équipe, mais chaque message compte pour nous.</p>
+    </details>
+
+    <div class="me-faq__contact">
+      <span>Besoin d'aide&nbsp;?</span>
+      <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Notre promesse",
+  "settings": [],
+  "presets": [{ "name": "Notre promesse" }]
+}
+{% endschema %}
