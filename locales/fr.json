@@ -155,6 +155,20 @@
     "customer_avatar_alt": "Client",
     "sku": "UGS : {{ value }}",
     "back_to_collection": "Retour à la collection",
+    "general": {
+      "add_to_cart_button": "Ajouter au panier",
+      "add_to_cart_short": "Ajouter",
+      "sold_out_button": "Épuisé",
+      "sold_out_badge": "Épuisé",
+      "on_sale_badge": "Solde",
+      "discount_badge_html": "-{{ savings }}",
+      "quick_add": "Ajout rapide",
+      "added_to_cart": "Ajouté au panier",
+      "available_colors_count": {
+        "one": "{{ count }} couleur disponible",
+        "other": "{{ count }} couleurs disponibles"
+      }
+    },
     "rating": {
       "out_of_stars": "{{ value }} sur 5 étoiles",
       "reviews": "{{ count }} avis"
