@@ -15,6 +15,26 @@ Supported variables
 * class: an extra class added on the container
 {%- endcomment -%}
 
+<style>
+  .product-card__badge-list {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
+  .product-card__badge-list .badge--on-sale {
+    background: linear-gradient(135deg, #2C1A0E 0%, #3D2518 40%, #5C3D2A 100%) !important;
+    color: #fff !important;
+    width: 100% !important;
+    justify-content: center !important;
+    border-radius: 0 0 8px 8px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    letter-spacing: .08em !important;
+  }
+</style>
+
 {%- assign badge_types = types | default: 'custom, sold_out, discount' | split: ',' -%}
 {%- assign variant = variant | default: product.selected_or_first_available_variant -%}
 
@@ -54,16 +74,12 @@ Supported variables
               {%- capture savings -%}{{ variant.compare_at_price | minus: variant.price | money }}{%- endcapture -%}
             {%- endif -%}
 
-            {%- comment -%}
-            When showing for product card that the product price varies, we show a sale badge without explicit saving
-            as it can cause confusion
-            {%- endcomment -%}
             {%- if is_variant_on_sale -%}
               <on-sale-badge class="badge badge--on-sale">
                 {%- if product.price_varies -%}
                   {{- 'product.general.on_sale_badge' | t -}}
                 {%- else -%}
-                  {{- 'product.general.discount_badge_html' | t: savings: savings -}}
+                  ÉCONOMISEZ {{ savings }}
                 {%- endif -%}
               </on-sale-badge>
             {%- endif -%}
