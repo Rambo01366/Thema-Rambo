@@ -67,24 +67,6 @@
         {% endif %}
       </div>
 
-      {% assign color_option = nil %}
-      {% for option in product.options_with_values %}
-        {% assign opt_down = option.name | downcase %}
-        {% if opt_down == 'color' or opt_down == 'colour' or opt_down == 'couleur' %}
-          {% assign color_option = option %}
-          {% break %}
-        {% endif %}
-      {% endfor %}
-
-      {% if color_option %}
-        <div class="me-tile__swatches">
-          {% for value in color_option.values %}
-            {% assign swatch_handle = value | handleize %}
-            <span class="me-tile__swatch" style="background: {{ swatch_handle }};" title="{{ value }}"></span>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </div>
   </a>
 {% endif %}
 
@@ -105,6 +87,4 @@
   .me-tile__price { font-size: .9rem; color: #2C1A0E; }
   .me-tile__price--sale { color: #8B2635; font-weight: 600; }
   .me-tile__price--compare { font-size: .8rem; color: #8a7b6b; }
-  .me-tile__swatches { display: flex; gap: 4px; margin-top: .4rem; flex-wrap: wrap; }
-  .me-tile__swatch { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #d4cdc4; flex-shrink: 0; }
 </style>
