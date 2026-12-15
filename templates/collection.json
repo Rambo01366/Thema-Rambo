@@ -12,18 +12,31 @@
     "osa_sale_tiers": {
       "type": "osa-sale-tiers",
       "settings": {
-        "heading": "VENTE D'HIVER — Plus vous achetez, plus vous économisez"
+        "eyebrow": "Hiver 2026-2027 — Soldes",
+        "heading": "VENTE D'HIVER — Plus vous achetez, plus vous économisez",
+        "text": "<p>Chaque saison, on fait notre sélection avec un regard neuf.</p>",
+        "footnote": "Les rabais s’appliquent automatiquement à la caisse. Aucun code requis.",
+        "footnote2": "",
+        "signature": "Avec amour ♡ Maison Élise",
+        "bg_color": "#fdfaf7",
+        "padding_top": 36,
+        "padding_bottom": 44
       }
     },
     "main": {
       "type": "collection",
       "settings": {
+        "show_title": false,
+        "show_description": false,
+        "show_toolbar": true,
         "products_per_page": 24
       }
     },
     "me_story": {
       "type": "me-story",
-      "settings": {}
+      "settings": {
+        "story_image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png"
+      }
     },
     "me_trust": {
       "type": "me-trust",
