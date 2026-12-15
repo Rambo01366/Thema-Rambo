@@ -11,11 +11,45 @@
   "sections": {
     "osa_sale_tiers": {
       "type": "osa-sale-tiers",
+      "blocks": {
+        "tier_1": {
+          "type": "tier",
+          "settings": {
+            "qty": "2 articles",
+            "pct": "10 %",
+            "sub": "de rabais en plus",
+            "highlight": false
+          }
+        },
+        "tier_2": {
+          "type": "tier",
+          "settings": {
+            "qty": "3 articles",
+            "pct": "15 %",
+            "sub": "de rabais en plus",
+            "highlight": false
+          }
+        },
+        "tier_3": {
+          "type": "tier",
+          "settings": {
+            "qty": "4 articles",
+            "pct": "20 %",
+            "sub": "de rabais en plus",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "tier_1",
+        "tier_2",
+        "tier_3"
+      ],
       "settings": {
         "eyebrow": "Hiver 2026-2027 — Soldes",
         "heading": "VENTE D'HIVER — Plus vous achetez, plus vous économisez",
         "text": "<p>Chaque saison, on fait notre sélection avec un regard neuf.</p>",
-        "footnote": "Les rabais s’appliquent automatiquement à la caisse. Aucun code requis.",
+        "footnote": "Les rabais s'appliquent automatiquement à la caisse. Aucun code requis.",
         "footnote2": "",
         "signature": "Avec amour ♡ Maison Élise",
         "bg_color": "#fdfaf7",
