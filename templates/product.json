@@ -16,7 +16,7 @@
           "type": "review_summary",
           "settings": {
             "stars_count": 4.5,
-            "stars_color": "#C4A96A",
+            "stars_color": "#c4a96a",
             "stars_size": 14,
             "stars_spacing": 0,
             "text": "4,7/5 (Plus de 1 274 avis)",
@@ -35,14 +35,14 @@
         "price": {
           "type": "price",
           "settings": {
-            "price_color": "#8B2635",
+            "price_color": "#8b2635",
             "compare_price_color": "#999999",
             "price_size": 22,
             "compare_price_size": 14,
             "compare_price_position": "before",
             "show_savings_badge": true,
             "savings_badge_format": "percent",
-            "savings_badge_background": "#8B2635",
+            "savings_badge_background": "#8b2635",
             "savings_badge_text": "#ffffff"
           }
         },
@@ -51,12 +51,11 @@
           "settings": {
             "text_color": "#111111",
             "icon_size": 33,
-            "icon_1": "",
+            "icon_1": "shopify://shop_images/Canada_Post_idEAeUcyXp_1_4f3c7a17-d8ec-4e67-917f-241eb19d1ac7.png",
             "icon_1_url": "https://cdn.jsdelivr.net/gh/feathericons/feather/icons/truck.svg",
             "text_1": "Livraison gratuite avec Postes Canada",
             "icon_2_url": "https://cdn.jsdelivr.net/gh/feathericons/feather/icons/package.svg",
             "text_2": "Satisfait ou remboursé pendant 30 jours",
-            "icon_3": "",
             "icon_3_url": "https://cdn.jsdelivr.net/gh/feathericons/feather/icons/lock.svg",
             "text_3": "Plus de 1274 clients satisfaits!",
             "icon_4_url": "",
@@ -250,12 +249,12 @@
         "text_position": "start",
         "background": "",
         "background_gradient": "",
-        "text_color": "#2C1A0E",
+        "text_color": "#2c1a0e",
         "heading_color": "",
         "heading_gradient": "",
         "button_background": "#e8dece",
         "button_text_color": "#e8dece",
-        "accordion_background": "#E8DECE",
+        "accordion_background": "#e8dece",
         "accordion_text_color": ""
       }
     },
@@ -279,7 +278,7 @@
         "content": "",
         "background": "",
         "background_gradient": "",
-        "text_color": "#2C1A0E",
+        "text_color": "#2c1a0e",
         "heading_color": "",
         "heading_gradient": "",
         "product_card_background": "",
