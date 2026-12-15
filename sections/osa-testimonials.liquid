@@ -4,6 +4,8 @@
   assign rating_text = section.settings.rating_text
   assign rating_value = section.settings.rating_value | default: 4.7
   assign cols = section.settings.columns | default: 3
+  assign autoplay = section.settings.autoplay | default: true
+  assign autoplay_speed = section.settings.autoplay_speed | default: 4
 -%}
 
 <section class="osa-tm" id="OsaTestimonials-{{ section.id }}" style="--osa-tm-cols: {{ cols }}; --osa-tm-pt: {{ section.settings.padding_top | default: 48 }}px; --osa-tm-pb: {{ section.settings.padding_bottom | default: 48 }}px;">
@@ -35,57 +37,68 @@
       </div>
     {%- endif -%}
 
-    <div class="osa-tm__grid">
-      {%- for block in section.blocks -%}
-        {%- liquid
-          assign stars = block.settings.stars | default: 5
-          assign is_dark = block.settings.dark_card
-        -%}
-        <div class="osa-tm__card{% if is_dark %} osa-tm__card--dark{% endif %}" {{ block.shopify_attributes }}>
-          {%- if block.settings.image != blank -%}
-            <div class="osa-tm__photo">
-              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 400, 600, 800', sizes: '(min-width: 990px) 25vw, 50vw', alt: block.settings.name }}
-              {%- if block.settings.show_verified -%}
-                <span class="osa-tm__verified">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                  {{ section.settings.verified_text | default: 'Achat vérifié' }}
-                </span>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-          <div class="osa-tm__body">
-            <div class="osa-tm__stars-row">
-              {%- for i in (1..5) -%}
-                {%- if stars >= i -%}
-                  <span class="osa-tm__star osa-tm__star--full">&#9733;</span>
-                {%- else -%}
-                  <span class="osa-tm__star">&#9734;</span>
+    <div class="osa-tm__slider-wrap">
+      <div class="osa-tm__grid" data-autoplay="{{ autoplay }}" data-speed="{{ autoplay_speed }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign stars = block.settings.stars | default: 5
+            assign is_dark = block.settings.dark_card
+          -%}
+          <div class="osa-tm__card{% if is_dark %} osa-tm__card--dark{% endif %}" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <div class="osa-tm__photo">
+                {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 400, 600, 800', sizes: '(min-width: 990px) 25vw, 50vw', alt: block.settings.name }}
+                {%- if block.settings.show_verified -%}
+                  <span class="osa-tm__verified">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                    {{ section.settings.verified_text | default: 'Achat vérifié' }}
+                  </span>
                 {%- endif -%}
-              {%- endfor -%}
-            </div>
-            {%- if block.settings.title != blank -%}
-              <p class="osa-tm__review-title">{{ block.settings.title }}</p>
-            {%- endif -%}
-            {%- if block.settings.text != blank -%}
-              <p class="osa-tm__text">{{ block.settings.text }}</p>
-            {%- endif -%}
-            {%- if block.settings.name != blank -%}
-              <div class="osa-tm__author">
-                <div class="osa-tm__avatar">
-                  {%- assign initials = block.settings.name | split: ' ' -%}
-                  {%- for word in initials -%}{{ word | slice: 0 | upcase }}{%- endfor -%}
-                </div>
-                <div>
-                  <p class="osa-tm__name">{{ block.settings.name }}</p>
-                  {%- if block.settings.location != blank -%}
-                    <p class="osa-tm__location">{{ block.settings.location }}</p>
-                  {%- endif -%}
-                </div>
               </div>
             {%- endif -%}
+            <div class="osa-tm__body">
+              <div class="osa-tm__stars-row">
+                {%- for i in (1..5) -%}
+                  {%- if stars >= i -%}
+                    <span class="osa-tm__star osa-tm__star--full">&#9733;</span>
+                  {%- else -%}
+                    <span class="osa-tm__star">&#9734;</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              {%- if block.settings.title != blank -%}
+                <p class="osa-tm__review-title">{{ block.settings.title }}</p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p class="osa-tm__text">{{ block.settings.text }}</p>
+              {%- endif -%}
+              {%- if block.settings.name != blank -%}
+                <div class="osa-tm__author">
+                  <div class="osa-tm__avatar">
+                    {%- assign initials = block.settings.name | split: ' ' -%}
+                    {%- for word in initials -%}{{ word | slice: 0 | upcase }}{%- endfor -%}
+                  </div>
+                  <div>
+                    <p class="osa-tm__name">{{ block.settings.name }}</p>
+                    {%- if block.settings.location != blank -%}
+                      <p class="osa-tm__location">{{ block.settings.location }}</p>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
           </div>
-        </div>
-      {%- endfor -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if section.blocks.size > cols -%}
+        <button class="osa-tm__nav osa-tm__nav--prev" aria-label="Précédent">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="osa-tm__nav osa-tm__nav--next" aria-label="Suivant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -101,8 +114,10 @@
 .osa-tm__star{color:#D6D0C7;font-size:14px;line-height:1}
 .osa-tm__star--full{color:#D4A044}
 .osa-tm__rating-text{font-size:13px;color:#6B4830}
-.osa-tm__grid{display:grid;grid-template-columns:repeat(var(--osa-tm-cols),minmax(0,1fr));gap:14px}
-.osa-tm__card{background:#FAF8F5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.osa-tm__slider-wrap{position:relative}
+.osa-tm__grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 0 14px}
+.osa-tm__grid::-webkit-scrollbar{display:none}
+.osa-tm__card{flex:0 0 calc((100% - 28px) / 3);scroll-snap-align:start;background:#FAF8F5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .osa-tm__card--dark{background:#3D2518}
 .osa-tm__card--dark .osa-tm__review-title{color:#F5EDE4}
 .osa-tm__card--dark .osa-tm__text{color:#C4A882}
@@ -122,13 +137,76 @@
 .osa-tm__avatar{width:28px;height:28px;border-radius:50%;background:#3D2518;display:flex;align-items:center;justify-content:center;color:#E5C8A8;font-size:11px;font-weight:700;flex-shrink:0}
 .osa-tm__name{font-size:12px;font-weight:600;margin:0;color:#2C1A0E}
 .osa-tm__location{font-size:11px;margin:0;color:#8B7355}
+.osa-tm__nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#2C1A0E;box-shadow:0 2px 8px rgba(0,0,0,.1);z-index:2;transition:opacity .2s}
+.osa-tm__nav:hover{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.osa-tm__nav--prev{left:-18px}
+.osa-tm__nav--next{right:-18px}
 @media(max-width:749px){
   .osa-tm__heading{font-size:20px}
-  .osa-tm__grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .osa-tm__grid::-webkit-scrollbar{display:none}
-  .osa-tm__card{flex:0 0 78%;scroll-snap-align:start}
+  .osa-tm__grid{margin:0 -16px;padding:4px 16px 14px;scroll-padding-left:16px}
+  .osa-tm__card{flex:0 0 78%}
+  .osa-tm__nav--prev{left:4px}
+  .osa-tm__nav--next{right:4px}
 }
 </style>
+
+<script>
+(function(){
+  var section = document.getElementById('OsaTestimonials-{{ section.id }}');
+  if (!section) return;
+  var grid = section.querySelector('.osa-tm__grid');
+  var prev = section.querySelector('.osa-tm__nav--prev');
+  var next = section.querySelector('.osa-tm__nav--next');
+  var cards = grid.querySelectorAll('.osa-tm__card');
+  if (cards.length < 2) return;
+  var autoplay = grid.dataset.autoplay === 'true';
+  var speed = (parseInt(grid.dataset.speed) || 4) * 1000;
+  var timer = null;
+
+  function getCardWidth(){
+    return cards[0].offsetWidth + 14;
+  }
+
+  function scrollNext(){
+    var cw = getCardWidth();
+    var maxScroll = grid.scrollWidth - grid.clientWidth;
+    if (grid.scrollLeft >= maxScroll - 10) {
+      grid.scrollTo({left: 0, behavior: 'smooth'});
+    } else {
+      grid.scrollBy({left: cw, behavior: 'smooth'});
+    }
+  }
+
+  function scrollPrev(){
+    var cw = getCardWidth();
+    if (grid.scrollLeft <= 10) {
+      grid.scrollTo({left: grid.scrollWidth - grid.clientWidth, behavior: 'smooth'});
+    } else {
+      grid.scrollBy({left: -cw, behavior: 'smooth'});
+    }
+  }
+
+  if (next) next.addEventListener('click', function(){ scrollNext(); resetTimer(); });
+  if (prev) prev.addEventListener('click', function(){ scrollPrev(); resetTimer(); });
+
+  function startTimer(){
+    if (!autoplay) return;
+    timer = setInterval(scrollNext, speed);
+  }
+
+  function resetTimer(){
+    clearInterval(timer);
+    startTimer();
+  }
+
+  grid.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  grid.addEventListener('mouseleave', function(){ startTimer(); });
+  grid.addEventListener('touchstart', function(){ clearInterval(timer); }, {passive:true});
+  grid.addEventListener('touchend', function(){ startTimer(); }, {passive:true});
+
+  startTimer();
+})();
+</script>
 
 {% schema %}
 {
@@ -140,6 +218,8 @@
     { "type": "text", "id": "rating_text", "label": "Rating tekst", "default": "4,7/5 — Plus de 1 274 avis" },
     { "type": "range", "id": "rating_value", "label": "Rating (sterren)", "min": 1, "max": 5, "step": 1, "default": 5 },
     { "type": "text", "id": "verified_text", "label": "Verified badge tekst", "default": "Achat vérifié" },
+    { "type": "checkbox", "id": "autoplay", "label": "Automatisch scrollen", "default": true },
+    { "type": "range", "id": "autoplay_speed", "label": "Scroll snelheid (seconden)", "min": 2, "max": 10, "step": 1, "default": 4 },
     { "type": "range", "id": "columns", "label": "Kolommen (desktop)", "min": 2, "max": 4, "step": 1, "default": 3 },
     { "type": "range", "id": "padding_top", "label": "Ruimte boven", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
     { "type": "range", "id": "padding_bottom", "label": "Ruimte onder", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
