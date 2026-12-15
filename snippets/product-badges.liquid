@@ -2,36 +2,25 @@
 ----------------------------------------------------------------------------------------------------------------------
 PRODUCT BADGES COMPONENT
 ----------------------------------------------------------------------------------------------------------------------
-
-This component is used in product listing and product page to render the badges of a given product
-
-********************************************
-Supported variables
-********************************************
-
-* product: the product to render the badges
-* variant: the specific variant to show the badge from
-* types: the types of badge to output. Can be "custom", "sold_out" or "discount" (or a combination separated by comma). If nothing is set, all badges are outputted.
-* class: an extra class added on the container
 {%- endcomment -%}
 
 <style>
   .product-card__badge-list {
-    top: auto !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
+    top: 10px !important;
+    left: 10px !important;
+    bottom: auto !important;
+    right: auto !important;
+    width: auto !important;
   }
   .product-card__badge-list .badge--on-sale {
-    background: linear-gradient(135deg, #2C1A0E 0%, #3D2518 40%, #5C3D2A 100%) !important;
+    background: #722F37 !important;
     color: #fff !important;
-    width: 100% !important;
-    justify-content: center !important;
-    border-radius: 0 0 8px 8px !important;
-    padding: 6px 8px !important;
+    width: auto !important;
+    border-radius: 4px !important;
+    padding: 4px 10px !important;
     font-size: 11px !important;
-    letter-spacing: .08em !important;
+    font-weight: 600 !important;
+    letter-spacing: .04em !important;
   }
 </style>
 
@@ -68,21 +57,15 @@ Supported variables
           {%- endif -%}
 
           {%- if is_variant_on_sale -%}
-            {%- if true -%}
-              {%- assign savings = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round | append: '%' -%}
-            {%- else -%}
-              {%- capture savings -%}{{ variant.compare_at_price | minus: variant.price | money }}{%- endcapture -%}
-            {%- endif -%}
+            {%- assign savings = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round | append: '%' -%}
 
-            {%- if is_variant_on_sale -%}
-              <on-sale-badge class="badge badge--on-sale">
-                {%- if product.price_varies -%}
-                  {{- 'product.general.on_sale_badge' | t -}}
-                {%- else -%}
-                  ÉCONOMISEZ {{ savings }}
-                {%- endif -%}
-              </on-sale-badge>
-            {%- endif -%}
+            <on-sale-badge class="badge badge--on-sale">
+              {%- if product.price_varies -%}
+                {{- 'product.general.on_sale_badge' | t -}}
+              {%- else -%}
+                ÉCONOMISEZ {{ savings }}
+              {%- endif -%}
+            </on-sale-badge>
           {%- endif -%}
         {%- endif -%}
     {%- endcase -%}
