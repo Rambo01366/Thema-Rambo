@@ -24,7 +24,7 @@
             "title": "",
             "heading_tag": "h1",
             "button_text": "Magasinez la collection",
-            "button_link": "shopify://collections/all",
+            "button_link": "",
             "text_color": "#ffffff",
             "button_background": "#673c25",
             "button_text_color": "#ffffff",
