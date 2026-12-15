@@ -161,7 +161,7 @@
       "sold_out_button": "Épuisé",
       "sold_out_badge": "Épuisé",
       "on_sale_badge": "Solde",
-      "discount_badge_html": "-{{ savings }}",
+      "discount_badge_html": "ÉCONOMISEZ {{ savings }}",
       "quick_add": "Ajout rapide",
       "added_to_cart": "Ajouté au panier",
       "available_colors_count": {
