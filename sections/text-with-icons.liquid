@@ -40,6 +40,16 @@
         }
       }
     {%- endif -%}
+
+    /* Fix text-with-icons heading alignment */
+    @media screen and (min-width: 1000px) {
+      .text-with-icons__text-wrapper .prose > p:first-child {
+        min-height: 2.8em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
   </style>
 
   <div {% render 'section-properties' %}>
