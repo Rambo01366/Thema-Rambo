@@ -38,12 +38,12 @@
         "story_image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png"
       }
     },
-    "me_trust": {
-      "type": "me-trust",
-      "settings": {}
-    },
     "me_faq": {
       "type": "me-faq",
+      "settings": {}
+    },
+    "me_trust": {
+      "type": "me-trust",
       "settings": {}
     }
   },
@@ -51,7 +51,7 @@
     "osa_sale_tiers",
     "main",
     "me_story",
-    "me_trust",
-    "me_faq"
+    "me_faq",
+    "me_trust"
   ]
 }
