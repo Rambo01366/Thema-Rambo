@@ -80,14 +80,16 @@
         "heading_tag": "h6",
         "text_alignment": "center",
         "icon_spacing": "small",
-        "background": "#FBF9F6",
+        "background": "#fbf9f6",
         "background_gradient": "",
         "text_color": "#2c1a0e"
       }
     },
     "me_promise": {
       "type": "me-promise",
-      "settings": {}
+      "settings": {
+        "story_image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png"
+      }
     },
     "footer": {
       "type": "footer",
