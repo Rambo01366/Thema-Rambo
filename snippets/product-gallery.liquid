@@ -1,180 +1,179 @@
-{%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-PRODUCT GALLERY COMPONENT
-----------------------------------------------------------------------------------------------------------------------
+{% liquid
+  assign gallery_layout = section.settings.gallery_layout
+  assign mobile_mode = section.settings.mobile_gallery_mode
+%}
 
-This component is used to show the product gallery (used in product page and featured product section)
+<div
+  class="product-gallery product-gallery--{{ gallery_layout }} product-gallery--mobile-{{ mobile_mode }} product-gallery--zoom-{{ section.settings.zoom_button_position }}{% if section.settings.zoom_button_style == 'icon' %} product-gallery--zoom-icon{% endif %}"
+  data-product-gallery
+>
+  <div class="product-gallery__viewport" data-gallery-viewport>
+    {% for media in product.media %}
+      {% assign is_active = false %}
+      {% if current_variant.featured_media and current_variant.featured_media.id == media.id %}
+        {% assign is_active = true %}
+      {% elsif current_variant.featured_media == blank and forloop.first %}
+        {% assign is_active = true %}
+      {% endif %}
 
-********************************************
-Supported variables
-********************************************
+      {% assign media_loading = 'lazy' %}
+      {% assign media_fetch_priority = 'auto' %}
+      {% if is_active %}
+        {% assign media_loading = 'eager' %}
+        {% assign media_fetch_priority = 'high' %}
+      {% endif %}
 
-* product: the product to render (if empty, renders placeholder content)
-* product_form_id: the product form id
-{%- endcomment -%}
-
-{%- assign default_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
-{%- capture product_gallery_id -%}product-gallery-{{ product.id }}-{{ section.id }}{%- endcapture -%}
-
-{%- comment -%}
-IMPLEMENTATION NOTE: Shopify does not natively offer a way to create a set of images per variant. This is often
-pretty limited when you have a lot of colors and would like to only see the images specific to a given color. To
-goes around that, Impact offers a hack using alt tags whose usage is described here: https://support.maestrooo.com/article/187-product-creating-variant-image-set
-The implementation is rather complex and inefficient due to a lot of string parsings, but it is, unfortunately, the
-only way to do it on Shopify right now.
-{%- endcomment -%}
-
-{% assign filtered_indexes = null | sort %}
-
-{%- if product.variants.size > 1 -%}
-  {%- for media in product.media -%}
-    {%- if media.alt contains '#' and media.alt != product.title -%}
-      {%- assign alt_parts = media.alt | split: '#' -%}
-
-      {%- assign media_group_parts = alt_parts.last | split: '_' -%}
-      {%- assign option = product.options_by_name[media_group_parts.first] -%}
-      {%- assign option_value = option.selected_value | downcase -%}
-
-      {%- assign downcase_group_value = media_group_parts.last | strip | downcase -%}
-
-      {%- if option_value != downcase_group_value and media != default_media -%}
-        {%- assign media_position = media.position | sort -%}
-        {%- assign filtered_indexes = filtered_indexes | concat: media_position -%}
-      {%- endif -%}
-    {%- endif -%}
-  {%- endfor -%}
-{%- endif -%}
-
-<product-gallery form="{{ product_form_id }}" filtered-indexes="{{ filtered_indexes | json }}" {%- if section.settings.enable_image_zoom -%}allow-zoom="{{ section.settings.max_image_zoom_level }}"{% endif %} class="product-gallery {% if section.settings.mobile_carousel_control contains 'dots' %}product-gallery--mobile-dots{% endif %} {% if section.settings.desktop_media_layout contains 'grid' %}product-gallery--desktop-grid{% else %}product-gallery--desktop-carousel{% endif %} {% if section.settings.desktop_media_layout == 'carousel_thumbnails_left' %}product-gallery--desktop-thumbnails-left{% endif %} {% if section.settings.mobile_media_size == 'expanded' %}product-gallery--mobile-expanded{% endif %}">
-  {%- capture page_dots -%}
-    <page-dots class="page-dots {% if section.settings.mobile_carousel_control == 'floating_dots' %}page-dots--blurred{% endif %} md:hidden" aria-controls="{{ product_gallery_id }}">
-      {%- for media in product.media -%}
-        <button type="button" class="tap-area" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}">
-          <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: media.position }}</span>
-        </button>
-      {%- endfor -%}
-    </page-dots>
-  {%- endcapture -%}
-
-  <div class="product-gallery__ar-wrapper">
-    <div class="product-gallery__media-list-wrapper">
-      {%- if section.settings.desktop_media_layout contains 'carousel' and product.media.size > 1 -%}
-        <custom-cursor class="product-gallery__cursor" {% if default_media.media_type != 'image' %}hidden{% endif %}>
-          <div class="circle-button circle-button--fill circle-button--lg">
-            {%- render 'icon' with 'chevron-right' -%}
-          </div>
-        </custom-cursor>
-      {%- endif -%}
-
-      {%- comment -%}
-      --------------------------------------------------------------------------------------------------------------------
-      MEDIA LIST
-      --------------------------------------------------------------------------------------------------------------------
-      {%- endcomment -%}
-      <media-carousel desktop-mode="{{ section.settings.desktop_media_layout }}" adaptive-height initial-index="{{ default_media.position | minus: 1 }}" {% if section.settings.enable_video_autoplay %}autoplay{% endif %} id="{{ product_gallery_id }}" class="product-gallery__media-list {% if section.settings.mobile_media_size == 'expanded' %}full-bleed{% else %}bleed{% endif %} scroll-area md:unbleed">
-        {%- assign media_attached_to_variant = product.images | where: 'attached_to_variant?', true | map: 'src' -%}
-
-        {%- for media in product.media -%}
-          {%- case section.settings.desktop_media_layout -%}
-            {%- when 'carousel_thumbnails_bottom' -%}
-              {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(760px, 42vw){%- endcapture -%}
-
-            {%- when 'carousel_thumbnails_left' -%}
-              {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(730px, 40vw){%- endcapture -%}
-
-            {%- when 'grid' -%}
-              {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(580px, 30vw){%- endcapture -%}
-
-            {% when 'grid_highlight' %}
-              {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), {% if forloop.first or media_attached_to_variant contains media.src %}min(1200px, 60vw){% else %}min(580px, 30vw){% endif %}{%- endcapture -%}
-          {%- endcase -%}
-
-          <div class="product-gallery__media {% if media.alt contains '@expand' %}product-gallery__media--expand{% endif %} {% if section.settings.mobile_carousel_control != 'free_scroll' %}snap-center{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" {% if filtered_indexes contains media.position %}hidden{% endif %}>
-            {%- if default_media == media -%}
-              {%- assign preload = true -%}
-            {%- else -%}
-              {%- assign preload = false -%}
-            {%- endif -%}
-
-            {%- render 'media', media: media, sizes: sizes, preload: preload, autoplay: section.settings.enable_video_autoplay, loop: section.settings.enable_video_looping, group: 'product' -%}
-
-            {%- if section.settings.enable_image_zoom and section.settings.desktop_media_layout contains 'grid' and media.media_type == 'image' -%}
-              <div class="product-gallery__zoom hidden md:block">
-                <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">
-                  <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
-                  {%- render 'icon' with 'image-zoom' -%}
-                </button>
-              </div>
-            {%- endif -%}
-          </div>
-        {%- endfor -%}
-      </media-carousel>
-
-      {%- if section.settings.enable_image_zoom -%}
-        <div class="product-gallery__zoom {% if section.settings.desktop_media_layout contains 'grid' %}md:hidden{% endif %}">
-          <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">
-            <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
-            {%- render 'icon' with 'image-zoom' -%}
+      <article
+        class="product-gallery__item {% if is_active %}is-active{% endif %}"
+        data-media-id="{{ media.id }}"
+        data-media-type="{{ media.media_type }}"
+        data-media-position="{{ forloop.index0 }}"
+        {% if media == current_variant.featured_media %}
+          data-featured-variant-media="true"
+        {% endif %}
+      >
+        {% if section.settings.show_zoom_button %}
+          <button
+            type="button"
+            class="product-gallery__zoom"
+            data-gallery-zoom
+            aria-label="{{ 'product.gallery.open_media' | t: title: product.title }}"
+          >
+            {% if section.settings.zoom_button_style == 'icon' %}
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                <path d="M20 20L15.5 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                <path d="M11 8.5V13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                <path d="M8.5 11H13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span class="visually-hidden">{{ 'product.gallery.zoom' | t }}</span>
+            {% else %}
+              {{ 'product.gallery.zoom' | t }}
+            {% endif %}
           </button>
-        </div>
-      {%- endif -%}
+        {% endif %}
 
-      {%- if product.media.size > 1 and section.settings.mobile_carousel_control == 'floating_dots' -%}
-        {{- page_dots -}}
-      {%- endif -%}
-    </div>
-
-    {%- comment -%}
-    ----------------------------------------------------------------------------------------------------------------------
-    VIEW IN YOUR SPACE
-    ----------------------------------------------------------------------------------------------------------------------
-    {%- endcomment -%}
-
-    {%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
-
-    {%- if first_3d_model -%}
-      <link rel="stylesheet" href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css" media="print" onload="this.media='all'">
-
-      <button class="button button--lg button--subdued w-full" data-shopify-xr data-shopify-model3d-id="{{ first_3d_model.id }}" data-shopify-model3d-default-id="{{ first_3d_model.id }}" data-shopify-title="{{ product.title | escape }}" data-shopify-xr-hidden>
-        <span class="text-with-icon justify-center">
-          {%- render 'icon' with 'media-view-in-space' -%}
-          {{- 'product.general.view_in_space' | t -}}
-        </span>
-      </button>
-    {%- endif -%}
+        {% case media.media_type %}
+          {% when 'image' %}
+            {{
+              media
+              | image_url: width: 1800
+              | image_tag:
+                loading: media_loading,
+                class: 'product-gallery__image',
+                widths: '600, 900, 1200, 1500, 1800',
+                fetchpriority: media_fetch_priority
+            }}
+          {% when 'video' %}
+            {{ media | video_tag: controls: true, class: 'product-gallery__video' }}
+          {% when 'external_video' %}
+            {{ media | external_video_tag: class: 'product-gallery__video' }}
+          {% when 'model' %}
+            {{ media | model_viewer_tag: reveal: 'interaction', toggleable: true, class: 'product-gallery__model' }}
+          {% else %}
+            <div class="product-gallery__fallback">{{ 'product.gallery.unavailable' | t }}</div>
+        {% endcase %}
+      </article>
+    {% endfor %}
   </div>
 
-  {%- comment -%}
-  --------------------------------------------------------------------------------------------------------------------
-  CONTROLS
-  --------------------------------------------------------------------------------------------------------------------
-  {%- endcomment -%}
+  {% if product.media.size > 1 %}
+    <div class="product-gallery__controls">
+      <button type="button" class="product-gallery__arrow" data-gallery-prev aria-label="{{ 'product.gallery.previous' | t }}">
+        <span>&larr;</span>
+      </button>
 
-  {%- if product.media.size > 1 -%}
-    {%- if section.settings.mobile_carousel_control == 'dots' -%}
-      {{- page_dots -}}
-    {%- endif -%}
+      <div class="product-gallery__thumbs" data-gallery-thumbs>
+        {% for media in product.media %}
+          <button
+            type="button"
+            class="product-gallery__thumb {% if current_variant.featured_media and current_variant.featured_media.id == media.id %}is-active{% elsif current_variant.featured_media == blank and forloop.first %}is-active{% endif %}"
+            data-gallery-thumb
+            data-target-media-id="{{ media.id }}"
+            aria-label="{{ 'product.gallery.show_media' | t: index: forloop.index }}"
+          >
+            {% if media.preview_image %}
+              {{
+                media.preview_image
+                | image_url: width: 240, height: 240, crop: 'center'
+                | image_tag: loading: 'lazy', class: 'product-gallery__thumb-image'
+              }}
+            {% endif %}
+          </button>
+        {% endfor %}
+      </div>
 
-    {%- if section.settings.mobile_carousel_control == 'thumbnails' or section.settings.desktop_media_layout contains 'thumbnails' -%}
-      <scroll-shadow class="product-gallery__thumbnail-list-wrapper">
-        <page-dots align-selected class="product-gallery__thumbnail-list scroll-area bleed md:unbleed" aria-controls="{{ product_gallery_id }}">
-          {%- for media in product.media -%}
-            <button type="button" class="product-gallery__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
-              {{- media | image_url: width: media.preview_image.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 56px, 64px', widths: '56,64,112,128,168,192', class: 'object-contain rounded-sm' -}}
+      <div class="product-gallery__dots" data-gallery-dots>
+        {% for media in product.media %}
+          <button
+            type="button"
+            class="product-gallery__dot {% if current_variant.featured_media and current_variant.featured_media.id == media.id %}is-active{% elsif current_variant.featured_media == blank and forloop.first %}is-active{% endif %}"
+            data-gallery-thumb
+            data-target-media-id="{{ media.id }}"
+            aria-label="{{ 'product.gallery.go_to_media' | t: index: forloop.index }}"
+          ></button>
+        {% endfor %}
+      </div>
 
-              {%- unless media.media_type == 'image' -%}
-                <div class="product-gallery__media-badge">
-                  {%- if media.media_type == 'model' -%}
-                    {%- render 'icon' with 'play-model', width: 10, height: 12 -%}
-                  {%- else -%}
-                    {%- render 'icon' with 'play-video', width: 7, height: 9 -%}
-                  {%- endif -%}
-                </div>
-              {% endunless %}
+      <button type="button" class="product-gallery__arrow" data-gallery-next aria-label="{{ 'product.gallery.next' | t }}">
+        <span>&rarr;</span>
+      </button>
+    </div>
+  {% endif %}
+
+  <div class="product-gallery__modal-templates" hidden>
+    {% for media in product.media %}
+      <template data-gallery-modal-template="{{ media.id }}">
+        <div class="product-gallery__modal-media" data-modal-media-id="{{ media.id }}" data-media-type="{{ media.media_type }}">
+          {% case media.media_type %}
+            {% when 'image' %}
+              {{
+                media
+                | image_url: width: 2400
+                | image_tag:
+                  loading: 'eager',
+                  class: 'product-gallery__modal-image',
+                  widths: '900, 1200, 1600, 2000, 2400'
+              }}
+            {% when 'video' %}
+              {{ media | video_tag: controls: true, autoplay: false, class: 'product-gallery__modal-video' }}
+            {% when 'external_video' %}
+              {{ media | external_video_tag: class: 'product-gallery__modal-video' }}
+            {% when 'model' %}
+              {{ media | model_viewer_tag: reveal: 'interaction', toggleable: true, class: 'product-gallery__modal-model' }}
+            {% else %}
+              <div class="product-gallery__fallback">{{ 'product.gallery.unavailable' | t }}</div>
+          {% endcase %}
+        </div>
+      </template>
+    {% endfor %}
+  </div>
+
+  <dialog class="product-gallery__modal" data-gallery-modal aria-label="{{ 'product.gallery.zoom' | t }}">
+    <button type="button" class="product-gallery__modal-close" data-gallery-close aria-label="{{ 'product.gallery.close_zoomed_media' | t }}">{{ 'general.close' | t }}</button>
+    <div class="product-gallery__modal-body">
+      <div class="product-gallery__modal-stage" data-gallery-modal-body></div>
+      {% if product.media.size > 1 %}
+        <div class="product-gallery__modal-thumbs" data-gallery-modal-thumbs>
+          {% for media in product.media %}
+            <button
+              type="button"
+              class="product-gallery__modal-thumb{% if current_variant.featured_media and current_variant.featured_media.id == media.id %} is-active{% elsif current_variant.featured_media == blank and forloop.first %} is-active{% endif %}"
+              data-gallery-modal-thumb
+              data-target-media-id="{{ media.id }}"
+              aria-label="{{ 'product.gallery.show_media' | t: index: forloop.index }}"
+            >
+              {% if media.preview_image %}
+                {{
+                  media.preview_image
+                  | image_url: width: 240, height: 240, crop: 'center'
+                  | image_tag: loading: 'lazy', class: 'product-gallery__thumb-image'
+                }}
+              {% endif %}
             </button>
-          {%- endfor -%}
-        </page-dots>
-      </scroll-shadow>
-    {%- endif -%}
-  {%- endif -%}
-</product-gallery>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </dialog>
+</div>
