@@ -1,0 +1,74 @@
+{%- if template.name == 'collection' -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  .me-faq{background:#fff;padding:24px 20px 72px}
+  .me-faq__inner{max-width:760px;margin:0 auto}
+  .me-faq__eyebrow{text-align:center;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8a8580;margin:0 0 16px}
+  .me-faq__title{text-align:center;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.2;color:#1f1d1b;margin:0 0 40px}
+  .me-faq__title em{display:block;font-style:italic}
+  .me-faq__title u{text-decoration:underline;text-decoration-color:#cfc9c2;text-decoration-thickness:1px;text-underline-offset:10px}
+  .me-faq details{border-top:1px solid #ece7e1}
+  .me-faq details:last-of-type{border-bottom:1px solid #ece7e1}
+  .me-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:16px;letter-spacing:.02em;color:#1f1d1b}
+  .me-faq summary::-webkit-details-marker{display:none}
+  .me-faq summary::after{content:'+';font-size:22px;font-weight:300;color:#6f6a65;flex:0 0 auto}
+  .me-faq details[open] summary::after{content:'–'}
+  .me-faq details p{margin:0 0 20px;font-size:15px;line-height:1.75;letter-spacing:.03em;color:#6f6a65}
+  .me-faq__contact{margin-top:32px;background:#f5f2ee;border-radius:14px;padding:26px 20px;text-align:center}
+  .me-faq__contact span{display:block;font-size:15px;letter-spacing:.04em;color:#6f6a65;margin-bottom:8px}
+  .me-faq__contact a{font-size:16px;letter-spacing:.04em;color:#1f1d1b;text-decoration:none}
+  @media (max-width:749px){
+    .me-faq{padding:16px 16px 56px}
+  }
+</style>
+<section class="me-faq">
+  <div class="me-faq__inner">
+    <p class="me-faq__eyebrow">Questions fréquentes</p>
+    <h2 class="me-faq__title">Des questions sur<br><em><u>votre commande</u></em>&nbsp;?</h2>
+
+    <details>
+      <summary>Combien de temps prend la livraison&nbsp;?</summary>
+      <p>Les commandes sont expédiées sous 1 à 2 jours ouvrables via Postes Canada. Comptez ensuite 3 à 7 jours ouvrables selon votre région au Québec. Un numéro de suivi vous est envoyé dès l'expédition.</p>
+    </details>
+
+    <details>
+      <summary>Comment fonctionnent les retours&nbsp;?</summary>
+      <p>Vous avez 30 jours pour retourner un article dans son état d'origine. Contactez-nous par courriel à {{ shop.email }} et nous vous enverrons les instructions. Le remboursement est effectué sous 5 à 7 jours ouvrables après réception du retour.</p>
+    </details>
+
+    <details>
+      <summary>Est-ce que les tailles correspondent&nbsp;?</summary>
+      <p>Nos vêtements sont pensés pour les vraies silhouettes québécoises. En cas de doute, écrivez-nous avec vos mensurations et on vous guidera vers la bonne taille avec plaisir.</p>
+    </details>
+
+    <details>
+      <summary>Quels modes de paiement acceptez-vous&nbsp;?</summary>
+      <p>Visa, Mastercard, American Express, Apple Pay, Google Pay et Shop Pay. Toutes les transactions sont sécurisées par cryptage SSL. Vous pouvez aussi payer en plusieurs fois avec Shop Pay Versements.</p>
+    </details>
+
+    <details>
+      <summary>Est-ce que vous livrez en dehors du Québec&nbsp;?</summary>
+      <p>Pour le moment, nous livrons partout au Québec avec la livraison gratuite. Pour les envois dans le reste du Canada, écrivez-nous à {{ shop.email }} et nous ferons notre possible.</p>
+    </details>
+
+    <details>
+      <summary>Comment contacter le service client&nbsp;?</summary>
+      <p>Envoyez-nous un courriel à {{ shop.email }}. Nous répondons en moins de 24 heures, du lundi au vendredi. On est une petite équipe, mais chaque message compte pour nous.</p>
+    </details>
+
+    <div class="me-faq__contact">
+      <span>Besoin d'aide&nbsp;?</span>
+      <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [],
+  "presets": [{ "name": "FAQ" }]
+}
+{% endschema %}

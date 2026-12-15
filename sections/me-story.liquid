@@ -1,0 +1,46 @@
+{%- if template.name == 'collection' -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  .me-story{background:#faf8f5;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .me-story__img img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .me-story__text{padding:64px clamp(24px,6vw,96px);max-width:640px}
+  .me-story__eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8a8580;margin:0 0 20px}
+  .me-story__title{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.25;color:#1f1d1b;margin:0 0 24px}
+  .me-story__text p{font-size:16px;line-height:1.85;letter-spacing:.03em;color:#5f5a55;margin:0 0 18px}
+  .me-story__text p strong{color:#4a4541}
+  .me-story__sign{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#9a948d!important;font-size:18px!important;margin-top:28px!important}
+  @media (max-width:749px){
+    .me-story{grid-template-columns:1fr}
+    .me-story__img{width:68%}
+    .me-story__text{padding:48px 32px 40px}
+  }
+</style>
+<section class="me-story">
+  <div class="me-story__img">
+    {%- if section.settings.story_image != blank -%}
+    <img src="{{ section.settings.story_image | image_url: width: 800 }}" alt="Boutique Maison Élise" width="800" height="600" loading="lazy">
+    {%- else -%}
+    <div style="width:100%;aspect-ratio:4/3;background:#ece7e1;display:flex;align-items:center;justify-content:center;color:#8a8580;font-size:14px;">Ajoutez une image</div>
+    {%- endif -%}
+  </div>
+  <div class="me-story__text">
+    <p class="me-story__eyebrow">Notre histoire</p>
+    <h2 class="me-story__title">Fondée sur une conviction</h2>
+    <p>Maison Élise est née d'une envie simple&nbsp;: offrir aux femmes du Québec des vêtements de qualité, pensés pour le vrai quotidien — les hivers rigoureux, les matins pressés, les soirées bien méritées.</p>
+    <p>Chaque pièce est choisie à la main. Pas de collections massives, pas de tendances jetables. <strong>Juste des essentiels qui durent</strong>, des coupes flatteuses et des matières qu'on a plaisir à porter saison après saison.</p>
+    <p>Notre boutique en ligne est le prolongement de ce soin&nbsp;: un service humain, des retours faciles et la certitude que chaque commande est préparée avec attention.</p>
+    <p class="me-story__sign">— L'équipe Maison Élise</p>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Notre histoire",
+  "settings": [
+    { "type": "image_picker", "id": "story_image", "label": "Image du récit" }
+  ],
+  "presets": [{ "name": "Notre histoire" }]
+}
+{% endschema %}
