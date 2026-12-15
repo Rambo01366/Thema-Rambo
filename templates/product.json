@@ -258,6 +258,204 @@
         "accordion_text_color": ""
       }
     },
+    "trustpilot_reviews_slider_NhExXB": {
+      "type": "trustpilot_reviews_slider",
+      "blocks": {
+        "slide_WfwzFc": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Exactement comme sur la photo",
+            "text": "J'étais pas sûre de commander en ligne, mais quand j'ai reçu le colis, c'était exactement comme sur les photos. Le tissu est doux, la coupe tombe bien. J'ai même commandé un deuxième dans une autre couleur.",
+            "author_date": "Diane L. · Trois-Rivières, QC"
+          }
+        },
+        "slide_4TPbEq": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Mon amie en voulait un pareil",
+            "text": "Ma voisine m'a demandé où j'avais acheté mon chandail. Elle trouvait que ça faisait chic sans avoir l'air forcé. Je lui ai envoyé le lien le soir même. On a maintenant le même, dans deux couleurs différentes.",
+            "author_date": "Monique B. · Sherbrooke, QC"
+          }
+        },
+        "slide_nxb7yw": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Enfin une boutique honnête",
+            "text": "Ce que j'aime avec Maison Élise, c'est qu'ils décrivent les produits comme ils sont vraiment. Pas de surprises. Le manteau que j'ai reçu est exactement ce que j'attendais — bonne qualité, belles finitions.",
+            "author_date": "Francine D. · Lévis, QC"
+          }
+        },
+        "slide_cRRMiT": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 4,
+            "heading": "J'ai commencé par un, maintenant j'en ai quatre",
+            "text": "Mon premier achat, c'était juste pour essayer. Mais le tissu était tellement confortable que j'en ai racheté trois autres depuis. C'est rare de trouver des vêtements qui gardent leur forme après plusieurs lavages.",
+            "author_date": "Sylvie R. · Repentigny, QC"
+          }
+        },
+        "slide_AWGdLq": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 4,
+            "heading": "Ils ont réglé ça tout de suite",
+            "text": "J'avais commandé la mauvaise taille. J'ai écrit un courriel et en moins de 24 heures, c'était arrangé. Pas de formulaire compliqué, pas d'attente. Juste quelqu'un de gentil qui a réglé ça vite.",
+            "author_date": "Louise T. · Drummondville, QC"
+          }
+        },
+        "slide_gic6kt": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 4.5,
+            "heading": "Contente d'acheter d'ici",
+            "text": "J'essaie d'acheter québécois quand c'est possible. Avec Maison Élise, je sais que mon argent reste ici et que je reçois quelque chose de beau en retour. La livraison était rapide en plus.",
+            "author_date": "Hélène G. · Gatineau, QC"
+          }
+        }
+      },
+      "block_order": [
+        "slide_WfwzFc",
+        "slide_4TPbEq",
+        "slide_nxb7yw",
+        "slide_cRRMiT",
+        "slide_AWGdLq",
+        "slide_gic6kt"
+      ],
+      "name": "Custom Testimonial",
+      "settings": {
+        "heading": "Nos clientes le disent mieux que nous",
+        "heading_custom": false,
+        "heading_font": "josefin_sans_n4",
+        "heading_size": 40,
+        "heading_size_mobile": 24,
+        "heading_height": 120,
+        "heading_align": "center",
+        "rating_text": "Excellent",
+        "rating_text_custom": false,
+        "rating_text_font": "josefin_sans_n4",
+        "rating_text_size": 24,
+        "rating_text_size_mobile": 20,
+        "rating_text_height": 130,
+        "rating_text_mt": 16,
+        "rating": 4.8,
+        "rating_hide": false,
+        "rating_text_hide": false,
+        "rating_align": "center",
+        "stars_count": 4.5,
+        "stars_size": 28,
+        "stars_size_mobile": 24,
+        "stars_align": "center",
+        "text": "",
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 20,
+        "text_size_mobile": 16,
+        "text_height": 130,
+        "text_align": "center",
+        "text_mt": 16,
+        "slider_width": 80,
+        "slider_view": 3,
+        "slider_view_mobile": 1.2,
+        "slider_gap": 20,
+        "slider_gap_mobile": 20,
+        "slider_mt": 36,
+        "card_padding_vertical": 32,
+        "card_padding_vertical_mobile": 24,
+        "card_padding_horizontal": 40,
+        "card_padding_horizontal_mobile": 24,
+        "card_radius": 16,
+        "card_border_thickness": 0,
+        "card_shadow": true,
+        "card_heading_custom": false,
+        "card_heading_font": "josefin_sans_n4",
+        "card_heading_size": 24,
+        "card_heading_size_mobile": 20,
+        "card_heading_height": 130,
+        "card_heading_align": "center",
+        "card_heading_mt": 16,
+        "card_text_custom": false,
+        "card_text_font": "josefin_sans_n4",
+        "card_text_size": 14,
+        "card_text_size_mobile": 14,
+        "card_text_height": 150,
+        "card_text_align": "center",
+        "card_text_mt": 16,
+        "card_text_more": "View more",
+        "card_text_less": "View Less",
+        "card_count_words": 20,
+        "card_author_date_text_custom": false,
+        "card_author_date_text_font": "josefin_sans_n4",
+        "card_author_date_text_size": 16,
+        "card_author_date_text_size_mobile": 16,
+        "card_author_date_text_height": 130,
+        "card_author_date_text_align": "center",
+        "card_author_date_text_mt": 16,
+        "arrow_size": 50,
+        "arrow_size_mobile": 50,
+        "arrow_icon_size": 28,
+        "arrow_icon_size_mobile": 28,
+        "arrow_border_thickness": 0,
+        "arrow_show_desktop": true,
+        "arrow_show_mobile": true,
+        "dots_size": 12,
+        "dots_size_mobile": 12,
+        "dots_show_desktop": false,
+        "dots_show_mobile": false,
+        "button": "",
+        "button_url": "",
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 16,
+        "button_size_mobile": 14,
+        "button_height": 100,
+        "button_align": "center",
+        "button_mt": 16,
+        "button_padding_vertical": 20,
+        "button_padding_horizontal": 16,
+        "button_radius": 8,
+        "button_border_thickness": 0,
+        "button_color": "#ffffff",
+        "button_hover_color": "#ffffff",
+        "button_bg_color": "#000000",
+        "button_bg_hover_color": "#000000",
+        "button_border_color": "#000000",
+        "button_border_hover_color": "#000000",
+        "card_bg_color": "#ffffff",
+        "card_border_color": "#000000",
+        "card_shadow_color": "#9a6743",
+        "card_heading_color": "#000000",
+        "card_text_color": "#000000",
+        "card_author_date_text_color": "#000000",
+        "arrow_color": "#000000",
+        "arrow_hover_color": "#000000",
+        "arrow_bg_color": "#ffffff",
+        "arrow_bg_hover_color": "#ffffff",
+        "arrow_border_color": "#ffffff",
+        "arrow_border_hover_color": "#ffffff",
+        "dots_color": "#000000",
+        "heading_color": "#000000",
+        "rating_text_color": "#000000",
+        "stars_bg_color": "#9A6743",
+        "stars_color": "#ffffff",
+        "text_color": "#000000",
+        "background_color": "#ffffff",
+        "background_gradient": "linear-gradient(180deg, rgba(237, 229, 216, 1), rgba(255, 255, 255, 1) 100%)",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": true,
+        "content_width": 120,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -288,7 +486,8 @@
   },
   "order": [
     "main",
-    "faq_Ckre9e",
-    "related-products"
+    "trustpilot_reviews_slider_NhExXB",
+    "related-products",
+    "faq_Ckre9e"
   ]
 }
