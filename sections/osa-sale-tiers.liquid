@@ -1,0 +1,105 @@
+{%- comment -%}
+  Soldes-sectie met kortingsniveaus (2 / 3 / 4 articles). Teksten aanpasbaar in de editor.
+{%- endcomment -%}
+<section class="osa-st" id="OsaSaleTiers-{{ section.id }}" style="--osa-st-bg: {{ section.settings.bg_color }}; --osa-st-pt: {{ section.settings.padding_top }}px; --osa-st-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="osa-st__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="osa-st__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="osa-st__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="osa-st__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="osa-st__tiers" style="--osa-st-cols: {{ section.blocks.size }};">
+        {%- for block in section.blocks -%}
+          <div class="osa-st__tier{% if block.settings.highlight %} osa-st__tier--best{% endif %}" {{ block.shopify_attributes }}>
+            <span class="osa-st__qty">{{ block.settings.qty }}</span>
+            <span class="osa-st__pct">{{ block.settings.pct }}</span>
+            <span class="osa-st__sub">{{ block.settings.sub }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="osa-st__foot">{{ section.settings.footnote }}</p>
+    {%- endif -%}
+    {%- if section.settings.footnote2 != blank -%}
+      <p class="osa-st__foot osa-st__foot--2">{{ section.settings.footnote2 }}</p>
+    {%- endif -%}
+    {%- if section.settings.signature != blank -%}
+      <p class="osa-st__sign">{{ section.settings.signature }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .osa-st { background: var(--osa-st-bg); padding: var(--osa-st-pt) 16px var(--osa-st-pb); text-align: center; }
+  .osa-st__inner { max-width: 620px; margin: 0 auto; }
+  .osa-st__eyebrow { margin: 0 0 18px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #6f6a64; }
+  .osa-st__heading { margin: 0 0 22px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 32px; line-height: 1.25; letter-spacing: .01em; color: #111; }
+  .osa-st__text { font-size: 15.5px; line-height: 1.8; letter-spacing: .03em; color: #555; }
+  .osa-st__text p { margin: 0 0 18px; }
+  .osa-st__text em { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+  .osa-st__tiers { display: grid; grid-template-columns: repeat(var(--osa-st-cols), minmax(0, 128px)); justify-content: center; gap: 9px; margin: 24px auto 0; }
+  .osa-st__tier { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 8px 18px; background: #f3f0eb; border: 1px solid #ddd6cc; border-radius: 4px; }
+  .osa-st__tier--best { background: #fff; border-color: #2b2b2b; }
+  .osa-st__qty { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #6f6a64; }
+  .osa-st__pct { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 26px; line-height: 1; color: #111; }
+  .osa-st__sub { font-size: 11px; letter-spacing: .06em; color: #6f6a64; }
+  .osa-st__foot { margin: 26px 0 0; font-size: 13px; font-style: italic; letter-spacing: .04em; color: #6f6a64; }
+  .osa-st__foot--2 { margin-top: 14px; }
+  .osa-st__sign { margin: 22px 0 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 15px; letter-spacing: .04em; color: #555; }
+  @media (max-width: 749px) {
+    .osa-st__heading { font-size: 24px; }
+    .osa-st__text { font-size: 14px; }
+    .osa-st__tiers { grid-template-columns: repeat(var(--osa-st-cols), minmax(0, 1fr)); gap: 7px; }
+    .osa-st__tier { padding: 16px 4px 14px; }
+    .osa-st__pct { font-size: 22px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Soldes – paliers",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kleine tekst bovenaan", "default": "Automne-hiver 2026 — Soldes" },
+    { "type": "text", "id": "heading", "label": "Titel", "default": "Cet automne, on vous a gardé les plus belles pièces." },
+    { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Chaque saison, on fait notre sélection avec un regard neuf.</p>" },
+    { "type": "text", "id": "footnote", "label": "Tekst onder de vakjes", "default": "Les rabais s’appliquent automatiquement à la caisse. Aucun code requis." },
+    { "type": "text", "id": "footnote2", "label": "Tweede regel onder de vakjes (optioneel)" },
+    { "type": "text", "id": "signature", "label": "Ondertekening", "default": "Avec amour ♡ Maison Élise" },
+    { "type": "color", "id": "bg_color", "label": "Achtergrondkleur", "default": "#fdfaf7" },
+    { "type": "range", "id": "padding_top", "label": "Ruimte boven", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Ruimte onder", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 44 }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Kortingsniveau",
+      "settings": [
+        { "type": "text", "id": "qty", "label": "Aantal", "default": "2 articles" },
+        { "type": "text", "id": "pct", "label": "Korting", "default": "10 %" },
+        { "type": "text", "id": "sub", "label": "Kleine tekst", "default": "de rabais en plus" },
+        { "type": "checkbox", "id": "highlight", "label": "Uitlichten", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Soldes – paliers",
+      "blocks": [
+        { "type": "tier", "settings": { "qty": "2 articles", "pct": "10 %" } },
+        { "type": "tier", "settings": { "qty": "3 articles", "pct": "15 %" } },
+        { "type": "tier", "settings": { "qty": "4 articles", "pct": "20 %", "highlight": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

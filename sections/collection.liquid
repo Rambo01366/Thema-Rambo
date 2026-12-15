@@ -1,0 +1,330 @@
+{% comment %}
+  Collection page — Maison Élise: "Filtrer et trier" drawer + product count.
+{% endcomment %}
+
+{% liquid
+  assign image_sizes = '(max-width: 749px) 50vw, (max-width: 989px) 50vw, 25vw'
+  assign products_per_page = section.settings.products_per_page | default: 24
+  assign show_title = section.settings.show_title
+  assign show_description = section.settings.show_description
+  assign show_toolbar = section.settings.show_toolbar
+  assign filters_active = false
+  assign active_count = 0
+
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value or filter.max_value.value
+        assign filters_active = true
+        assign active_count = active_count | plus: 1
+      endif
+    elsif filter.active_values.size > 0
+      assign filters_active = true
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+
+  assign current_sort = collection.sort_by | default: collection.default_sort_by
+  if collection.sort_by != blank and collection.sort_by != collection.default_sort_by
+    assign filters_active = true
+  endif
+%}
+
+<script>
+  try {
+    sessionStorage.setItem('last_collection_url', window.location.href);
+    sessionStorage.setItem('last_collection_title', {{ collection.title | json }});
+  } catch(_) {}
+</script>
+
+<div class="me-collection" id="MeCollection-{{ section.id }}">
+  {% if show_title or show_description %}
+    <header class="me-collection__header">
+      {% if show_title %}<h1 class="me-collection__heading">{{ collection.title }}</h1>{% endif %}
+      {% if show_description and collection.description != blank %}
+        <div class="me-collection__description rte">{{ collection.description }}</div>
+      {% endif %}
+    </header>
+  {% endif %}
+
+  {% if show_toolbar %}
+    <div class="me-collection__toolbar">
+      <button type="button" class="me-collection__open" data-me-filter-open aria-controls="MeFilterDrawer-{{ section.id }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        <span>Filtrer et trier</span>
+        {% if active_count > 0 %}<span class="me-collection__badge">{{ active_count }}</span>{% endif %}
+      </button>
+      <p class="me-collection__count">{{ collection.products_count }} {% if collection.products_count == 1 %}produit{% else %}produits{% endif %}</p>
+    </div>
+  {% endif %}
+
+  {% paginate collection.products by products_per_page %}
+    {% if paginate.items > 0 %}
+      <div class="me-collection__grid" role="list">
+        {% for product in collection.products %}
+          <div class="me-collection__item" role="listitem">
+            {% render 'grid-item', product: product, sizes: image_sizes, show_second_image: false %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="me-collection__empty">
+        <h2>Aucun produit trouvé</h2>
+        <p>Essayez de retirer quelques filtres.</p>
+        <a href="{{ collection.url }}" class="button button--secondary">Tout effacer</a>
+      </div>
+    {% endif %}
+
+    {% if paginate.pages > 1 %}
+      <div class="me-collection__pagination">{{ paginate | default_pagination: next: '›', previous: '‹' }}</div>
+    {% endif %}
+  {% endpaginate %}
+
+  {% if show_toolbar %}
+    <div class="me-drawer" id="MeFilterDrawer-{{ section.id }}" data-me-filter-drawer hidden>
+      <div class="me-drawer__overlay" data-me-filter-close></div>
+      <form class="me-drawer__panel" method="get" action="{{ collection.url }}" role="dialog" aria-modal="true" aria-label="Filtrer et trier">
+        <div class="me-drawer__head">
+          <div>
+            <p class="me-drawer__title">Filtrer et trier</p>
+            <p class="me-drawer__sub">{{ collection.products_count }} {% if collection.products_count == 1 %}produit{% else %}produits{% endif %}</p>
+          </div>
+          <button type="button" class="me-drawer__x" data-me-filter-close aria-label="Fermer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="me-drawer__body">
+          {% for filter in collection.filters %}
+            <details class="me-drawer__group" open>
+              <summary class="me-drawer__summary">
+                <span>{{ filter.label }}</span>
+                <svg class="me-drawer__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+              </summary>
+
+              {% if filter.type == 'price_range' %}
+                {% liquid
+                  assign range_max = filter.range_max | divided_by: 100.0 | ceil
+                  assign cur_min = filter.min_value.value | default: 0 | divided_by: 100.0 | floor
+                  assign cur_max = filter.max_value.value | default: filter.range_max | divided_by: 100.0 | ceil
+                %}
+                <div class="me-price" data-me-price data-max="{{ range_max }}">
+                  <div class="me-price__values">
+                    <span>$<span data-me-price-min-label>{{ cur_min }}</span></span>
+                    <span>$<span data-me-price-max-label>{{ cur_max }}</span></span>
+                  </div>
+                  <div class="me-price__slider">
+                    <div class="me-price__track"><div class="me-price__fill" data-me-price-fill></div></div>
+                    <input type="range" min="0" max="{{ range_max }}" step="1" value="{{ cur_min }}" data-me-price-min aria-label="Prix minimum">
+                    <input type="range" min="0" max="{{ range_max }}" step="1" value="{{ cur_max }}" data-me-price-max aria-label="Prix maximum">
+                  </div>
+                  <input type="hidden" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ cur_min }}{% endif %}" data-me-price-min-input>
+                  <input type="hidden" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ cur_max }}{% endif %}" data-me-price-max-input>
+                </div>
+              {% else %}
+                <ul class="me-drawer__list" role="list">
+                  {% for value in filter.values %}
+                    <li>
+                      <label class="me-check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                        <span class="me-check__box" aria-hidden="true"></span>
+                        <span class="me-check__label">{{ value.label }} ({{ value.count }})</span>
+                      </label>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </details>
+          {% endfor %}
+
+          <div class="me-drawer__group me-drawer__sort">
+            <label class="me-drawer__summary" for="MeSort-{{ section.id }}"><span>Trier par</span></label>
+            <div class="me-select">
+              <select id="MeSort-{{ section.id }}" name="sort_by">
+                {% for option in collection.sort_options %}
+                  <option value="{{ option.value }}"{% if option.value == current_sort %} selected{% endif %}>
+                    {% case option.value %}
+                      {% when 'manual' %}En vedette
+                      {% when 'best-selling' %}Meilleures ventes
+                      {% when 'title-ascending' %}Alphabétique, A à Z
+                      {% when 'title-descending' %}Alphabétique, Z à A
+                      {% when 'price-ascending' %}Prix, croissant
+                      {% when 'price-descending' %}Prix, décroissant
+                      {% when 'created-ascending' %}Date, de la plus ancienne à la plus récente
+                      {% when 'created-descending' %}Date, de la plus récente à la plus ancienne
+                      {% else %}{{ option.name }}
+                    {% endcase %}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="me-drawer__foot">
+          <a href="{{ collection.url }}" class="me-drawer__clear">Tout effacer</a>
+          <button type="submit" class="me-drawer__apply">Appliquer</button>
+        </div>
+      </form>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .me-collection { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .me-collection__header { text-align: center; margin-bottom: 2rem; }
+  .me-collection__heading { font-family: 'Baskervville', Georgia, serif; font-size: 2rem; font-weight: 400; color: #2C1A0E; margin: 0 0 .5rem; }
+  .me-collection__description { font-size: .95rem; color: #5C3D2A; max-width: 640px; margin: 0 auto; }
+  .me-collection__toolbar { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0; border-bottom: 1px solid #e8e0d8; margin-bottom: 1.5rem; }
+  .me-collection__open { display: inline-flex; align-items: center; gap: .5rem; background: none; border: none; font: inherit; font-size: .9rem; color: #8B2635; cursor: pointer; padding: 0; }
+  .me-collection__open:hover { text-decoration: underline; }
+  .me-collection__badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 50px; background: #8B2635; color: #fff; font-size: .7rem; font-weight: 600; }
+  .me-collection__count { font-size: .85rem; color: #8a7b6b; margin: 0; }
+  .me-collection__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .me-collection__empty { text-align: center; padding: 4rem 1rem; }
+  .me-collection__empty h2 { font-family: 'Baskervville', Georgia, serif; font-weight: 400; color: #2C1A0E; }
+  .me-collection__empty p { color: #5C3D2A; margin: .5rem 0 1.5rem; }
+  .me-collection__pagination { display: flex; justify-content: center; gap: .25rem; margin-top: 2.5rem; font-size: .95rem; }
+  .me-collection__pagination a,
+  .me-collection__pagination span.current { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; border-radius: 50%; text-decoration: none; color: #2C1A0E; }
+  .me-collection__pagination span.current { background: #8B2635; color: #fff; font-weight: 600; }
+  .me-collection__pagination a:hover { background: #f0ebe5; }
+
+  /* Drawer */
+  .me-drawer { position: fixed; inset: 0; z-index: 999; display: flex; justify-content: flex-end; }
+  .me-drawer[hidden] { display: none; }
+  .me-drawer__overlay { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+  .me-drawer__panel { position: relative; width: 100%; max-width: 400px; height: 100%; background: #FAF9F6; display: flex; flex-direction: column; overflow: hidden; box-shadow: -4px 0 20px rgba(0,0,0,.1); }
+  .me-drawer__head { display: flex; align-items: flex-start; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid #e8e0d8; }
+  .me-drawer__title { font-family: 'Baskervville', Georgia, serif; font-size: 1.15rem; margin: 0; color: #2C1A0E; }
+  .me-drawer__sub { font-size: .8rem; color: #8a7b6b; margin: .15rem 0 0; }
+  .me-drawer__x { background: none; border: none; padding: .25rem; cursor: pointer; color: #2C1A0E; }
+  .me-drawer__body { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+  .me-drawer__group { border-bottom: 1px solid #e8e0d8; padding-bottom: 1rem; margin-bottom: 1rem; }
+  .me-drawer__summary { display: flex; align-items: center; justify-content: space-between; font-size: .9rem; font-weight: 600; color: #2C1A0E; cursor: pointer; list-style: none; padding: .25rem 0; }
+  .me-drawer__summary::-webkit-details-marker { display: none; }
+  .me-drawer__chev { transition: transform .2s; }
+  details[open] > .me-drawer__summary .me-drawer__chev { transform: rotate(180deg); }
+  .me-drawer__list { list-style: none; padding: .5rem 0 0; margin: 0; }
+  .me-drawer__list li { margin-bottom: .4rem; }
+  .me-check { display: flex; align-items: center; gap: .5rem; cursor: pointer; font-size: .85rem; color: #2C1A0E; }
+  .me-check.is-disabled { opacity: .4; pointer-events: none; }
+  .me-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .me-check__box { width: 18px; height: 18px; border: 1.5px solid #bbb; border-radius: 3px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: .15s; }
+  .me-check input:checked + .me-check__box { background: #8B2635; border-color: #8B2635; }
+  .me-check input:checked + .me-check__box::after { content: ''; display: block; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+  .me-select select { width: 100%; padding: .6rem .75rem; border: 1.5px solid #d4cdc4; border-radius: 6px; background: #fff; font: inherit; font-size: .85rem; color: #2C1A0E; appearance: none; cursor: pointer; }
+  .me-select { position: relative; margin-top: .5rem; }
+  .me-select::after { content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); border: 5px solid transparent; border-top-color: #2C1A0E; pointer-events: none; }
+  .me-drawer__foot { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; border-top: 1px solid #e8e0d8; }
+  .me-drawer__clear { font-size: .85rem; color: #8a7b6b; text-decoration: underline; }
+  .me-drawer__apply { background: #8B2635; color: #fff; border: none; padding: .7rem 2rem; border-radius: 6px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background .2s; }
+  .me-drawer__apply:hover { background: #722F37; }
+
+  /* Price range */
+  .me-price { padding: .5rem 0; }
+  .me-price__values { display: flex; justify-content: space-between; font-size: .8rem; color: #5C3D2A; margin-bottom: .5rem; }
+  .me-price__slider { position: relative; height: 24px; }
+  .me-price__track { position: absolute; top: 10px; left: 0; right: 0; height: 4px; background: #e8e0d8; border-radius: 2px; }
+  .me-price__fill { position: absolute; height: 100%; background: #8B2635; border-radius: 2px; }
+  .me-price__slider input[type="range"] { position: absolute; width: 100%; top: 0; height: 24px; margin: 0; -webkit-appearance: none; appearance: none; background: none; pointer-events: none; }
+  .me-price__slider input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid #8B2635; cursor: pointer; pointer-events: all; }
+  .me-price__slider input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid #8B2635; cursor: pointer; pointer-events: all; }
+
+  /* Sort section */
+  .me-drawer__sort { border-bottom: none; padding-bottom: 0; }
+
+  @media (max-width: 989px) { .me-collection__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 749px) { .me-collection__grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } .me-collection { padding: 1rem 1rem 3rem; } .me-drawer__panel { max-width: 100%; } }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    /* Drawer open / close */
+    document.querySelectorAll('[data-me-filter-open]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.getAttribute('aria-controls');
+        var drawer = document.getElementById(id);
+        if (drawer) { drawer.hidden = false; document.body.style.overflow = 'hidden'; }
+      });
+    });
+    document.querySelectorAll('[data-me-filter-close]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var drawer = el.closest('[data-me-filter-drawer]');
+        if (drawer) { drawer.hidden = true; document.body.style.overflow = ''; }
+      });
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[data-me-filter-drawer]:not([hidden])').forEach(function(d) {
+          d.hidden = true; document.body.style.overflow = '';
+        });
+      }
+    });
+
+    /* Price range sync */
+    document.querySelectorAll('[data-me-price]').forEach(function(block) {
+      var minR = block.querySelector('[data-me-price-min]');
+      var maxR = block.querySelector('[data-me-price-max]');
+      var minI = block.querySelector('[data-me-price-min-input]');
+      var maxI = block.querySelector('[data-me-price-max-input]');
+      var minL = block.querySelector('[data-me-price-min-label]');
+      var maxL = block.querySelector('[data-me-price-max-label]');
+      var fill = block.querySelector('[data-me-price-fill]');
+      var rangeMax = parseFloat(block.dataset.max);
+
+      function sync() {
+        var lo = parseInt(minR.value, 10);
+        var hi = parseInt(maxR.value, 10);
+        if (lo > hi) { var t = lo; lo = hi; hi = t; minR.value = lo; maxR.value = hi; }
+        minL.textContent = lo;
+        maxL.textContent = hi;
+        minI.value = lo > 0 ? lo : '';
+        maxI.value = hi < rangeMax ? hi : '';
+        var pctL = (lo / rangeMax) * 100;
+        var pctR = (hi / rangeMax) * 100;
+        fill.style.left = pctL + '%';
+        fill.style.width = (pctR - pctL) + '%';
+      }
+      minR.addEventListener('input', sync);
+      maxR.addEventListener('input', sync);
+      sync();
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "class": "section-collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Afficher le titre",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Afficher la description",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_toolbar",
+      "label": "Afficher la barre de filtres",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Produits par page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}
