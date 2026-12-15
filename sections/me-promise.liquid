@@ -60,8 +60,11 @@
 <!-- ───── STORY ───── -->
 <section class="me-story">
   <div class="me-story__img">
-    <img src="https://cdn.shopify.com/s/files/1/0788/4375/3637/files/boutique-maison-elise-quebec.jpg?v=1733060721"
-         alt="Boutique Maison Élise" width="800" height="600" loading="lazy">
+    {%- if section.settings.story_image != blank -%}
+    <img src="{{ section.settings.story_image | image_url: width: 800 }}" alt="Boutique Maison Élise" width="800" height="600" loading="lazy">
+    {%- else -%}
+    <div style="width:100%;aspect-ratio:4/3;background:#ece7e1;display:flex;align-items:center;justify-content:center;color:#8a8580;font-size:14px;">Ajoutez une image</div>
+    {%- endif -%}
   </div>
   <div class="me-story__text">
     <p class="me-story__eyebrow">Notre histoire</p>
@@ -163,7 +166,9 @@
 {% schema %}
 {
   "name": "Notre promesse",
-  "settings": [],
+  "settings": [
+    { "type": "image_picker", "id": "story_image", "label": "Image du récit" }
+  ],
   "presets": [{ "name": "Notre promesse" }]
 }
 {% endschema %}
