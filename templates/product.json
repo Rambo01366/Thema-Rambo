@@ -176,8 +176,8 @@
         ".product-info__yc-point-text,.product-info__yc-point-text span {font-weight: 700 !important;}"
       ],
       "settings": {
-        "gallery_layout": "carousel_bottom_thumbnails",
-        "mobile_gallery_mode": "floating_dots",
+        "gallery_layout": "carousel_left_thumbnails",
+        "mobile_gallery_mode": "thumbnails",
         "gallery_media_fit": "contain",
         "show_zoom_button": false,
         "zoom_button_style": "icon",
