@@ -12,240 +12,183 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "liquid_kEnVLK": {
-          "type": "liquid",
+        "review_summary_9JayEf": {
+          "type": "review_summary",
           "settings": {
-            "liquid": "<style>\n  .tr-rating{\n    display:inline-flex;\n    align-items:center;\n    gap:10px;\n    flex-wrap:wrap;\n    font-family:inherit;\n    margin-bottom:14px;\n  }\n  .tr-stars{\n    display:inline-flex;\n    align-items:center;\n    gap:2px;\n    line-height:1;\n  }\n  .tr-star{\n    width:18px;\n    height:18px;\n    color:#2C1A0E;\n  }\n  .tr-text{\n    color:#2C1A0E;\n    font-size:14px;\n    font-weight:500;\n    line-height:1.4;\n  }\n  .tr-text strong{\n    font-weight:700;\n  }\n  @media (min-width:750px){\n    .tr-star{width:20px;height:20px}\n    .tr-text{font-size:15px}\n  }\n</style>\n\n<div class=\"tr-rating\">\n  <span class=\"tr-stars\">\n    <svg class=\"tr-star\" viewBox=\"0 0 20 20\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 1L12.5 7L19 7.5L14 12L15.5 18.5L10 15L4.5 18.5L6 12L1 7.5L7.5 7L10 1Z\"/></svg>\n    <svg class=\"tr-star\" viewBox=\"0 0 20 20\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 1L12.5 7L19 7.5L14 12L15.5 18.5L10 15L4.5 18.5L6 12L1 7.5L7.5 7L10 1Z\"/></svg>\n    <svg class=\"tr-star\" viewBox=\"0 0 20 20\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 1L12.5 7L19 7.5L14 12L15.5 18.5L10 15L4.5 18.5L6 12L1 7.5L7.5 7L10 1Z\"/></svg>\n    <svg class=\"tr-star\" viewBox=\"0 0 20 20\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 1L12.5 7L19 7.5L14 12L15.5 18.5L10 15L4.5 18.5L6 12L1 7.5L7.5 7L10 1Z\"/></svg>\n    <svg class=\"tr-star\" viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"tr-half-star\">\n          <stop offset=\"50%\" stop-color=\"#2C1A0E\"/>\n          <stop offset=\"50%\" stop-color=\"#E8DECE\"/>\n        </linearGradient>\n      </defs>\n      <path d=\"M10 1L12.5 7L19 7.5L14 12L15.5 18.5L10 15L4.5 18.5L6 12L1 7.5L7.5 7L10 1Z\" fill=\"url(#tr-half-star)\"/>\n    </svg>\n  </span>\n  <span class=\"tr-text\">Note <strong>4,7 / 5</strong> par <strong>847</strong> clientes au Québec</span>\n</div>"
-          }
-        },
-        "liquid_RxknV6": {
-          "type": "liquid",
-          "disabled": true,
-          "settings": {
-            "liquid": "{%render 'editable-review-badge'%}"
+            "stars_count": 4.5,
+            "stars_color": "#C4A96A",
+            "stars_size": 14,
+            "stars_spacing": 0,
+            "text": "4,7/5 (Plus de 1 274 avis)",
+            "link": "",
+            "text_size": 13,
+            "text_color": "#000000"
           }
         },
         "title": {
           "type": "title",
           "settings": {
-            "heading_tag": "h2"
+            "title_size_desktop": 36,
+            "title_size_mobile": 22
           }
-        },
-        "badges": {
-          "type": "badges",
-          "settings": {}
         },
         "price": {
           "type": "price",
           "settings": {
-            "show_taxes_notice": false
+            "price_color": "#8B2635",
+            "compare_price_color": "#999999",
+            "price_size": 22,
+            "compare_price_size": 14,
+            "compare_price_position": "before",
+            "show_savings_badge": true,
+            "savings_badge_format": "percent",
+            "savings_badge_background": "#8B2635",
+            "savings_badge_text": "#ffffff"
           }
         },
-        "rating": {
-          "type": "rating",
+        "sales_points_Y9wtkJ": {
+          "type": "sales_points",
           "settings": {
-            "show_empty": false
+            "text_color": "#111111",
+            "icon_size": 33,
+            "icon_1": "",
+            "icon_1_url": "https://cdn.jsdelivr.net/gh/feathericons/feather/icons/truck.svg",
+            "text_1": "Livraison gratuite avec Postes Canada",
+            "icon_2_url": "https://cdn.jsdelivr.net/gh/feathericons/feather/icons/package.svg",
+            "text_2": "Satisfait ou remboursé pendant 30 jours",
+            "icon_3": "",
+            "icon_3_url": "https://cdn.jsdelivr.net/gh/feathericons/feather/icons/lock.svg",
+            "text_3": "Plus de 1274 clients satisfaits!",
+            "icon_4_url": "",
+            "text_4": "",
+            "placement": "info"
           }
         },
-        "payment_terms": {
-          "type": "payment_terms",
-          "settings": {}
-        },
-        "separator": {
-          "type": "separator",
-          "settings": {}
-        },
-        "liquid_3ABNfa": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "{%render 'editable-usp-list'%}"
-          }
-        },
-        "variant_picker": {
+        "variants": {
           "type": "variant_picker",
           "settings": {
-            "hide_sold_out_variants": false,
-            "stack_blocks": true,
-            "selector_style": "block",
-            "swatch_selector_style": "swatch",
-            "variant_image_options": "Colour, Color, Kleur, Colore, Couleur",
-            "size_chart_page": ""
+            "color_display": "variant_image",
+            "color_trigger_words": "color, colour, couleur, colore, kleur",
+            "show_color_labels": true,
+            "swatch_size": 56,
+            "variant_button_size": "small",
+            "variant_button_font_size": 15
           }
         },
-        "liquid_nDYJy6": {
-          "type": "liquid",
-          "disabled": true,
-          "settings": {
-            "liquid": "<style>.blink{animation:blink-animation 1.5s steps(5,start) infinite;color:red;display:inline-block;vertical-align:middle;font-size:10px}@keyframes blink-animation{to{visibility:hidden}}.red-div{padding:2px 10px;border-radius:8px;display:inline-block;text-align:center;margin:0 auto}.text{display:inline-block;vertical-align:middle;margin-left:10px;color:#AD0000;font-weight:500;font-size:12px;text-align:justify}</style><div class=\"red-div\"><div class=\"blink\">&#9679;</div><div class=\"text\">Low stock</div></div>"
-          }
-        },
-        "liquid_BX3MJg": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "<style>.blink{animation:blink-animation 1.5s steps(5,start) infinite;color:red;display:inline-block;vertical-align:middle;font-size:10px}@keyframes blink-animation{to{visibility:hidden}}.red-div{padding:2px 10px;border-radius:8px;display:inline-block;text-align:center;margin:0 auto}.text{display:inline-block;vertical-align:middle;margin-left:10px;color:#AD0000;font-weight:500;font-size:12px;text-align:justify}</style><div class=\"red-div\"><div class=\"blink\">&#9679;</div><div class=\"text\">Stock limité</div></div>"
-          }
-        },
-        "quantity_selector": {
+        "quantity": {
           "type": "quantity_selector",
+          "disabled": true,
           "settings": {}
         },
-        "liquid_WgmX7f": {
-          "type": "liquid",
+        "low_stock_notice_EBJUza": {
+          "type": "low_stock_notice",
           "settings": {
-            "liquid": ""
+            "text": "Stock limité – il ne reste plus que 5 en stock !",
+            "text_size": 17,
+            "text_color": "#dd0000",
+            "dot_color": "#dd0000",
+            "dot_size": 12,
+            "pulse_size": 34
           }
         },
-        "buy_buttons": {
+        "buy": {
           "type": "buy_buttons",
           "settings": {
-            "show_payment_button": false,
-            "show_gift_card_recipient": true,
-            "atc_button_background": "#722F37",
-            "atc_button_text_color": "#ffffff",
-            "payment_button_background": "",
-            "payment_button_text_color": ""
+            "sticky_label": ""
           }
         },
-        "liquid_payicons": {
-          "type": "liquid",
+        "payment_methods_qyVNYa": {
+          "type": "payment_methods",
           "settings": {
-            "liquid": "{%render 'editable-payment-icons'%}"
-          }
-        },
-        "liquid_UyP4ia": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "{%render 'editable-shipping-bar'%}"
-          }
-        },
-        "liquid_b9AXdR": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "{%render 'editable-anniversary-update'%}"
-          }
-        },
-        "collapsible_text_V7KbCr": {
-          "type": "collapsible_text",
-          "settings": {
-            "title": "Livraison",
-            "content": "<p>Livraison gratuite partout au Québec avec Postes Canada. Chaque commande est suivie — vous recevez un courriel avec le lien de suivi dès l'envoi. La plupart des commandes arrivent en 2 à 4 jours ouvrables.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_text_gTEktt": {
-          "type": "collapsible_text",
-          "settings": {
-            "title": "Retours",
-            "content": "<p>30 jours à partir de la réception. Renvoyez-le pour un remboursement complet, ou échangez-le pour une autre taille ou couleur. Écrivez-nous et c'est réglé.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_text_NifkNw": {
-          "type": "collapsible_text",
-          "settings": {
-            "title": "Guide des tailles",
-            "content": "<p>Sur chaque produit, vous trouverez un guide des tailles avec les mesures exactes. Entre deux tailles, on vous recommande toujours la plus confortable. Un doute? Écrivez-nous et on vous aide.</p>",
-            "page": ""
-          }
-        },
-        "liquid_dY3PV8": {
-          "type": "liquid",
-          "disabled": true,
-          "settings": {
-            "liquid": "<div class=\"red-sale-div\"><p class=\"red-sale-para\">MISE À JOUR : Pour nos 20 ans, profitez jusqu'à 70 % de rabais. Si votre taille peut encore être ajoutée au panier, l'article est toujours disponible !</p></div>"
+            "heading": "",
+            "icon_width": 52,
+            "icon_height": 46,
+            "gap": 13,
+            "badge_background": "#ffffff",
+            "badge_border": "#d9dce1",
+            "badge_text": "#111111",
+            "show_amex": false,
+            "show_mastercard": true,
+            "show_visa": true,
+            "show_maestro": false,
+            "show_paypal": false,
+            "show_klarna": false,
+            "show_shop_pay": true,
+            "show_apple_pay": true,
+            "show_google_pay": true,
+            "show_blik": false,
+            "show_ideal": false,
+            "show_mobilepay": false,
+            "show_union_pay": false,
+            "show_bancontact": false,
+            "show_satispay": false
           }
         },
         "description": {
           "type": "description",
           "settings": {
-            "collapse_content": false
+            "display_style": "open",
+            "accordion_heading": "",
+            "accordion_open_by_default": false
           }
-        }
-      },
-      "block_order": [
-        "liquid_kEnVLK",
-        "liquid_RxknV6",
-        "title",
-        "badges",
-        "price",
-        "rating",
-        "payment_terms",
-        "separator",
-        "liquid_3ABNfa",
-        "variant_picker",
-        "liquid_nDYJy6",
-        "liquid_BX3MJg",
-        "quantity_selector",
-        "liquid_WgmX7f",
-        "buy_buttons",
-        "liquid_payicons",
-        "liquid_UyP4ia",
-        "liquid_b9AXdR",
-        "collapsible_text_V7KbCr",
-        "collapsible_text_gTEktt",
-        "collapsible_text_NifkNw",
-        "liquid_dY3PV8",
-        "description"
-      ],
-      "settings": {
-        "full_width": true,
-        "show_fixed_add_to_cart": true,
-        "desktop_media_width": 55,
-        "desktop_media_layout": "carousel_thumbnails_left",
-        "mobile_media_size": "expanded",
-        "mobile_carousel_control": "thumbnails",
-        "enable_video_autoplay": false,
-        "enable_video_looping": true,
-        "enable_image_zoom": false,
-        "max_image_zoom_level": 3,
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "input_background": "rgba(0,0,0,0)",
-        "input_text_color": ""
-      }
-    },
-    "custom_liquid_tqQFLy": {
-      "type": "custom-liquid",
-      "name": "Custom Liquid",
-      "settings": {
-        "full_width": true,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false,
-        "liquid": "",
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
-    "images_with_text_scrolling_gNF6gn": {
-      "type": "images-with-text-scrolling",
-      "blocks": {
-        "item_4cafbk": {
-          "type": "item",
+        },
+        "accordion": {
+          "type": "accordion",
           "settings": {
-            "icon": "none",
-            "icon_width": 48,
-            "title": "Découvrez Maison Élise",
-            "content": "<p>Une petite boutique québécoise pour les femmes qui préfèrent la qualité et le confort.</p>"
+            "heading": "LIVRAISON GRATUITE",
+            "content": "<h3>LIVRAISON</h3><p>Chez <strong>Maison Élise</strong>, la <strong>livraison est gratuite et rapide</strong>.</p><p>Vous recevrez aussi un <strong>numéro de suivi</strong> dès que votre commande sera traitée, pour suivre votre colis en toute tranquillité.</p><h3>RETOURS</h3><p>On croit en la <strong>qualité de nos produits</strong> et, pour vous le prouver, on offre une <strong>garantie satisfait ou remboursé de 30 jours</strong> sur chaque achat.</p><p>Si vous n’êtes pas entièrement satisfait, il vous suffit de <strong>retourner l’article dans les 30 jours suivant sa réception</strong> pour obtenir un <strong>remboursement complet</strong>.</p>",
+            "open_by_default": false
+          }
+        },
+        "accordion_GiGtrF": {
+          "type": "accordion",
+          "settings": {
+            "heading": "GARANTIE DE REMBOURSEMENT",
+            "content": "<p>La taille ne vous va pas? Aucun problème! Vous pouvez l’échanger ou le retourner dans les 30 jours. Certaines exclusions peuvent s’appliquer. Pour en savoir plus, cliquez <a href=\"/pages/returns-refunds\" title=\"Politique de retour\">ici</a>.</p>",
+            "open_by_default": false
+          }
+        },
+        "accordion_Pr3fTf": {
+          "type": "accordion",
+          "settings": {
+            "heading": "PAIEMENT SÉCURISÉ",
+            "content": "<p>La protection de vos données est très importante pour nous. On garde vos renseignements confidentiels, on ne les partage jamais avec des tiers et on les utilise uniquement à des fins précises, après quoi ils sont supprimés.</p><p>Notre site utilise le <strong>chiffrement SSL</strong> pour protéger vos données et vous assurer des achats sécuritaires et fiables.</p>",
+            "open_by_default": false
           }
         }
       },
       "block_order": [
-        "item_4cafbk"
+        "review_summary_9JayEf",
+        "title",
+        "price",
+        "sales_points_Y9wtkJ",
+        "variants",
+        "quantity",
+        "low_stock_notice_EBJUza",
+        "buy",
+        "payment_methods_qyVNYa",
+        "description",
+        "accordion",
+        "accordion_GiGtrF",
+        "accordion_Pr3fTf"
       ],
-      "name": "Images and text scrolling",
+      "custom_css": [
+        ".product-back-nav {display: none !important;}",
+        ".product-info__yc-point-text,.product-info__yc-point-text span {font-weight: 700 !important;}"
+      ],
       "settings": {
-        "full_width": true,
-        "stack_on_mobile": false,
-        "show_counter": false,
-        "desktop_image_effect": "reveal",
-        "image_position": "start",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "#2C1A0E",
-        "heading_color": "",
-        "heading_gradient": ""
+        "gallery_layout": "carousel_bottom_thumbnails",
+        "mobile_gallery_mode": "floating_dots",
+        "gallery_media_fit": "contain",
+        "show_zoom_button": false,
+        "zoom_button_style": "icon",
+        "zoom_button_position": "bottom_right",
+        "desktop_info_width": 48,
+        "enable_sticky_info": true,
+        "enable_sticky_bar": true,
+        "show_related_products": true,
+        "related_heading": "",
+        "related_count": 4
       }
     },
     "faq_Ckre9e": {
@@ -262,7 +205,7 @@
           "type": "item",
           "settings": {
             "title": "Combien de temps prend la livraison?",
-            "content": "<p>Votre commande est expédiée sous 2 à 4 jours ouvrables avec Postes Canada. Vous recevez un numéro de suivi dès l'envoi.</p>"
+            "content": "<p>Votre commande est expédiée sous 2 à 4 jours ouvrables avec Postes Canada. Vous recevez un numéro de suivi dès l’envoi.</p>"
           }
         },
         "item_gLBa6c": {
@@ -283,7 +226,7 @@
           "type": "item",
           "settings": {
             "title": "Que faire si mon article préféré est en rupture?",
-            "content": "<p>Inscrivez-vous sur la page du produit et vous recevrez un courriel dès qu'il est de retour. Si ça fait longtemps, écrivez-nous — on vous dit si c'est prévu ou on vous propose quelque chose de similaire.</p>"
+            "content": "<p>Inscrivez-vous sur la page du produit et vous recevrez un courriel dès qu’il est de retour. Si ça fait longtemps, écrivez-nous — on vous dit si c’est prévu ou on vous propose quelque chose de similaire.</p>"
           }
         }
       },
@@ -346,8 +289,6 @@
   },
   "order": [
     "main",
-    "custom_liquid_tqQFLy",
-    "images_with_text_scrolling_gNF6gn",
     "faq_Ckre9e",
     "related-products"
   ]
