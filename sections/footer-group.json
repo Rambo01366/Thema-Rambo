@@ -85,6 +85,10 @@
         "text_color": "#2c1a0e"
       }
     },
+    "me_promise": {
+      "type": "me-promise",
+      "settings": {}
+    },
     "footer": {
       "type": "footer",
       "blocks": {
@@ -150,6 +154,7 @@
   },
   "order": [
     "text-with-icons",
+    "me_promise",
     "footer"
   ]
 }
