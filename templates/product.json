@@ -128,7 +128,12 @@
           "settings": {
             "language": "fr",
             "show_free_shipping": true,
-            "flag": "ca"
+            "flag": "ca",
+            "background": "#f6f6f6",
+            "text_color": "#222222",
+            "dot_color": "#59AD42",
+            "font_size": 15,
+            "border_radius": 6
           }
         },
         "description": {
