@@ -19,7 +19,7 @@
             "stars_color": "#9a6743",
             "stars_size": 19,
             "stars_spacing": 0,
-            "text": "4,7/5 (Plus de 1 274 avis)",
+            "text": "4,8/5 (Plus de 1 274 avis)",
             "link": "",
             "text_size": 15,
             "text_color": "#000000"
@@ -370,7 +370,7 @@
         "dots_color": "#000000",
         "heading_color": "#000000",
         "rating_text_color": "#000000",
-        "stars_bg_color": "#9A6743",
+        "stars_bg_color": "#9a6743",
         "stars_color": "#ffffff",
         "text_color": "#000000",
         "background_color": "#ffffff",
