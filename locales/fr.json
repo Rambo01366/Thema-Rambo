@@ -15,7 +15,8 @@
       "phone": "Numéro de téléphone",
       "message": "Message",
       "post_success": "Merci de nous avoir écrit! On vous revient très bientôt.",
-      "required": "(obligatoire)"
+      "required": "(obligatoire)",
+      "submit": "Envoyer"
     }
   },
   "accessibility": {
@@ -142,8 +143,16 @@
     "searching": "Recherche en cours…",
     "unavailable": "La recherche est temporairement indisponible.",
     "general": {
+      "title": "Recherche",
+      "search_placeholder": "Rechercher…",
       "clear": "Effacer",
-      "products": "Produits"
+      "no_results": "Aucun résultat",
+      "products": "Produits",
+      "view_all": "Tout voir",
+      "suggestions": "Suggestions",
+      "posts": "Articles",
+      "collections": "Collections",
+      "pages": "Pages"
     }
   },
   "product": {
