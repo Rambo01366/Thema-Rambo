@@ -556,13 +556,6 @@
             "content": "<p>Pas de stress. Vous avez 30 jours pour retourner votre article gratuitement via Postes Canada. Remboursement complet, sans tracas.</p>"
           }
         },
-        "item_iGRmWq": {
-          "type": "item",
-          "settings": {
-            "title": "Question",
-            "content": "<p>Write content to answer to common questions your customers may have about your products, shipping policies..</p>"
-          }
-        },
         "faq_4": {
           "type": "item",
           "settings": {
@@ -582,7 +575,6 @@
         "faq_1",
         "faq_2",
         "faq_3",
-        "item_iGRmWq",
         "faq_4",
         "faq_5"
       ],
