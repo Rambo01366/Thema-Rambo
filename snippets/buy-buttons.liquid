@@ -30,50 +30,6 @@
     {{ form | payment_terms }}
   </div>
 
-  {%- comment -%} Verzendbalk zoals Harper & Logan (wordt onder de betaalmethodes gezet) {%- endcomment -%}
-  <div class="me-ship" data-me-ship>
-    <div class="me-ship__side">
-      <span class="me-ship__dot" aria-hidden="true"></span>
-      <span>Expédié d'ici le <strong data-me-ship-date>demain</strong></span>
-    </div>
-    <div class="me-ship__side">
-      <img class="me-ship__flag" src="{{ 'flag-ca.svg' | asset_url }}" alt="Canada" width="26" height="18" loading="lazy">
-      <span><strong>Livraison</strong> gratuite</span>
-    </div>
-  </div>
-  <style>
-    .product-info__buy-buttons { display: flex !important; flex-direction: column !important; align-items: stretch !important; }
-    .product-info__buy-buttons .product-info__add { width: 100% !important; flex: 0 0 auto !important; }
-    .me-ship { box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding: 13px 20px; background: #f4f4f4; color: #222; border-radius: 999px; font-size: 15px; letter-spacing: .02em; }
-    .me-ship__side { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .me-ship__dot { width: 11px; height: 11px; border-radius: 50%; background: #4a8a3a; flex-shrink: 0; animation: me-ship-blink 1.4s ease-in-out infinite; }
-    .me-ship__flag { width: 26px; height: auto; display: block; border-radius: 2px; }
-    @keyframes me-ship-blink { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
-    @media (max-width: 749px) { .me-ship { font-size: 12.5px; padding: 12px 14px; gap: 6px; } .me-ship__flag { width: 22px; } }
-    @media (max-width: 360px) { .me-ship { font-size: 11.5px; } }
-    @media (prefers-reduced-motion: reduce) { .me-ship__dot { animation: none; } }
-  </style>
-  <script>
-    (function () {
-      var j = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
-      var m = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-      var d = new Date(); d.setDate(d.getDate() + 1);
-      if (d.getDay() === 6) d.setDate(d.getDate() + 2);
-      if (d.getDay() === 0) d.setDate(d.getDate() + 1);
-      var t = j[d.getDay()] + ' ' + d.getDate() + (d.getDate() === 1 ? 'er' : '') + ' ' + m[d.getMonth()];
-      document.querySelectorAll('[data-me-ship-date]').forEach(function (el) { el.textContent = t; });
-      function moveShip() {
-        document.querySelectorAll('[data-me-ship]').forEach(function (ship) {
-          var info = ship.closest('form') ? ship.closest('form').parentElement : document;
-          var scope = ship.closest('.product-shell') || document;
-          var pay = scope.querySelector('.product-info__block--payment_methods');
-          if (pay && pay.nextElementSibling !== ship) pay.insertAdjacentElement('afterend', ship);
-        });
-      }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', moveShip); else moveShip();
-    })();
-  </script>
-
   {%- comment -%} Vente d'hiver gestaffeld kortingsbanner {%- endcomment -%}
   <div class="me-sale-banner">
     <p class="me-sale-banner__title">VENTE D'HIVER</p>
@@ -84,6 +40,8 @@
     </div>
   </div>
   <style>
+    .product-info__buy-buttons { display: flex !important; flex-direction: column !important; align-items: stretch !important; }
+    .product-info__buy-buttons .product-info__add { width: 100% !important; flex: 0 0 auto !important; }
     .me-sale-banner { box-sizing: border-box; width: 100%; margin-top: 14px; padding: 18px 22px; background: linear-gradient(135deg, #2C1A0E 0%, #3D2518 30%, #5C3D2A 60%, #3D2518 100%); border-radius: 8px; text-align: center; }
     .me-sale-banner__title { margin: 0 0 10px; font-family: var(--font-heading-family); font-size: 16px; font-weight: 700; letter-spacing: .12em; color: #D4A76A; }
     .me-sale-banner__rows { display: flex; flex-direction: column; gap: 6px; }
