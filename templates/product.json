@@ -98,6 +98,7 @@
         },
         "payment_methods_qyVNYa": {
           "type": "payment_methods",
+          "disabled": true,
           "settings": {
             "heading": "",
             "icon_width": 52,
