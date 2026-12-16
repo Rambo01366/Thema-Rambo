@@ -140,7 +140,11 @@
     "result_type_article": "Article",
     "result_type_page": "Page",
     "searching": "Recherche en cours…",
-    "unavailable": "La recherche est temporairement indisponible."
+    "unavailable": "La recherche est temporairement indisponible.",
+    "general": {
+      "clear": "Effacer",
+      "products": "Produits"
+    }
   },
   "product": {
     "add_to_cart": "Ajouter au panier",
