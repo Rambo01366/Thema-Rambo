@@ -72,8 +72,77 @@
         "story_image": "shopify://shop_images/Realistic-iPhone-style-photo-early-autu.png"
       }
     },
+    "faq_VE3TQQ": {
+      "type": "faq",
+      "blocks": {
+        "item_PGpKmp": {
+          "type": "item",
+          "settings": {
+            "title": "Comment trouver ma taille?",
+            "content": "<p>Chaque produit a un guide des tailles avec les mesures exactes. Vous hésitez? Envoyez-nous un petit message avec vos mesures et on vous aide à choisir la taille parfaite.</p>"
+          }
+        },
+        "item_eBFEmm": {
+          "type": "item",
+          "settings": {
+            "title": "Combien de temps prend la livraison?",
+            "content": "<p>On expédie sous 1 à 3 jours ouvrables avec Postes Canada. Vous recevez un numéro de suivi dès que votre colis est en route.</p>"
+          }
+        },
+        "item_QMFM4f": {
+          "type": "item",
+          "settings": {
+            "title": "Et si ça ne me va pas?",
+            "content": "<p>Pas de stress. Vous avez 30 jours pour retourner votre article gratuitement via Postes Canada. Remboursement complet, sans tracas.</p>"
+          }
+        },
+        "item_nePYfJ": {
+          "type": "item",
+          "settings": {
+            "title": "Mon paiement est-il sécurisé?",
+            "content": "<p>Tout à fait. On utilise un paiement chiffré et on accepte Interac, Visa, Mastercard et Apple Pay. Vos données sont toujours protégées.</p>"
+          }
+        },
+        "item_DVrFQr": {
+          "type": "item",
+          "settings": {
+            "title": "Comment vous contacter?",
+            "content": "<p>Écrivez-nous à osayrus.nl@gmail.com — on vous répond dans les 24 heures. Toujours une vraie personne, jamais un robot.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_PGpKmp",
+        "item_eBFEmm",
+        "item_QMFM4f",
+        "item_nePYfJ",
+        "item_DVrFQr"
+      ],
+      "settings": {
+        "full_width": false,
+        "subheading": "",
+        "title": "Questions fréquentes",
+        "content": "",
+        "team_avatar_width": 160,
+        "support_hours": "",
+        "answer_time": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "#fbf9f6",
+        "background_gradient": "",
+        "text_color": "#2c1a0e",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ede5d8",
+        "accordion_text_color": "#2c1a0e"
+      }
+    },
     "me_faq": {
       "type": "me-faq",
+      "disabled": true,
       "settings": {}
     },
     "me_trust": {
@@ -85,6 +154,7 @@
     "osa_sale_tiers",
     "main",
     "me_story",
+    "faq_VE3TQQ",
     "me_faq",
     "me_trust"
   ]
