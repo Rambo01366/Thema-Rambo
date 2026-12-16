@@ -17,7 +17,7 @@
         "msg_shipping": {
           "type": "message",
           "settings": {
-            "text": "🇨🇦 Livraison gratuite partout au Québec",
+            "text": "Livraison gratuite partout au Québec",
             "url": ""
           }
         },
