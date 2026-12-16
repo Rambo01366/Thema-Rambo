@@ -430,6 +430,7 @@
         },
         "verhaal_button": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "style": "fill",
             "size": "xl",
